@@ -1,6 +1,6 @@
-# Tổng Hợp Các Lựa Chọn Ngoài Yêu Cầu Đề Bài Trong Bộ Kế Hoạch Phân Công
+# Tổng Hợp Các Lựa Chọn Ngoài Yêu Cầu Đề Bài Trong Bộ Kế Hoạch Phân Công (v3)
 
-> **Phạm vi đối chiếu:** Tài liệu này liệt kê **tất cả các quyết định, giả định, quy ước, siêu tham số, ngưỡng lọc và quy trình** không có trong đề bài PDF nhưng đã được đưa vào 4 file kế hoạch của nhóm:
+> **Phạm vi đối chiếu:** Tài liệu này liệt kê **tất cả các quyết định, giả định, quy ước, siêu tham số, ngưỡng lọc và quy trình** không có trong đề bài PDF nhưng đã được đưa vào 4 file kế hoạch bản v3 của nhóm:
 > - [Phan_cong_chung.md](Phan_cong_chung.md)
 > - [ke_hoach_tv1_data_glossary.md](ke_hoach_tv1_data_glossary.md)
 > - [ke_hoach_tv2_train_ablation.md](ke_hoach_tv2_train_ablation.md)
@@ -12,9 +12,7 @@
 
 ## 1. Mốc đối chiếu: Những yêu cầu thực sự CÓ trong đề bài PDF
 
-Để dễ so sánh, dưới đây là toàn bộ ràng buộc và khuyến nghị xuất hiện trực tiếp trong đề bài gốc:
-
-* **Bài toán & dữ liệu:** Dịch toàn bộ văn bản pháp luật hai chiều (**Anh → Việt** và **Việt → Anh**); giữ chính xác quyền/nghĩa vụ, điều kiện/ngoại lệ, thuật ngữ nhất quán, số liệu, thời hạn, ký hiệu văn bản, tham chiếu giữa các điều khoản và cấu trúc Markdown. Bộ dữ liệu gồm 1.004 cặp thuộc 7 lĩnh vực: `en-vi-train.csv` (854 cặp), `en-vi-public_test.xlsx` (50 cặp), và Private Test (ẩn). Các cột đầu vào: `sample_id`, `english_markdown`, `vietnamese_markdown`.
+* **Bài toán & dữ liệu:** Dịch toàn bộ văn bản pháp luật hai chiều (**Anh → Việt** và **Việt → Anh**); giữ chính xác quyền/nghĩa vụ, điều kiện/ngoại lệ, thuật ngữ nhất quán, số liệu, thời hạn, ký hiệu văn bản, tham chiếu giữa các điều khoản và cấu trúc Markdown. Bộ dữ liệu gồm 1.004 cặp thuộc 7 lĩnh vực: `en-vi-train.csv` (854 cặp), `en-vi-public_test.xlsx` *(trong file zip thực tế đã xuất sẵn thành `en-vi-public_test.csv` 50 cặp)*, và Private Test (ẩn). Các cột đầu vào đề nêu: `sample_id`, `english_markdown`, `vietnamese_markdown`.
 * **Ràng buộc mô hình:** Mỗi mô hình `≤ 3B` tham số; được phép dùng mô hình huấn luyện trước, tinh chỉnh, tăng cường dữ liệu; hệ thống phải chạy **local**, không gọi API bên ngoài.
 * **Tiêu chí đánh giá:** Đánh giá cả 2 chiều theo **Translation Quality (`SacreBLEU`)**, **Terminology Correctness**, **Terminology Consistency**, **Legal Translation Accuracy**, **Inference Time** (trung bình) và **mức sử dụng bộ nhớ cao nhất (Peak Memory)**.
 * **Yêu cầu nộp bài:** Mã nguồn xử lý dữ liệu, huấn luyện/tinh chỉnh (nếu có), `inference.py` đặt ở thư mục gốc; `README.md` (cách cài đặt, phiên bản thư viện, các lệnh cần chạy, link Hugging Face công khai và cấu hình từng chiều); `public_test_submission.csv` (UTF-8, giữ nguyên thứ tự & mã tài liệu, đúng 50 bản ghi không tính dòng tiêu đề `sample_id,vi_prediction,en_prediction`, trong đó `vi_prediction` = En→Vi và `en_prediction` = Vi→En); dữ liệu tăng cường kèm mô tả nguồn/phương pháp/cách sử dụng *(nếu có augment)*; checkpoint **Public** trên Hugging Face; report **PDF**; đóng tất cả vào `.zip` nộp trên Canvas.
@@ -22,78 +20,68 @@
   ```bash
   python inference.py --input private.csv --model_dir ./models --output predictions.csv
   ```
-  Tệp `private.csv` UTF-8 có `sample_id` và **ít nhất 1 trong 2 cột** `english_markdown`, `vietnamese_markdown`; dịch độc lập từng cột có nội dung; Public Test xuất từ Excel sang CSV trước khi chạy.
+  Tệp `private.csv` UTF-8 có `sample_id` và **ít nhất 1 trong 2 cột** `english_markdown`, `vietnamese_markdown`; dịch độc lập từng cột có nội dung.
 * **Khuyến nghị (không bắt buộc):** Dùng LoRA trên Kaggle; gộp adapter vào mô hình gốc trước khi đăng Hugging Face (nếu nộp adapter riêng thì ghi rõ phiên bản base model, cách tải và cách nạp).
 * **Mốc thời gian cứng:** Nộp bài trước **`23:59 ngày 12/01/2027`**; vấn đáp ngày **`14/01/2027`**.
 
 ---
 
-## 2. Nhóm A — Các lựa chọn ngoài đề bài đã được người dùng xác nhận
+## 2. Nhóm A — Các lựa chọn kiến trúc & tổ chức chính của nhóm (v3)
 
-| # | Hạng mục | Đề bài quy định gì? | Lựa chọn đã chốt trong 4 file | Lý do kỹ thuật |
+| # | Hạng mục | Đề bài quy định gì? | Lựa chọn đã chốt trong 4 file (v3) | Lý do kỹ thuật |
 | :---: | :--- | :--- | :--- | :--- |
-| 1 | **Kiến trúc số lượng mô hình** | Chỉ ghi *"Mỗi mô hình ≤ 3B"* và *"cấu hình cho từng chiều dịch"*, không bắt buộc 1 hay 2 mô hình. | **1 mô hình 2 chiều thống nhất** (`en2vi` & `vi2en` qua instruction/direction tag). | Tận dụng tín hiệu song ngữ chéo hai chiều; nạp 1 lần duy nhất giúp giảm VRAM & thời gian khởi tạo. |
-| 2 | **Mô hình nền (backbone) cụ thể** | Không chỉ định họ mô hình hay tên mô hình nào. | Chốt mặc định **`Qwen/Qwen2.5-1.5B-Instruct`** (~1.54B). Ghi chú **`Qwen/Qwen3-1.7B`** (~1.72B, bắt buộc `enable_thinking=False`) và **`google/gemma-2-2b-it`** (~2.61B) là thử nghiệm đối chiếu tùy chọn. **Loại `Qwen2.5-3B-Instruct` (~3.09B).** | Đảm bảo chắc chắn `≤ 3.000.000.000` tham số (tránh rủi ro `3.09B` bị kiểm tra tự động loại) và chạy FP16 mượt trên GPU 6–8 GB VRAM không cần lượng tử hóa 4-bit. |
-| 3 | **Cấu trúc phân vai nhóm** | Không quy định số thành viên hay cách chia việc. | Chia **3 vai theo chức năng**: **TV1** (Data/Alignment/Glossary/Aug) — **TV2** (Train/Ablation/Merge/HF) — **TV3** (Chunker/Inference/Eval/NMT Baseline/Đóng gói). | Dữ liệu là cặp song song nên chia theo chức năng tránh trùng lặp 100%, không lệch thuật ngữ và giảm nút cổ chai đầu/cuối. |
-| 4 | **Chiến lược tăng cường dữ liệu** | Chỉ ghi *"có thể augment dữ liệu"*; nếu có thì phải nộp kèm + mô tả. | **Augmentation nội tại** hoàn toàn từ `train_split.csv` (không dùng dữ liệu/API bên ngoài). | An toàn ràng buộc không API, nhất quán văn phong pháp lý, tái lập 100% và dễ kiểm soát chống rò rỉ dữ liệu. |
-| 5 | **Khung thời gian & môi trường chạy** | Chỉ chốt hạn nộp `12/01/2027` và yêu cầu chạy local. | Lập kế hoạch **sprint 12 ngày** (`01/01 → 12/01/2027`), chạy trên **Windows, Python 3.12, GPU RTX 3050 6GB VRAM** *(cùng 3 tài khoản Kaggle miễn phí)*. | Sát thực tế máy kiểm thử và ngân sách thời gian/GPU hiện có của nhóm. |
+| 1 | **Kiến trúc & Chiến lược chọn mô hình** | Chỉ ghi *"Mỗi mô hình ≤ 3B"* và *"cấu hình cho từng chiều dịch"*. | **Benchmark trước khi khóa (Ngày 2–3)** trên 10 bài `val_fast.csv` & RTX 3050 6GB:<br>• **Mặc định:** 1 mô hình 2 chiều `Qwen/Qwen2.5-1.5B-Instruct` (~1.54B) hoặc `Qwen/Qwen3-1.7B` (`enable_thinking=False`).<br>• **Dự phòng tốc độ cao:** 2 mô hình Encoder-Decoder `vinai/vinai-translate-en2vi-v2` + `vi2en-v2` (~420M/chiều).<br>• **Loại bỏ:** `Qwen2.5-3B-Instruct` (~3.09B > 3B) và `Gemma-2-2B-it`. | Văn bản rất dài (~1,4M output tokens trên `public_test.csv`), nên bắt buộc đo thực tế cả **BLEU lẫn tốc độ (giây/tài liệu)** trước khi chốt thay vì đoán mò. |
+| 2 | **Cấu trúc phân vai cân bằng** | Không quy định số thành viên hay cách chia việc. | Chia 3 vai theo chức năng (đã giảm tải cho TV3):<br>• **TV1:** Data, Alignment, Glossary tĩnh, Aug, **Baseline NMT (`baseline_nmt.ipynb`)**, **Metric thuật ngữ/pháp lý (`eval_metrics.py`)**.<br>• **TV2:** Prompt, Benchmark SLM, QLoRA 2 Run lõi, Merge FP16, HF Public, Clean-Machine Test.<br>• **TV3:** Chunker lõi (giao Ngày 2), `inference.py` 1 pha, khung `eval.py`, sinh submission sớm, README/PDF/Zip. | Cân bằng tải suốt 11 ngày, loại nút cổ chai TV3 và giúp TV1 giữ vai trò xuyên suốt sau Ngày 4. |
+| 3 | **Chiến lược dữ liệu & ngân sách huấn luyện** | Chỉ ghi *"có thể augment dữ liệu"*; nếu có thì phải nộp kèm + mô tả. | **Augmentation nội tại** (chỉ từ `train_split.csv`, bỏ `backtrans`) + **Subsampling phân tầng** (~10–20% số chunk sạch ≈ 6–12M tokens/epoch), mỗi Run **1 epoch**, chỉ **2 Run lõi**. | Toàn bộ train hai chiều ~40–50M tokens/epoch vượt xa giới hạn 30h GPU/tuần trên Kaggle T4 nếu chạy nhiều Run × nhiều epoch. |
+| 4 | **Chiến lược thuật ngữ & suy luận** | Đánh giá *Terminology Correctness* & *Consistency*, không quy định cơ chế. | Chỉ dùng **Glossary tĩnh 2 chiều** (`legal_glossary.json`) + **suy luận 1 pha** *(cắt bỏ Dynamic Per-Document Glossary & suy luận 2 pha)*. | Tránh regex mong manh trên đầu ra LLM, giảm độ phức tạp ở 4 module và giữ tốc độ suy luận ổn định. |
+| 5 | **Khung thời gian & môi trường chạy** | Chốt hạn nộp `12/01/2027` và chạy local. | Lộ trình thực tế **Ngày 2 → Ngày 12** (`02/01 → 12/01/2027`, **Mốc 1 cuối Ngày 3**, **sinh `public_test_submission.csv` sớm ở Ngày 8–9**), môi trường **Windows, Python 3.12, GPU RTX 3050 6GB** + 3 tài khoản Kaggle miễn phí. | Sát quỹ thời gian thực tế và đảm bảo luôn có sẵn bài nộp dự phòng trước hạn 3 ngày. |
 
 ---
 
 ## 3. Nhóm B — Toàn bộ lựa chọn kỹ thuật, quy ước & công cụ tự quyết định
 
-### 3.1. Dữ liệu, Split, Alignment, Glossary & Augmentation (TV1)
+### 3.1. Dữ liệu, Split, Alignment, Glossary tĩnh & Augmentation (TV1)
 
-| Hạng mục | Đề bài có yêu cầu? | Chi tiết tự lựa chọn trong 4 file | File bị ảnh hưởng |
+| Hạng mục | Đề bài có yêu cầu? | Chi tiết tự lựa chọn trong 4 file (v3) | File bị ảnh hưởng |
 | :--- | :---: | :--- | :--- |
-| **Tỷ lệ & cách chia Train/Val/ValFast** | Không | Chia **`90/10`**, **`seed=42`**, **phân tầng (`stratify`)** theo cột `category` có sẵn (7 lĩnh vực) → `train_split.csv` (~768 cặp), `val_split.csv` (~86 cặp), và trích **`val_fast.csv` (21 bài = 3 × 7 lĩnh vực)** để đánh giá nhanh & tái sử dụng làm mẫu Human Rubric. | Master, TV1, TV2, TV3 |
+| **Tỷ lệ & cách chia Train/Val/ValFast** | Không | Chia **`90/10`**, **`seed=42`**, phân tầng theo cột **`category`** có sẵn (7 lĩnh vực) → `train_split.csv` (~768), `val_split.csv` (~86), `val_fast.csv` (**21 bài = 3 × 7 lĩnh vực**). Đọc thẳng `en-vi-public_test.csv` (bỏ `openpyxl`). | Master, TV1, TV2, TV3 |
 | **Chuẩn hóa Unicode NFC toàn tuyến** | Không | Chuẩn hóa Unicode **NFC** ở cả **4 điểm**: `split_data.py`, `glossary.py`, `inference.py` (đầu vào & đầu ra), và `eval.py` (xử lý `59/854` bài tiếng Việt gốc NFD). | Master, TV1, TV3 |
-| **Module căn chỉnh song song `src/aligner.py`** | Không | Tách riêng với `src/chunker.py` đơn ngữ; tách riêng phần Quốc hiệu/Căn cứ, dùng regex `(?m)^\s*(?:\*\*)?(?:Article|Điều)\s+(\d+[a-zA-ZđĐ]?)\s*[\.:]` sau `\n\s*\n` **kèm kiểm tra số điều tăng đơn điệu**, fallback cho `81` bài không có `Điều` và `988` `Điều` dài. | Master, TV1 |
-| **Bộ lọc chất lượng căn chỉnh & Spot-check** | Không | Bỏ cặp rỗng/chỉ có tiêu đề, bỏ cặp lệch bảng pipe (nếu có), lọc tỷ lệ độ dài `vi_chars/en_chars` ngoài khoảng **`[0.62, 1.45]`** (theo số liệu thật: P01 `0.70`, P50 `0.89`, P99 `1.30`), kiểm tra khớp chữ số/mã số; **manual spot-check ≥ 20 cặp** (mục tiêu ≥ 95%). | TV1 |
-| **Glossary Prompting 2 tầng (Tĩnh + Động)** | Không *(đề chỉ đánh giá thuật ngữ)* | Dùng cả **Glossary tĩnh** từ `train_split.csv` lẫn **Dynamic Per-Document Term Extractor** truyền qua **suy luận 2 pha**. | Master, TV1, TV2, TV3 |
-| **Schema `data/glossary/legal_glossary.json`** | Không | Tự đặt cấu trúc JSON gồm `"version"`, `"modals_and_conditions"` (`en`, `vi`, `note`), `"terms"` (`en`, `vi`, `domains`, `priority`). Gợi ý quy mô **150–400 mục** chất lượng. | TV1, TV2, TV3 |
-| **API `src/glossary.py` & lọc nhiễu** | Không | Tự định nghĩa **4 hàm**: `load_glossary`, `extract_doc_defined_terms`, `extract_doc_memory_from_translation`, `match_glossary_for_chunk` với mặc định **`max_items=15`**. Bắt cả mẫu ngoặc đơn lẫn **`Điều 2. Giải thích từ ngữ` / `Article 2. Definitions`**, tránh khớp nhầm `"may"` với tháng `"May"`. | TV1, TV2, TV3 |
-| **Chi tiết Augmentation nội tại** | Không | Tự đặt 5 mức `granularity` (`doc`, `section`, `clause`, `window` gộp **2–4 điều khoản liên tiếp**, `backtrans` tùy chọn), bắt buộc **`src_tokens + tgt_tokens + 350 <= 3072`** (chống cắt cụt), schema **7 cột** `aug_bidirectional.csv`, kiểm định giao rỗng `parent_sample_id ∩ val_split.sample_id = ∅`. | Master, TV1, TV2 |
-| **Mẫu hồ sơ `data/augmented/data_card.md`** | Đề yêu cầu *mô tả*, không có mẫu | Tự thiết kế mẫu Markdown 5 mục: Nguồn dữ liệu, Phương pháp tạo, Bộ lọc & chống rò rỉ, Bảng thống kê số lượng, Cách sử dụng khi huấn luyện. | TV1 |
+| **Dùng chung logic cắt (`aligner.py` gọi `chunker.py`)** | Không | `src/aligner.py` (TV1) **import trực tiếp `split_markdown_chunks` từ `src/chunker.py` (TV3)** cho cả EN & VI rồi ghép cặp theo `article_num` / vị trí, đảm bảo train và inference cùng phân bố độ dài chunk. | Master, TV1, TV3 |
+| **Bộ lọc căn chỉnh, Subsampling & Spot-check** | Không | Lọc cặp rỗng, tỷ lệ `vi_chars/en_chars` ngoài **`[0.62, 1.45]`**, lệch chữ số/mã hiệu, hoặc vượt `3072` tokens; **subsampling phân tầng ~10–20%** cho Run 1; **manual spot-check ≥ 20 cặp** (mục tiêu ≥ 95%). | TV1, TV2 |
+| **Glossary tĩnh 2 chiều (`legal_glossary.json` & `src/glossary.py`)** | Không | 150–400 mục chất lượng (`modals_and_conditions` + `terms` theo 7 `category`). `src/glossary.py` chỉ có **2 hàm** (`load_glossary`, `match_glossary_for_chunk`, `max_items=15`, bỏ qua `"May <năm/ngày>"`). | Master, TV1, TV2, TV3 |
+| **Augmentation nội tại (`aug_bidirectional.csv`)** | Không | 4 mức `granularity` (`doc`, `section`, `clause`, `window` gộp **2–3 điều khoản liên tiếp** trong trần `3072` tokens; **bỏ `backtrans`**), subsampling ngân sách ~8–14M tokens cho Run 2, assertion zero-leakage + `data_card.md` 5 mục. | Master, TV1, TV2 |
+| **Baseline NMT (`notebooks/baseline_nmt.ipynb`)** | Không | Chuyển sang **TV1** (Kaggle #3): chạy `vinai/vinai-translate-en2vi-v2` + `vi2en-v2` (~420M/chiều, hoặc `EnViT5-base`) **có unwrap dòng ngắt cứng ~100 ký tự**, vừa benchmark Mốc 1 vừa làm Baseline NMT full `val_split`. | Master, TV1, TV2 |
+| **Module `src/eval_metrics.py`** | Không | Chuyển sang **TV1**: 3 hàm `compute_terminology_correctness`, `compute_terminology_consistency` (thuật ngữ lặp ≥ 2 lần/bài), `compute_legal_auto_accuracy` (modals/ngoại lệ, số liệu, ngày/thời hạn, mã văn bản, cấu trúc Markdown). | Master, TV1, TV3 |
 
 ### 3.2. Mô hình, Prompt, Huấn luyện QLoRA & Ablation (TV2)
 
-| Hạng mục | Đề bài có yêu cầu? | Chi tiết tự lựa chọn trong 4 file | File bị ảnh hưởng |
+| Hạng mục | Đề bài có yêu cầu? | Chi tiết tự lựa chọn trong 4 file (v3) | File bị ảnh hưởng |
 | :--- | :---: | :--- | :--- |
-| **2 Baseline đối chiếu** | Không | Chạy **`EnViT5-base` (~275M) hoặc `NLLB-200-distilled-600M`** (TV3 trên Kaggle #3, **có unwrap dòng ngắt cứng ~100 ký tự trong từng đoạn**) và **`Zero-shot SLM`** chưa fine-tune (TV2). | Master, TV2, TV3 |
-| **Thiết kế 3 vòng Ablation** | Không | **`Run 1` (`LoRA Base`) → `Run 2` (`+ Intrinsic Aug`) → `Run 3` (`+ Static & Dynamic Glossary Prompting`)** trên cùng `val_split.csv`. *(Thêm ghi chú `Run 2b` tùy chọn khi tune `r`/`lr`.)* | Master, TV2, TV3 |
-| **Cấu hình QLoRA & Kaggle** | Đề chỉ khuyến nghị LoRA Kaggle | `BitsAndBytesConfig` 4-bit **NF4**, `double_quant=True`, `bnb_4bit_compute_dtype=torch.float16`, **`fp16=True` / `bf16=False`**, `optim="paged_adamw_8bit"`, `gradient_checkpointing=True`, `save_strategy="epoch"`, **`save_total_limit=2`**. | Master, TV2 |
-| **Siêu tham số LoRA & Training** | Không | `r=16` (thử `r=32`), `lora_alpha=32/64`, `lora_dropout=0.05`, 7 `target_modules` (`q_proj`, `k_proj`, `v_proj`, `o_proj`, `gate_proj`, `up_proj`, `down_proj`), `lr=2e-4` (hoặc `1.5e-4`), `cosine`, `warmup_ratio=0.05`, **`max_seq_len=3072` (filter-drop mẫu vượt trần, cấm truncation)**, 2–3 epochs, cân bằng mẫu `en2vi`/`vi2en` mỗi epoch. | TV2 |
+| **Thiết kế 2 vòng Ablation lõi** | Không | **Baseline NMT** (TV1) vs **Zero-shot SLM** vs **`Run 1` (`LoRA Base`)** vs **`Run 2` (`+ Glossary & Window Aug`)** — **1 epoch/Run** trên dữ liệu subsampled *(cắt bỏ Run 3 riêng, Run 2b và Gemma-2-2B-it)*. | Master, TV2, TV3 |
+| **Cấu hình QLoRA & Kaggle** | Đề chỉ khuyến nghị LoRA Kaggle | 4-bit **NF4**, `double_quant=True`, `bnb_4bit_compute_dtype=torch.float16`, **`fp16=True` / `bf16=False`**, `optim="paged_adamw_8bit"`, `gradient_checkpointing=True`, `save_strategy="steps"` (`save_steps=200`), **`save_total_limit=2`**. | Master, TV2 |
+| **Siêu tham số LoRA & Training** | Không | `r=16`, `lora_alpha=32`, `lora_dropout=0.05`, 7 `target_modules` (`q/k/v/o/gate/up/down_proj`), `lr=2e-4`, `cosine`, `warmup_ratio=0.05`, **`max_seq_len=3072` (filter-drop, cấm truncation)**, **1 epoch**, glossary dropout **15–20%** ở Run 2. | TV2 |
 | **Completion-only loss masking** | Không | Gán `labels = -100` cho toàn bộ token `system` + `user` prompt (kể cả Glossary), chỉ tính loss trên token bản dịch `assistant` + EOS. | Master, TV2 |
-| **Glossary dropout** | Không | Ngẫu nhiên bỏ trống Glossary ở **`~15–20%`** mẫu huấn luyện Run 3 để tránh phụ thuộc cứng khi chunk không khớp từ điển. | TV2 |
-| **Quy trình Merge FP16 & kiểm tra 3B** | Đề khuyến nghị *gộp adapter* | Tự quy định chi tiết: **nạp lại base model ở `torch.float16`** (cấm merge trực tiếp lên 4-bit), gọi `merge_and_unload()`, lưu `safetensors` với **`max_shard_size="2GB"`**, lưu kèm tokenizer, chạy `assert sum(p.numel() for p in model.parameters()) <= 3_000_000_000`, smoke test sau merge và kiểm tra repo HF bằng trình duyệt ẩn danh. | Master, TV2, TV3 |
-| **Module `src/prompt_builder.py`** | Không | Tự định nghĩa 3 hàm dùng chung train & inference: `build_messages`, `build_training_example`, `format_prompt` (tự động truyền `enable_thinking=False` nếu gặp họ `Qwen3`). | Master, TV2, TV3 |
-| **Bố trí `./models/`, `download_models.py` & `inference_config.json`** | Đề chỉ ghi *tải model vào `./models`* | Đặt trực tiếp file checkpoint (`config.json`, `safetensors`, `tokenizer`) trong `./models/` (không tách thư mục con); viết `scripts/download_models.py` dùng `snapshot_download`; lưu siêu tham số từng chiều trong `config/inference_config.json`. | Master, TV2, TV3 |
+| **Quy trình Merge FP16 & kiểm định 3B** | Đề khuyến nghị *gộp adapter* | Nạp lại **base model ở `torch.float16`** (cấm merge trực tiếp lên 4-bit), `merge_and_unload()`, lưu `safetensors` (`max_shard_size="2GB"`) + tokenizer, `assert total_params <= 3_000_000_000`, smoke test và kiểm tra HF bằng trình duyệt ẩn danh. | Master, TV2, TV3 |
+| **Module `src/prompt_builder.py`** | Không | 3 hàm dùng chung train & inference: `build_messages` *(bỏ `doc_memory`)*, `build_training_example`, `format_prompt` (tự động `enable_thinking=False` nếu gặp `Qwen3`). | Master, TV2, TV3 |
+| **Bố trí `./models/`, `download_models.py` & `inference_config.json`** | Đề chỉ ghi *tải model vào `./models`* | Đặt trực tiếp checkpoint trong `./models/` (hoặc `/en2vi`, `/vi2en` nếu kích hoạt nhánh dự phòng NMT); `scripts/download_models.py` dùng `snapshot_download`; `config/inference_config.json` có trường `architecture` + siêu tham số từng chiều. | Master, TV2, TV3 |
 
-### 3.3. Chunker, Suy luận local Windows & Bộ đánh giá `src/eval.py` (TV3)
+### 3.3. Chunker lõi, Suy luận 1 pha local Windows & Bộ đánh giá `src/eval.py` (TV3)
 
-| Hạng mục | Đề bài có yêu cầu? | Chi tiết tự lựa chọn trong 4 file | File bị ảnh hưởng |
+| Hạng mục | Đề bài có yêu cầu? | Chi tiết tự lựa chọn trong 4 file (v3) | File bị ảnh hưởng |
 | :--- | :---: | :--- | :--- |
-| **Thuật toán & API `src/chunker.py`** | Không *(đề chỉ yêu cầu giữ Markdown)* | Tự định nghĩa 3 hàm `split_markdown_chunks` (mặc định **`max_chunk_tokens=1024`**, trả 6 trường gồm thêm **`is_definition_chunk`**), `reconstruct_markdown`, `postprocess_translation`. Ưu tiên bố cục khoảng trắng/Quốc hiệu 2 cột/regex `Article|Điều` đơn điệu/fallback cho `81` bài không có `Điều` & `988` `Điều` dài; giữ xử lý bảng pipe `\|...\|` (lặp header) làm dự phòng Private Test. | Master, TV3 |
-| **Hậu xử lý tất định** | Không | Tự thêm bước regex cắt lời dẫn thừa (`Dưới đây là bản dịch:`, `Here is the translation:`, ...), bỏ code fence ` ```markdown ` thừa & `<think>...</think>`, xuất danh sách `warnings` kiểm tra lệch số liệu, ngày/thời hạn, mã văn bản, tham chiếu và số cột bảng. | Master, TV3 |
-| **Chiến lược chạy GPU Windows RTX 3050 6GB** | Không | Chạy **`torch.float16` + `attn_implementation="sdpa"`** (loại `vLLM`/`flash-attn` do khó build trên Windows); chỉ fallback 4-bit `bitsandbytes` khi VRAM trống **`< 5 GB`**; gặp `OutOfMemoryError` tự giảm đôi `batch_size` tới `1` và `empty_cache()`. Khi eval full `val_split.csv` trên Kaggle `T4×2` thì chạy **song song 2 GPU**. | Master, TV2, TV3 |
-| **Suy luận 2 Pha, Token-Budget Batching & `max_new_tokens` động** | Không | **Pha 1** dịch batch chunk định nghĩa → trích `doc_memory`; **Pha 2** gắn `doc_memory` + length-sorted **Dynamic Token-Budget Batching** (**`max_batch_tokens=2048–3072`**, **`logits_to_keep=1`**, `padding_side="left"`); greedy decoding **`do_sample=False`**, `repetition_penalty=1.0`, `use_cache=True`; công thức `max_new_tokens` động: `en2vi` (`length_ratio=1.6`, `extra_tokens=64`, `cap=1800`), `vi2en` (`length_ratio=1.4`, `extra_tokens=64`, `cap=1600`). | Master, TV2, TV3 |
-| **Quy chuẩn CSV Windows & Mock Edge Cases** | Đề yêu cầu *UTF-8 & dịch độc lập* | Bật **`$env:PYTHONUTF8 = "1"`**, đọc `encoding="utf-8-sig"`, ghi `encoding="utf-8"` + **`lineterminator="\n"`**, quoting `csv.QUOTE_MINIMAL`/`QUOTE_ALL`; kiểm định bằng `pandas.read_csv()` (không dùng `wc -l`). Tự tạo **4 file mock biên**: `mock_en_only.csv`, `mock_vi_only.csv`, `mock_mixed_nan.csv`, `mock_multiline_md.csv`. | Master, TV3 |
-| **Tokenizer `SacreBLEU` & metric phụ** | Đề chỉ ghi *SacreBLEU* | Tự chọn `tokenize="13a"` cho `vi2en` và `tokenize="intl"` cho `en2vi` (in kèm `signature`), gợi ý bổ sung **`chrF++`** làm chỉ số phụ. | Master, TV3 |
-| **Công thức tự động hóa 3 tiêu chí pháp lý** | Đề chỉ mô tả định tính | - `Terminology Correctness`: micro/macro tỷ lệ xuất hiện thuật ngữ đích trong `prediction`.<br>- `Terminology Consistency`: tỷ lệ thuật ngữ/định nghĩa lặp **`≥ 2 lần`** trong 1 văn bản được dịch nhất quán 1 cách dịch.<br>- `Legal Translation Accuracy` (auto): tỷ lệ bảo toàn động từ tình thái/điều kiện/ngoại lệ + số liệu, thời hạn, ký hiệu, số tiêu đề `#` & dòng bảng Markdown. | Master, TV3 |
-| **Human Rubric chấm thủ công** | Không | Tự thêm cờ `--export_rubric_samples 21` lấy ngẫu nhiên (`seed=42`) **14–21 tài liệu (2–3 mẫu × 7 lĩnh vực)**, thang điểm **1–5** cho 4 cột (`Obligation_Rights`, `Conditions_Exceptions`, `Terminology`, `Markdown_Preservation`), 3 thành viên đồng chấm độc lập. | Master, TV1, TV2, TV3 |
-| **Cách đo Peak VRAM & Peak CPU RAM** | Đề chỉ ghi *bộ nhớ cao nhất* | GPU VRAM: `reset_peak_memory_stats()` + `max_memory_allocated()` & `max_memory_reserved()` (MB). CPU RAM: **`psutil.Process().memory_info().rss`** (MB) — chủ động loại `tracemalloc` vì bỏ sót bộ nhớ C++ của PyTorch. | Master, TV3 |
+| **Thuật toán & API `src/chunker.py`** | Không *(đề chỉ yêu cầu giữ Markdown)* | 3 hàm `split_markdown_chunks` (`max_chunk_tokens=1024`, trả 6 trường gồm **`article_num`** để `aligner.py` dùng chung; **bỏ `is_definition_chunk`**), `reconstruct_markdown`, `postprocess_translation`. Xử lý Quốc hiệu 2 cột, `Article|Điều` đơn điệu, fallback `Chương/I./1./a)/\n\s*\n`, dự phòng bảng `|...|` cho Private Test. | Master, TV1, TV3 |
+| **Suy luận 1 Pha & Token-Budget Batching trên RTX 3050 6GB** | Không | `torch.float16` + `attn_implementation="sdpa"` (fallback 4-bit khi VRAM `< 5 GB`), **1 pha duy nhất**, length-sorted **Dynamic Token-Budget Batching** (`max_batch_tokens=2048–3072`, `logits_to_keep=1`, **`padding_side="left"`**), `max_new_tokens` động (`en2vi`: ratio `1.6`, cap `1800`; `vi2en`: ratio `1.4`, cap `1600`), `do_sample=False`, lưu checkpoint tạm mỗi 5 tài liệu, tự giảm batch khi OOM. | Master, TV2, TV3 |
+| **Quy chuẩn CSV Windows & 4 Mock biên** | Đề yêu cầu *UTF-8 & dịch độc lập* | `$env:PYTHONUTF8 = "1"`, đọc `utf-8-sig`, ghi `utf-8` + `lineterminator="\n"`, kiểm tra bằng `pandas.read_csv()`. Tự tạo 4 file mock: `mock_en_only`, `mock_vi_only`, `mock_mixed_nan`, `mock_multiline_md`. | Master, TV3 |
+| **Tokenizer `SacreBLEU` & Peak Memory** | Đề chỉ ghi *SacreBLEU* & *bộ nhớ cao nhất* | `tokenize="13a"` cho `vi2en`, `tokenize="intl"` cho `en2vi` (kèm signature). GPU VRAM: `reset_peak_memory_stats` + `max_memory_allocated`/`reserved` (MB). CPU RAM: **`psutil.Process().memory_info().rss`** (loại `tracemalloc`). | Master, TV3 |
+| **Human Rubric trên đoạn trích 1–2k ký tự** | Không | `--export_rubric_samples 21 --excerpt_chars 1500` trích đoạn tiêu biểu (~1.000–2.000 ký tự, 2–3 điều khoản có quyền/nghĩa vụ/ngoại lệ/số liệu) từ `val_fast.csv` để 3 người chấm độc lập thang 1–5 (thay vì đọc 21 văn bản 29k ký tự). | Master, TV1, TV2, TV3 |
 
-### 3.4. Tổ chức dự án, Quy trình Git, Lộ trình, Báo cáo & Vấn đáp
+### 3.4. Tổ chức dự án, Lộ trình, Báo cáo & Vấn đáp
 
-| Hạng mục | Đề bài có yêu cầu? | Chi tiết tự lựa chọn trong 4 file |
+| Hạng mục | Đề bài có yêu cầu? | Chi tiết tự lựa chọn trong 4 file (v3) |
 | :--- | :---: | :--- |
-| **Cây thư mục & tên module/script** | Chỉ cố định `inference.py`, `./models`, `README.md`, `public_test_submission.csv`, report PDF | Tự đặt toàn bộ cấu trúc `src/*.py`, `notebooks/*.ipynb`, `config/inference_config.json`, `scripts/download_models.py`, `data/splits/`, `data/glossary/`, `data/augmented/`, `report/part1..3_*.md` và đặt **`public_test_submission.csv` ở thư mục gốc**. |
-| **Quy trình Git** | Không | 3 nhánh `feat/tv1-data-glossary`, `feat/tv2-train-ablation`, `feat/tv3-inference-eval`, merge vào `main` qua PR tại các mốc đồng bộ; không commit `.safetensors` nặng. |
-| **Lịch chi tiết & các mốc đệm** | Chỉ chốt `23:59 12/01` & `14/01` | 4 giai đoạn: **Mốc 1** (Cuối Ngày 2), **bàn giao dữ liệu & Kaggle #1** (Cuối Ngày 4), **Mốc 2** (Cuối Ngày 6), **Mốc Freeze** (Cuối Ngày 9), **nộp sớm trước `20:00` ngày 12/01** (đệm 4 giờ), **Mock Q&A 60–90 phút** (Ngày 13). |
-| **Bài kiểm thử sạch (Clean-Machine Test)** | Không | Yêu cầu TV2 giải nén chính tệp `.zip` cuối sang thư mục mới, tạo venv sạch, cài `requirements.txt`, tải HF và chạy lại CLI đề bài. |
-| **Dàn ý Báo cáo & Script `.zip`** | Đề chỉ ghi *report PDF* & *đóng zip* | Chia viết song song `part1` / `part2` / `part3` → ghép `report/Final_Report.pdf`; script PowerShell gom qua thư mục staging `..\submit_staging` → nén `..\legal_mt_submission.zip` (kèm `data/splits/public_test.csv` ~5.6 MB cho Clean-Machine Test; loại trừ `./models/`, `.venv/`, `.git/`, `__pycache__/`). |
-| **Ngân hàng câu hỏi vấn đáp** | Không | Tự biên soạn **18 câu hỏi dự đoán** (6 câu/thành viên) và phân công trọng tâm trả lời khi bảo vệ ngày `14/01/2027`. |
+| **Lịch thực tế & Mốc đệm** | Chỉ chốt `23:59 12/01` & `14/01` | **Mốc 1 (Cuối Ngày 3):** Chốt splits, benchmark & khóa backbone, `chunker.py` + `aligner.py` v1. **Mốc 2 (Cuối Ngày 7):** Chốt kết quả 2 Run lõi. **Ngày 8–9:** Merge HF & **sinh sớm `public_test_submission.csv`**. **Mốc Freeze (Cuối Ngày 9).** Nộp sớm trước `20:00 12/01`. |
+| **Clean-Machine Test & Đóng `.zip`** | Không | TV2 giải nén `.zip` cuối sang thư mục mới, tạo venv sạch, cài `requirements.txt`, tải HF và chạy lại CLI đề bài. Script PowerShell gom qua staging (kèm `data/splits/public_test.csv`, loại `./models/`, `.venv/`, `.git/`, `__pycache__/`). |
+| **Báo cáo & Mock Q&A** | Đề chỉ ghi *report PDF* & *vấn đáp 14/01* | Chia viết `part1/2/3` → ghép `report/Final_Report.pdf`; 18 câu hỏi vấn đáp dự đoán (6 câu/thành viên) + diễn tập chéo 60–90 phút Ngày 13. |
 
 ---
 
@@ -101,5 +89,5 @@
 
 | Mức độ ảnh hưởng | Các mục có thể đổi ngay không ảnh hưởng người khác | Các mục *Interface Contract* (cần cả 3 người thống nhất lại nếu đổi) |
 | :--- | :--- | :--- |
-| **Cục bộ (1 thành viên tự chỉnh)** | Quy mô Glossary (150–400), ngưỡng lọc `[0.62, 1.45]`, spot-check 20 cặp, `r`/`alpha`/`lr`/`epochs`, `glossary dropout`, `max_batch_tokens`, `length_ratio`, bỏ `backtrans`, rút gọn câu hỏi vấn đáp, tên file `.zip`. | — |
-| **Liên nhóm (phải đồng bộ cả 3–4 file)** | — | Backbone chính (`Qwen2.5-1.5B-Instruct`), 1 mô hình vs 2 mô hình, tỷ lệ/seed split `train_split`/`val_split`, schema `aug_bidirectional.csv` & `legal_glossary.json`, chữ ký hàm trong `glossary.py` / `prompt_builder.py` / `chunker.py`, vị trí `./models/` & `public_test_submission.csv`, quy định Human Rubric và mốc Freeze. |
+| **Cục bộ (1 thành viên tự chỉnh)** | Quy mô Glossary (150–400), ngưỡng lọc `[0.62, 1.45]`, tỷ lệ subsampling (10–20%), `r`/`alpha`/`lr`, `glossary dropout`, `max_batch_tokens`, `length_ratio`, `excerpt_chars`, tên file `.zip`. | — |
+| **Liên nhóm (phải đồng bộ cả 5 file)** | — | Kết quả chốt backbone tại Mốc 1 (`Qwen` 1 model vs `vinai-translate` 2 model), tỷ lệ/seed split `train_split`/`val_split`/`val_fast`, chữ ký hàm trong `chunker.py` / `glossary.py` / `prompt_builder.py` / `eval_metrics.py`, cấu trúc `./models/` & `inference_config.json`, mốc Freeze. |
