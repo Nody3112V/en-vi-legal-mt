@@ -1,8 +1,8 @@
 # Playbook Thực Chiến — Thành Viên 3 (TV3): Chunker, Inference Tối Ưu, Đánh Giá 5 Tiêu Chí, Baseline NMT & Đóng Gói
 
-> **Tài liệu liên kết:** [phan_cong_cong_viec_legal_mt.md](phan_cong_cong_viec_legal_mt.md)
-> **Mô hình chính mặc định:** `Qwen/Qwen2.5-1.5B-Instruct` (~**1.54B** tham số, chạy FP16 trực tiếp ~3.1 GB VRAM, **không cần 4-bit** trên GPU 6–8 GB).
-> **Môi trường máy local tham chiếu:** **Windows + GPU NVIDIA 6–8 GB VRAM** (`PyTorch CUDA` + `attn_implementation="sdpa"`, tránh build `vLLM`/`flash-attn` vốn dễ lỗi trên Windows).
+> **Tài liệu liên kết:** [Phan_cong_chung.md](Phan_cong_chung.md)
+> **Mô hình chính mặc định:** `Qwen/Qwen2.5-1.5B-Instruct` (~**1.54B** tham số, chạy FP16 trực tiếp ~3.1 GB VRAM, **không cần 4-bit** trên RTX 3050 6GB).
+> **Môi trường máy local tham chiếu:** **Windows, Python 3.12, GPU NVIDIA RTX 3050 6GB VRAM** (`PyTorch CUDA` + `attn_implementation="sdpa"`, tránh build `vLLM`/`flash-attn` vốn dễ lỗi trên Windows).
 > **Tài nguyên bổ sung:** **Kaggle #3** để chạy Baseline NMT truyền thống (`EnViT5-base` hoặc `NLLB-200-distilled-600M`).
 
 ---
@@ -52,19 +52,27 @@ def split_markdown_chunks(
     max_chunk_tokens: int = 1024,
 ) -> list[dict]:
     """
-    Tách văn bản đơn ngữ dài thành các chunk bảo toàn Markdown.
+    Tách văn bản đơn ngữ dài thành các chunk, ưu tiên bố cục văn bản pháp luật Việt Nam thực tế
+    (căn lề khoảng trắng, ngắt dòng cứng ~100 ký tự, tùy chọn in đậm **Điều X.**).
     Mỗi dict trả về gồm:
       {
         "chunk_id": int,
         "text": str,
         "leading_sep": str,
         "trailing_sep": str,
-        "is_table": bool
+        "is_table": bool,
+        "is_definition_chunk": bool
       }
     Quy tắc:
-    - Ưu tiên cắt tại tiêu đề (#, ##, ###) và điều khoản (Điều X, Article X, Section X).
-    - Không cắt ngang giữa bảng Markdown (|...|) hoặc danh sách đang liền mạch.
-    - Nếu 1 bảng vượt max_chunk_tokens: chia theo nhóm dòng và lặp lại dòng header + separator của bảng.
+    - Tách riêng phần mở đầu (Quốc hiệu – Tiêu ngữ 2 cột căn khoảng trắng + Căn cứ) trước Chapter I/Chương I/Article 1/Điều 1.
+    - Nhận diện điều khoản bằng regex: r'(?m)^\s*(?:\*\*)?(?:Article|Điều)\s+(\d+[a-zA-ZđĐ]?)\s*[\.:]'
+      sau dòng trống (\n\s*\n) KÈM kiểm tra chuỗi số điều tăng đơn điệu (loại tham chiếu chéo rớt dòng).
+    - Fallback cho 81 bài không có Điều & 988 Điều dài (>1024 tokens):
+      Chapter/Chương → mục La Mã (I., II.) → khoản (1.) → điểm (a)) → đoạn văn (\n\s*\n).
+    - Đánh dấu is_definition_chunk=True cho khối chứa 'Điều 2. Giải thích từ ngữ'/'Article 2. Definitions'
+      hoặc mẫu '(sau đây gọi là...)' / 'hereinafter referred to as...' để chạy Pha 1 của inference.py.
+    - Dự phòng Private Test: vẫn không cắt ngang bảng Markdown (|...|) hoặc danh sách liền mạch;
+      nếu 1 bảng vượt max_chunk_tokens thì chia theo nhóm dòng và lặp lại header + separator.
     """
 
 def reconstruct_markdown(translated_chunks: list[dict]) -> str:
@@ -121,20 +129,24 @@ python src/eval.py --pred val_preds_run3.csv --ref data/splits/val_split.csv --g
 - [ ] Dựng `inference.py` v1 (chạy được end-to-end với base model trong `./models/`): xử lý an toàn cột `english_markdown` / `vietnamese_markdown`, giữ nguyên thứ tự `sample_id`, xuất đúng `sample_id,vi_prediction,en_prediction`.
 - [ ] Chạy thử trên `data/splits/public_test.csv` để xác nhận pipeline chạy thông từ đầu đến cuối trước khi tối ưu sâu.
 - [ ] Trên **Kaggle #3**, chạy `notebooks/baseline_nmt.ipynb` (**`EnViT5-base`** ~275M hoặc **`NLLB-200-distilled-600M`**) trên `val_split.csv`, lưu `val_preds_baseline_nmt.csv`.
+  * **Bắt buộc unwrap hard-wrap:** Dữ liệu gốc bị ngắt dòng cứng ~100 ký tự/dòng kèm 2 dấu cách thụt đầu dòng; phải nối các dòng liên tiếp trong cùng đoạn văn (ngăn bởi `\n\s*\n`, **trừ phần Quốc hiệu 2 cột**) thành câu hoàn chỉnh trước khi đưa vào `EnViT5`/`NLLB`.
 - [ ] Khởi tạo khung `src/eval.py` v1 (SacreBLEU cơ bản) để chấm thử `val_preds_baseline_nmt.csv` và `val_preds_zeroshot.csv` của TV2.
 - [ ] Chốt **Mốc 1 (Cuối Ngày 2)** cùng TV1 & TV2.
 
 ### Ngày 3–4 (`03–04/01/2027`) — Hoàn thiện `src/chunker.py` & Hậu xử lý tất định
-- [ ] Xử lý triệt để các ca khó của văn bản pháp luật Markdown:
-  * Bảng Markdown dài vượt `max_chunk_tokens` → tách theo cụm dòng, **lặp lại dòng header + dòng `|---|---|`**.
-  * Danh sách lồng nhau (`1.`, `1.1.`, `(a)`, `-`) → giữ trọn trong cùng chunk nếu còn trong ngưỡng token.
-  * Giữ nguyên tiêu đề đi kèm đoạn nội dung ngay dưới nó (không để tiêu đề "mồ côi" nằm cuối chunk trước).
+- [ ] Xử lý triệt để các ca khó của **văn bản pháp luật thực tế** (ngắt dòng cứng ~100 ký tự, căn lề khoảng trắng, `0/854` bài có bảng pipe, chỉ `3/854` bài có `#`):
+  * Tách riêng khối **Quốc hiệu – Tiêu ngữ 2 cột** & Căn cứ ở đầu văn bản, giữ nguyên khoảng trắng căn cột.
+  * Nhận diện `Article/Điều` theo đoạn trống `\n\s*\n` + cho phép khoảng trắng đầu dòng / `**` + kiểm tra số điều tăng đơn điệu.
+  * Fallback phân cấp cho `81` bài không có `Điều` và `988` `Điều` dài (> 800 từ EN): `Chapter/Chương` → `I.` → `1.` → `a)` → `\n\s*\n`.
+  * Vẫn giữ bảo toàn bảng Markdown `|...|` (lặp lại header + `|---|---|` nếu bảng dài) & danh sách lồng nhau làm dự phòng an toàn cho Private Test.
+  * Giữ nguyên tiêu đề đi kèm đoạn nội dung ngay dưới nó (không để tiêu đề "mồ côi" nằm cuối chunk trước) và gán cờ `is_definition_chunk=True` cho chunk định nghĩa.
 - [ ] Hoàn thiện `postprocess_translation`:
   * Regex cắt lời dẫn thừa (`Dưới đây là bản dịch...`, `Here is the translation...`, `Translation:`), bỏ ```markdown bao ngoài và `<think>...</think>`.
   * Kiểm tra bảo toàn & xuất `warnings`: tập chữ số/số tiền, định dạng ngày/thời hạn, số hiệu văn bản (`.../NĐ-CP`, `.../TT-...`, `.../QH`), tham chiếu điều khoản và số cột bảng.
 - [ ] Viết unit test nhỏ (3–4 văn bản mẫu có bảng dài, danh sách, dấu ngoặc kép, xuống dòng liên tiếp) xác nhận tách → giả lập dịch → ghép lại **không mất cấu trúc**.
 
 ### Ngày 5–6 (`05–06/01/2027`) — Hoàn thiện `src/eval.py` đủ 5 tiêu chí & Mốc 2
+- [ ] **Chuẩn hóa Unicode NFC bắt buộc:** Gọi `unicodedata.normalize("NFC", text)` trên cả `ref`, `pred` và `source` trước khi tính mọi metric (tránh phạt sai do `59/854` bài tiếng Việt gốc chứa NFD).
 - [ ] **Tiêu chí 1 — Translation Quality (`SacreBLEU`):**
   * Chiều `vi2en`: `sacrebleu.corpus_bleu(..., tokenize="13a")`.
   * Chiều `en2vi`: `sacrebleu.corpus_bleu(..., tokenize="intl")` *(ghi rõ tokenizer & `bleu.format(signature=True)` vào file JSON/báo cáo; có thể in thêm `chrF++` làm chỉ số đối chiếu)*.
@@ -142,7 +154,7 @@ python src/eval.py --pred val_preds_run3.csv --ref data/splits/val_split.csv --g
 - [ ] **Tiêu chí 3 — Terminology Consistency:** Với các thuật ngữ/định nghĩa xuất hiện ≥ 2 lần trong cùng một văn bản, đo tỷ lệ bản dịch giữ nhất quán **1 cách dịch duy nhất** xuyên suốt văn bản (tính trung bình theo tài liệu).
 - [ ] **Tiêu chí 4 — Legal Translation Accuracy:**
   * *Tự động:* Tỷ lệ bảo toàn **động từ tình thái & ngoại lệ** (*shall/must/may/shall not/unless/except* ↔ *phải/có nghĩa vụ/có quyền/không được/trừ trường hợp*), số liệu, thời hạn, ký hiệu văn bản, số tiêu đề (`#`) & số dòng bảng Markdown.
-  * *Human Rubric:* Cờ `--export_rubric_samples 21` lấy ngẫu nhiên có `seed=42` **3 tài liệu × 7 lĩnh vực** → xuất CSV gồm `sample_id, domain, direction, source, ref, pred` kèm cột trống chấm điểm 1–5 (`Obligation_Rights`, `Conditions_Exceptions`, `Terminology`, `Markdown_Preservation`, `Comment`).
+  * *Human Rubric:* Tái sử dụng trực tiếp **21 tài liệu phân tầng trong `data/splits/val_fast.csv` (3 bài × 7 lĩnh vực)** (hoặc cờ `--export_rubric_samples 21` với `seed=42`) → xuất CSV gồm `sample_id, domain, direction, source, ref, pred` kèm cột trống chấm điểm 1–5 (`Obligation_Rights`, `Conditions_Exceptions`, `Terminology`, `Markdown_Preservation`, `Comment`).
 - [ ] **Tiêu chí 5 — Inference Time & Peak Memory:**
   * Đo **thời gian trung bình (giây/tài liệu)** & tổng thời gian chạy.
   * **Peak GPU VRAM:** Gọi `torch.cuda.reset_peak_memory_stats()` trước khi suy luận, ghi cả `torch.cuda.max_memory_allocated() / 1024**2` và `torch.cuda.max_memory_reserved() / 1024**2` (MB).
@@ -150,17 +162,21 @@ python src/eval.py --pred val_preds_run3.csv --ref data/splits/val_split.csv --g
 - [ ] Chấm đủ `Baseline NMT`, `Zero-shot`, `Run 1`, `Run 2` tại **Mốc 2 (Cuối Ngày 6)**.
 
 ### Ngày 7–8 (`07–08/01/2027`) — Tối ưu hóa `inference.py` & `scripts/download_models.py`
-- [ ] Tối ưu `inference.py` cho **Windows + NVIDIA 6–8 GB VRAM**:
+- [ ] Tối ưu `inference.py` cho **Windows, Python 3.12, GPU RTX 3050 6GB VRAM**:
+  * Chuẩn hóa **Unicode NFC** cho mọi văn bản đầu vào (trước khi chunk & tra Glossary) và đầu ra trước khi ghi CSV.
   * Đọc `config/inference_config.json` (tự động dùng giá trị mặc định an toàn nếu file không có trong `--model_dir`).
   * **Nạp 1 mô hình duy nhất** cho cả 2 chiều: `torch_dtype=torch.float16`, `attn_implementation="sdpa"`, `model.eval()`. *(Dự phòng: chỉ fallback sang 4-bit `bitsandbytes` nếu VRAM trống `< 5 GB`.)*
-  * **Length-sorted batching với `padding_side="left"`:**
-    > [!IMPORTANT]
-    > **Decoder-only LLM (`Qwen2.5`) bắt buộc `tokenizer.padding_side = "left"` khi generate theo batch!** Nếu để `right`, token pad nằm giữa prompt và câu sinh ra làm hỏng output và suy giảm nghiêm trọng chất lượng.
+  * **Suy luận 2 Pha (giải quyết dứt điểm mâu thuẫn giữa Dynamic Glossary & Batching):**
+    * **Pha 1 (nhẹ):** Gom riêng các chunk có `is_definition_chunk=True` của các văn bản → dịch batch trước → gọi `extract_doc_memory_from_translation()` từ `src/glossary.py` để lưu bảng ánh xạ `doc_memory[sample_id] = [(src_term, tgt_term), ...]`.
+    * **Pha 2 (tốc độ cao):** Gắn cố định `doc_memory[sample_id]` vào toàn bộ các chunk còn lại → gom chung, **sắp xếp theo độ dài gần nhau** và chạy **Dynamic Token-Budget Batching**:
+      * Đặt **`max_batch_tokens = 2048–3072`** (chunk ngắn 150–250 token tự gom `batch_size = 10–16`; chunk dài ~1024 token tự hạ `batch_size = 2–3`, an toàn cho prefill logits của `Qwen2.5` với `vocab_size = 151,936` trên 6GB VRAM).
+      * Truyền `logits_to_keep=1` trong `model.generate(...)` nếu phiên bản `transformers` hỗ trợ.
+      * > [!IMPORTANT]
+        > **Decoder-only LLM (`Qwen2.5`) bắt buộc `tokenizer.padding_side = "left"` khi generate theo batch!** Nếu để `right`, token pad nằm giữa prompt và câu sinh ra làm hỏng output và suy giảm nghiêm trọng chất lượng.
   * **`max_new_tokens` động theo batch:** `min(cap, int(max_input_len * length_ratio) + extra_tokens)` giúp cắt nhanh chunk ngắn, không sinh lặp dài.
   * `do_sample=False`, `use_cache=True`, `pad_token_id=tokenizer.eos_token_id` (nếu thiếu pad_token riêng).
-  * **Truyền `doc_terms` (Dynamic Per-Document Glossary)** từ `extract_doc_defined_terms()` xuyên suốt mọi chunk của cùng một `sample_id`.
-  * Nếu gặp `torch.cuda.OutOfMemoryError`, tự giảm batch size xuống 1 cho chunk dài đó và `torch.cuda.empty_cache()` (graceful fallback thay vì crash).
-- [ ] Benchmark thực tế trên máy Windows 6–8 GB VRAM (`batch_size = 1` vs `2` vs `4`) để chốt cấu hình nhanh nhất mà vẫn an toàn VRAM.
+  * In tiến độ `tqdm` (và tùy chọn lưu checkpoint tạm mỗi N tài liệu khi chạy test dài `public_test.csv` / `val_split.csv` ~1,5–3 giờ); nếu gặp `torch.cuda.OutOfMemoryError`, tự giảm đôi `batch_size` xuống tối thiểu `1` và `torch.cuda.empty_cache()`.
+- [ ] Benchmark thực tế trên máy **Windows RTX 3050 6GB VRAM** (`batch_size=1` vs `Dynamic Token-Budget 2048/2560/3072`) và hỗ trợ chạy **song song 2 GPU trên Kaggle `T4×2`** khi chấm full `val_split.csv`.
 - [ ] Viết `scripts/download_models.py`: tải trực tiếp repo HF công khai trong `config/inference_config.json` về `./models/` (dùng `huggingface_hub.snapshot_download(..., local_dir="./models")`) và in kiểm tra `total_params <= 3_000_000_000`.
 
 ### Ngày 8–9 (`08–09/01/2027`) — Tích hợp Checkpoint HF thật & Kiểm thử kịch bản biên (`Mốc Freeze`)
@@ -214,7 +230,7 @@ python src/eval.py --pred val_preds_run3.csv --ref data/splits/val_split.csv --g
 * `config/inference_config.json`, `scripts/download_models.py`
 * `src/` (`split_data.py`, `aligner.py`, `glossary.py`, `prompt_builder.py`, `chunker.py`, `train_qlora.py`, `eval.py`)
 * `notebooks/` (`eda_and_align.ipynb`, `train_bidirectional.ipynb`, `baseline_nmt.ipynb`)
-* `data/glossary/legal_glossary.json`, `data/augmented/aug_bidirectional.csv`, `data/augmented/data_card.md`
+* `data/splits/public_test.csv` (~5.6 MB — **bắt buộc** để bài Clean-Machine Test của TV2 chạy ngay sau khi giải nén), `data/glossary/legal_glossary.json`, `data/augmented/aug_bidirectional.csv`, `data/augmented/data_card.md`
 * `report/Final_Report.pdf`
 
 ### Danh sách LOẠI TRỪ khỏi `.zip`
@@ -230,7 +246,8 @@ New-Item -ItemType Directory -Path $stage | Out-Null
 
 Copy-Item inference.py, public_test_submission.csv, README.md, requirements.txt $stage
 Copy-Item -Recurse config, scripts, src, notebooks $stage
-New-Item -ItemType Directory -Path "$stage\data" | Out-Null
+New-Item -ItemType Directory -Path "$stage\data\splits" | Out-Null
+Copy-Item data\splits\public_test.csv "$stage\data\splits"
 Copy-Item -Recurse data\glossary, data\augmented $stage\data
 New-Item -ItemType Directory -Path "$stage\report" | Out-Null
 Copy-Item report\Final_Report.pdf $stage\report

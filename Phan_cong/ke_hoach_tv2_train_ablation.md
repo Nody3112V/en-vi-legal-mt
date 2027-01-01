@@ -1,6 +1,6 @@
 # Playbook Thực Chiến — Thành Viên 2 (TV2): Huấn Luyện QLoRA 2 Chiều, Ablation & Checkpoint Hugging Face
 
-> **Tài liệu liên kết:** [phan_cong_cong_viec_legal_mt.md](phan_cong_cong_viec_legal_mt.md)
+> **Tài liệu liên kết:** [Phan_cong_chung.md](Phan_cong_chung.md)
 > **Mô hình chính mặc định:** `Qwen/Qwen2.5-1.5B-Instruct` (~**1.54B** tham số, chắc chắn `≤ 3.00B`, ổn định trên Kaggle/Transformers, không có chế độ thinking).
 > **Thử nghiệm đối chiếu tùy chọn (nếu dư giờ GPU sau Ngày 7):** `Qwen/Qwen3-1.7B` (~1.72B — **bắt buộc `enable_thinking=False`**) hoặc `google/gemma-2-2b-it` (~2.61B). **Loại `Qwen2.5-3B-Instruct` (~3.09B).**
 > **Tài nguyên GPU:** **Kaggle #2** (từ Ngày 1) + nhận thêm **Kaggle #1** từ TV1 (từ Ngày 5) để chạy song song Ablation. *(Lưu ý: GPU Kaggle T4×2 / P100 chỉ hỗ trợ `fp16` gốc, **không bật `bf16`**, ổ đĩa `/kaggle/working` ~20 GB).*
@@ -24,7 +24,7 @@
 
 ### 1.2. Quan hệ phụ thuộc với TV1 & TV3
 * **Đầu vào TV2 cần nhận:**
-  * Từ **TV1 (Cuối Ngày 1):** `data/splits/{train_split,val_split}.csv`.
+  * Từ **TV1 (Cuối Ngày 1):** `data/splits/{train_split,val_split,val_fast}.csv`.
   * Từ **TV1 (Cuối Ngày 4):** `data/glossary/legal_glossary.json`, `src/glossary.py`, `data/augmented/aug_bidirectional.csv` và quyền dùng **Kaggle #1**.
   * Từ **TV3 (Cuối Ngày 4–6):** `src/eval.py` để tự chấm các Run ngay khi train xong.
 * **Đầu ra TV2 bàn giao:**
@@ -57,7 +57,7 @@ def build_messages(
     """
     Trả về list messages chuẩn [{"role": "system", "content": ...}, {"role": "user", "content": ...}].
     direction: 'en2vi' hoặc 'vi2en'.
-    - Ghép glossary_pairs (thuật ngữ tĩnh/modals) và doc_memory (thuật ngữ định nghĩa cục bộ) nếu có.
+    - Ghép glossary_pairs (thuật ngữ tĩnh/modals) và doc_memory (cặp (src, tgt) thu được sau Pha 1 của suy luận 2 pha trong inference.py) nếu có.
     - Nhắc rõ quy tắc: giữ nguyên Markdown, số liệu, ngày/thời hạn, ký hiệu văn bản, tham chiếu chéo,
       quyền/nghĩa vụ/ngoại lệ; CHỈ trả về bản dịch, không thêm lời dẫn/giải thích.
     """
@@ -81,7 +81,7 @@ def format_prompt(
     """
 ```
 
-### 2.2. Schema `config/inference_config.json`
+### 2.2. Schema `config/inference_config.json` (tối ưu cho RTX 3050 6GB VRAM)
 ```json
 {
   "model_repo_id": "<hf_username>/qwen2.5-1.5b-legal-en-vi-mt",
@@ -95,7 +95,10 @@ def format_prompt(
     "max_new_tokens_cap": 1800,
     "do_sample": false,
     "repetition_penalty": 1.0,
-    "batch_size": 4,
+    "max_batch_tokens": 2560,
+    "max_batch_size": 16,
+    "fallback_batch_size": 1,
+    "logits_to_keep": 1,
     "max_glossary_items": 15
   },
   "vi2en": {
@@ -105,12 +108,15 @@ def format_prompt(
     "max_new_tokens_cap": 1600,
     "do_sample": false,
     "repetition_penalty": 1.0,
-    "batch_size": 4,
+    "max_batch_tokens": 2560,
+    "max_batch_size": 16,
+    "fallback_batch_size": 1,
+    "logits_to_keep": 1,
     "max_glossary_items": 15
   }
 }
 ```
-*(TV2 phối hợp TV1 cập nhật `length_ratio` từ số liệu EDA Ngày 2, và phối hợp TV3 tinh chỉnh `batch_size` theo VRAM 6–8 GB thực tế.)*
+*(TV2 phối hợp TV1 cập nhật `length_ratio` từ số liệu EDA Ngày 2, và phối hợp TV3 tinh chỉnh `max_batch_tokens` trong khoảng `2048–3072` theo VRAM RTX 3050 6GB thực tế để tránh tràn prefill logits khi `vocab_size = 151,936`.)*
 
 ---
 
@@ -155,10 +161,11 @@ def format_prompt(
     * `gradient_checkpointing=True`, `optim="paged_adamw_8bit"`.
     * `save_strategy="epoch"` (hoặc steps) + **`save_total_limit=2`** (chống tràn ổ đĩa 20 GB Kaggle).
     * `learning_rate=2e-4` (hoặc `1.5e-4`), `lr_scheduler_type="cosine"`, `warmup_ratio=0.05`.
-    * `max_seq_len=2048` (hoặc `3072` nếu VRAM T4 15 GB đủ).
+    * **`max_seq_len=3072` (tuyệt đối KHÔNG `truncation=True`):** Trên T4 15GB VRAM với `Qwen2.5-1.5B` 4-bit + gradient checkpointing đủ bộ nhớ. Bắt buộc **lọc bỏ (`filter drop`)** mọi mẫu có tổng chiều dài vượt `max_seq_len` thay vì cắt cụt làm mất phần cuối bản dịch đích và token `EOS`!
   * **LoRA Config:** `r=16` (thử `r=32` ở Run sau nếu còn ngân sách), `lora_alpha=32`, `lora_dropout=0.05`, `target_modules=["q_proj","k_proj","v_proj","o_proj","gate_proj","up_proj","down_proj"]`.
   * **Completion-Only Loss Masking:** Dùng custom collator gán `labels = -100` cho toàn bộ token thuộc `system` + `user` prompt (kể cả phần Glossary), **chỉ tính cross-entropy loss trên token bản dịch `assistant` + EOS**. Điều này giúp mô hình học *dịch* thay vì lãng phí dung lượng học thuộc lòng prompt!
   * **Cân bằng hai chiều:** Trong mỗi epoch, xáo trộn đều cả mẫu `en2vi` và `vi2en`.
+  * **Tiết kiệm GPU khi đánh giá trên `val_split.csv` (~2,0–2,2 triệu output tokens):** Dùng **`data/splits/val_fast.csv` (21 bài, ~20–25% token)** cho các vòng tinh chỉnh trung gian (`Run 2b`, thử lr/prompt). Khi chấm full 86 bài `val_split.csv` ở các mốc chốt trên **Kaggle `T4×2`**, chạy **song song 2 tiến trình** (`CUDA_VISIBLE_DEVICES=0` dịch `en2vi`, `CUDA_VISIBLE_DEVICES=1` dịch `vi2en`) để giảm một nửa thời gian chờ.
 - [ ] Gói lệnh chạy gọn trong `notebooks/train_bidirectional.ipynb` (đọc dataset private/input trên Kaggle).
 - [ ] Chạy **Run 1 (`LoRA Base`)** chỉ trên `data/splits/train_split.csv` gốc (~2–3 epochs). Lưu adapter Run 1 + sinh `val_preds_run1.csv` gửi TV3 / tự chấm bằng `src/eval.py`.
 
@@ -213,7 +220,7 @@ def format_prompt(
 
 ### Ngày 10–12 (`10–12/01/2027`) — Viết báo cáo Phần 2 & Kiểm thử sạch từ đầu
 - [ ] Viết hoàn chỉnh `report/part2_modeling_ablation.md` (dàn ý Mục 4) gửi TV3 ghép PDF **trước cuối Ngày 10**.
-- [ ] **Kiểm thử độc lập trên máy sạch (Ngày 11–12):** Nhận đúng tệp `.zip` cuối từ TV3 → giải nén sang thư mục mới → tạo venv sạch → cài `requirements.txt` → chạy `python scripts/download_models.py` → chạy đúng lệnh đề bài:
+- [ ] **Kiểm thử độc lập trên máy sạch (Ngày 11–12):** Nhận đúng tệp `.zip` cuối từ TV3 *(đã đóng gói kèm `data/splits/public_test.csv` ~5.6 MB)* → giải nén sang thư mục mới → tạo venv sạch → cài `requirements.txt` → chạy `python scripts/download_models.py` → chạy đúng lệnh đề bài:
   ```powershell
   python inference.py --input data/splits/public_test.csv --model_dir ./models --output public_test_submission.csv
   ```
