@@ -12,7 +12,7 @@
 ### 1.1. Tệp & sản phẩm do TV3 sở hữu
 | Đường dẫn | Mục đích | Hạn bàn giao |
 | :--- | :--- | :--- |
-| `src/chunker.py` | **Module cắt văn bản lõi dùng chung** cho cả `aligner.py` (TV1) & `inference.py` + hậu xử lý | **v1: Ngày 2 / Full: Ngày 5** |
+| `src/chunker.py` | **Module cắt 2 tầng** (`split_structural_units` cho `aligner.py` & `split_markdown_chunks` cho `inference.py`) + hậu xử lý | **v1: Ngày 2 / Full: Ngày 5** |
 | `inference.py` | CLI suy luận **1 pha** đặt ở **thư mục gốc**, tối ưu cho RTX 3050 6GB | **v1 + benchmark: Ngày 3 / Full: Ngày 7** |
 | `src/eval.py` | Khung đo `SacreBLEU` + gọi `eval_metrics.py` (TV1) + Time/Peak VRAM/RAM + xuất Rubric đoạn trích | **v1: Ngày 3 / Full: Ngày 7** |
 | `scripts/download_models.py` | Tải checkpoint HF công khai thẳng vào `./models/` + check `≤ 3B` | **Ngày 7** |
@@ -25,7 +25,7 @@
 ### 1.2. Quan hệ phụ thuộc với TV1 & TV2
 * **Làm việc không phụ thuộc (Unblocking):** Ngay Ngày 2, tải trực tiếp base model `Qwen/Qwen2.5-1.5B-Instruct` vào `./models/` để chạy thông `inference.py` v1 và **đo tốc độ token/giây thật trên RTX 3050 6GB** mà không chờ TV2 train xong.
 * **Đầu ra TV3 bàn giao sớm:**
-  * Cho **TV1 (Cuối Ngày 2):** `src/chunker.py` v1 (`split_markdown_chunks`) để TV1 import vào `src/aligner.py` ngay Ngày 3.
+  * Cho **TV1 (Cuối Ngày 2):** `src/chunker.py` v1 (hàm tầng 1 `split_structural_units`) để TV1 import vào `src/aligner.py` ngay Ngày 3 mà không bị lệch ranh giới chunk EN–VI.
   * Cho **TV1 & TV2 (Ngày 3 — Mốc 1):** Báo cáo tốc độ thực tế (tokens/giây & thời gian ước tính cho 50 bài `public_test.csv`) trên RTX 3050 6GB để chốt backbone.
 * **Đầu vào TV3 cần nhận:**
   * Từ **TV1 (Sáng Ngày 2):** `data/splits/{val_split,val_fast,public_test}.csv` + tỷ lệ `vi_tokens / en_tokens` từ EDA.
@@ -46,33 +46,32 @@ git push -u origin feat/tv3-inference-eval
 
 ## 2. Giao ước API & CLI bắt buộc (Khớp 100% với TV1 & TV2)
 
-### 2.1. Chữ ký hàm bắt buộc của `src/chunker.py` (dùng chung cho cả `aligner.py` & `inference.py`)
+### 2.1. Chữ ký hàm bắt buộc của `src/chunker.py` (2 tầng dùng chung cho `aligner.py` & `inference.py`)
 ```python
+def split_structural_units(text: str) -> list[dict]:
+    """
+    Tầng 1 (dùng chung cho aligner.py của TV1 — KHÔNG gộp hay cắt theo ngưỡng token):
+    Chỉ tách thuần theo cấu trúc công văn pháp luật Việt Nam thực tế:
+    - Tách riêng phần mở đầu (Quốc hiệu – Tiêu ngữ 2 cột + Căn cứ) trước Chapter I/Chương I/Article 1/Điều 1.
+    - Nhận diện điều khoản tăng đơn điệu bằng regex:
+      r'(?m)^\s*(?:\*\*)?(?:Article|Điều)\s+(\d+[a-zA-ZđĐ]?)\s*[\.:]' sau dòng trống (\n\s*\n).
+    - Fallback cho 81 bài không có Điều: Chapter/Chương → mục La Mã (I., II.) → khoản (1.) → đoạn (\n\s*\n).
+    Mỗi dict trả về gồm:
+      {"unit_id": int, "article_num": str | None, "text": str, "leading_sep": str, "trailing_sep": str, "is_table": bool}
+    """
+
 def split_markdown_chunks(
     text: str,
     tokenizer,
     max_chunk_tokens: int = 1024,
 ) -> list[dict]:
     """
-    Tách văn bản đơn ngữ dài thành các chunk, ưu tiên bố cục công văn pháp luật Việt Nam thực tế
-    (căn lề khoảng trắng, ngắt dòng cứng ~100 ký tự, tùy chọn in đậm **Điều X.**).
+    Tầng 2 (dùng cho inference.py của TV3):
+    Gọi split_structural_units(text), sau đó mới gộp các đơn vị ngắn / tách nhỏ đơn vị > max_chunk_tokens
+    (tách tiếp theo khoản 1., điểm a), đoạn \n\s*\n; dự phòng Private Test: giữ nguyên tử bảng Markdown |...|
+    và danh sách liền mạch; nếu 1 bảng vượt ngưỡng thì chia theo nhóm dòng và lặp lại header + separator).
     Mỗi dict trả về gồm:
-      {
-        "chunk_id": int,
-        "article_num": str | None,  # Số Điều/Article nếu có (giúp aligner.py của TV1 ghép cặp 1-1!)
-        "text": str,
-        "leading_sep": str,
-        "trailing_sep": str,
-        "is_table": bool
-      }
-    Quy tắc:
-    - Tách riêng phần mở đầu (Quốc hiệu – Tiêu ngữ 2 cột + Căn cứ) trước Chapter I/Chương I/Article 1/Điều 1.
-    - Nhận diện điều khoản bằng regex: r'(?m)^\s*(?:\*\*)?(?:Article|Điều)\s+(\d+[a-zA-ZđĐ]?)\s*[\.:]'
-      sau dòng trống (\n\s*\n) KÈM kiểm tra chuỗi số điều tăng đơn điệu (loại tham chiếu chéo rớt dòng).
-    - Fallback cho 81 bài không có Điều & 988 Điều dài (> max_chunk_tokens):
-      Chapter/Chương → mục La Mã (I., II.) → khoản (1.) → điểm (a)) → đoạn văn (\n\s*\n).
-    - Dự phòng Private Test: vẫn giữ nguyên tử bảng Markdown (|...|) và danh sách liền mạch;
-      nếu 1 bảng vượt max_chunk_tokens thì chia theo nhóm dòng và lặp lại header + separator.
+      {"chunk_id": int, "article_num": str | None, "text": str, "leading_sep": str, "trailing_sep": str, "is_table": bool}
     """
 
 def reconstruct_markdown(translated_chunks: list[dict]) -> str:
@@ -123,7 +122,7 @@ python src/eval.py --pred val_preds_run2.csv --ref data/splits/val_fast.csv --gl
   ```
 - [ ] Cài thư viện cần thiết (`torch` CUDA, `transformers`, `peft`, `accelerate`, `sacrebleu`, `pandas`, `psutil`, `huggingface_hub`, `tqdm` — **không cần `openpyxl`**, **không cài `vllm`/`flash-attn`** trên Windows).
 - [ ] Tải tạm base model `Qwen/Qwen2.5-1.5B-Instruct` vào `./models/`.
-- [ ] **Viết & bàn giao `src/chunker.py` v1 ngay cuối Ngày 2** (tách Preamble Quốc hiệu + `Article/Điều` đơn điệu có trường `article_num` + fallback `Chương/I./1./a)/\n\s*\n` + `reconstruct_markdown`) để TV1 import vào `src/aligner.py` sáng Ngày 3!
+- [ ] **Viết & bàn giao `src/chunker.py` v1 ngay cuối Ngày 2** gồm đủ 2 tầng (`split_structural_units` tách thuần cấu trúc trả `article_num` + `split_markdown_chunks` gộp/cắt theo token + `reconstruct_markdown`) để TV1 import `split_structural_units` vào `src/aligner.py` sáng Ngày 3!
 
 ### Ngày 3 (`03/01/2027`) — `inference.py` v1, Benchmark tốc độ RTX 3050 6GB & Mốc 1
 - [ ] Dựng `inference.py` v1 (chạy end-to-end với base model trong `./models/` + `src/prompt_builder.py` của TV2), xử lý an toàn cột `english_markdown` / `vietnamese_markdown`.
@@ -147,7 +146,9 @@ python src/eval.py --pred val_preds_run2.csv --ref data/splits/val_fast.csv --gl
   * Gom chunk → gắn Static Glossary từ `src/glossary.py` → sắp xếp theo độ dài gần nhau → **Dynamic Token-Budget Batching** (`max_batch_tokens = 2048–3072`, `logits_to_keep = 1` nếu hỗ trợ, **bắt buộc `tokenizer.padding_side = "left"`**).
   * `max_new_tokens` động: `min(cap, int(max_input_len * length_ratio) + extra_tokens)`, `do_sample = False`, `use_cache = True`.
   * Nếu gặp `torch.cuda.OutOfMemoryError`, tự giảm đôi batch size xuống tối thiểu `1` và gọi `torch.cuda.empty_cache()`.
-  * In tiến độ `tqdm` và **lưu checkpoint tạm mỗi 5 tài liệu** (tránh mất công nếu chạy 50 bài ~2–3 giờ bị ngắt điện/gián đoạn).
+  * In tiến độ `tqdm` và **cơ chế checkpoint tạm an toàn:**
+    * **Mặc định TẮT resume** khi chạy lệnh chuẩn đề bài (chỉ kích hoạt khi người dùng truyền rõ cờ `--resume`).
+    * Tên file tạm gắn theo hash của `--input` + `--output` (ví dụ `<output>.<input_hash>.tmp.jsonl`) và **tự động xóa sạch ngay sau khi ghi thành công tệp `--output`** để tuyệt đối không nạp nhầm kết quả cũ khi giảng viên chấm `private.csv`.
 - [ ] Hoàn thiện `src/eval.py`:
   * Chuẩn hóa NFC trước khi chấm mọi metric.
   * Tính `SacreBLEU` (`intl` cho Vi, `13a` cho En, in kèm signature; có thể thêm `chrF++`).
@@ -241,10 +242,11 @@ Get-Item "..\legal_mt_submission.zip" | Select-Object Name, Length
 * **Dùng `tracemalloc` đo Peak RAM PyTorch:** Bỏ sót bộ nhớ C++/libtorch → phải đo **`psutil.Process().memory_info().rss`**.
 * **Đếm dòng CSV bằng `wc -l`:** Luôn kiểm tra bằng `pandas.read_csv()`.
 * **Quên `torch.cuda.reset_peak_memory_stats()`** trước mỗi lượt benchmark.
+* **Sót file checkpoint tạm trong `inference.py`:** Tuyệt đối không auto-resume từ đường dẫn cố định; mặc định tắt `--resume`, gắn hash `--input`/`--output` cho tên file tạm và xóa sạch ngay sau khi xuất `--output`.
 
 ### Checklist DoD (TV3)
-- [ ] `src/chunker.py` v1 bàn giao TV1 ngay Ngày 2; bản full pass unit test cấu trúc.
-- [ ] `inference.py` chạy đúng lệnh đề bài không sửa code, pass 4 file mock `private.csv`, đã đo tốc độ & Peak VRAM/RAM thật trên RTX 3050 6GB.
+- [ ] `src/chunker.py` v1 (2 tầng: `split_structural_units` & `split_markdown_chunks`) bàn giao TV1 ngay Ngày 2; bản full pass unit test cấu trúc.
+- [ ] `inference.py` chạy đúng lệnh đề bài không sửa code, mặc định tắt `--resume` & tự xóa file tạm, pass 4 file mock `private.csv`, đã đo tốc độ & Peak VRAM/RAM thật trên RTX 3050 6GB.
 - [ ] `src/eval.py` tích hợp `src/eval_metrics.py` (TV1) và xuất `rubric_sheet.csv` dạng **đoạn trích 1–2k ký tự**.
 - [ ] `public_test_submission.csv` hoàn thành sớm Ngày 8–9 và pass script kiểm định 100%.
 - [ ] `README.md`, `requirements.txt`, `report/Final_Report.pdf` đầy đủ, không lỗi font tiếng Việt.

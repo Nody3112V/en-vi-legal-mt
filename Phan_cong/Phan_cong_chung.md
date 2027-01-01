@@ -46,9 +46,9 @@ Thay vì khóa cứng mô hình ngay khi chưa đo tốc độ thực tế trên
 * **Phương án mặc định (Ưu tiên #1 — 1 mô hình SLM 2 chiều):** `Qwen/Qwen2.5-1.5B-Instruct` (~**1.54B** tham số) hoặc `Qwen/Qwen3-1.7B` (~**1.72B**, bắt buộc `enable_thinking=False`).
   * Trọng số FP16 chỉ ~3.1–3.5 GB VRAM → chạy mượt trên RTX 3050 6GB không cần 4-bit; tận dụng tín hiệu song ngữ hai chiều; nạp 1 lần duy nhất trong `inference.py`.
   * **Điều kiện chốt:** Tốc độ batching thực tế trên RTX 3050 6GB cho phép chạy xong 50 bài `public_test.csv` trong ngưỡng chấp nhận được (mục tiêu ≤ 3–4 giờ).
-* **Phương án dự phòng tốc độ cao (Encoder-Decoder NMT chuyên dụng):** `vinai/vinai-translate-en2vi-v2` + `vinai/vinai-translate-vi2en-v2` (~**420M/mô hình**, mỗi chiều 1 mô hình — hoàn toàn hợp lệ vì đề quy định *"mỗi mô hình ≤ 3B"*).
-  * Nhanh hơn LLM tự hồi quy nhiều lần, ít bị lặp chữ hay thêm lời dẫn, fine-tune trên Kaggle rất rẻ; đồng thời dùng làm **Baseline NMT** so sánh trong báo cáo.
-  * **Điều kiện kích hoạt:** Nếu benchmark Ngày 2–3 cho thấy họ `Qwen` chạy quá chậm trên RTX 3050 6GB (hoặc chất lượng kém hơn rõ so với `vinai-translate-v2`), chuyển sang fine-tune `vinai-translate-v2` (2 thư mục `./models/en2vi` và `./models/vi2en`, nạp tuần tự theo cột để giữ Peak VRAM rất thấp).
+* **Phương án dự phòng tốc độ cao (Encoder-Decoder NMT chuyên dụng):** `vinai/vinai-translate-en2vi-v2` + `vinai/vinai-translate-vi2en-v2` (~**611M/mô hình**, kiến trúc `mBART-large-50`, mỗi chiều 1 mô hình — hoàn toàn hợp lệ vì đề quy định *"mỗi mô hình ≤ 3B"*).
+  * Nhanh hơn LLM tự hồi quy nhiều lần, ít bị lặp chữ hay thêm lời dẫn, fine-tune trên Kaggle rất rẻ; đồng thời dùng làm **Baseline NMT** so sánh trong báo cáo. *(Lưu ý bắt buộc: mô hình dịch câu/đoạn ngắn nên sau khi unwrap hard-wrap phải tách đoạn/câu `≤ 256` tokens, không đưa chunk 1.024 tokens.)*
+  * **Điều kiện kích hoạt:** Nếu benchmark Ngày 2–3 cho thấy họ `Qwen` chạy quá chậm trên RTX 3050 6GB (hoặc chất lượng kém hơn rõ so với `vinai-translate-v2`), chuyển sang fine-tune Seq2Seq `vinai-translate-v2` trên cặp đoạn ngắn (không dùng `prompt_builder.py` kiểu Causal LM; lưu 2 thư mục `./models/en2vi` và `./models/vi2en`, nạp tuần tự theo cột để giữ Peak VRAM rất thấp).
 * **Các lựa chọn CHỦ ĐỘNG LOẠI BỎ để tránh quá sức:**
   * Loại `Qwen2.5-3B-Instruct` (~3.09B > 3.00B — vi phạm trần tham số).
   * Loại `Gemma-2-2B-it`, `Run 2b`, `Back-translation` (không đủ quỹ GPU Kaggle và không tạo thêm giá trị cốt lõi).
@@ -84,13 +84,13 @@ en-vi-legal-mt/
 │   └── download_models.py           # Tải checkpoint HF công khai thẳng vào ./models/
 ├── data/
 │   ├── raw/                         # en-vi-train.csv, en-vi-public_test.csv (hoặc đặt ở thư mục gốc)
-│   ├── splits/                      # train_split.csv (90%), val_split.csv (10%), val_fast.csv (21 bài), public_test.csv
+│   ├── splits/                      # train_split.csv, val_split.csv, val_fast.csv (21 bài), public_test.csv, train_aligned_base.csv (Run 1)
 │   ├── augmented/                   # aug_bidirectional.csv + data_card.md (bắt buộc nếu augment)
 │   └── glossary/                    # legal_glossary.json (bảng ánh xạ tĩnh 2 chiều theo 7 lĩnh vực)
 ├── src/
 │   ├── split_data.py                # Chia train/val phân tầng theo cột category (seed=42) + chuẩn hóa NFC
-│   ├── chunker.py                   # Module cắt văn bản LÕI (dùng chung cho cả aligner & inference) + hậu xử lý
-│   ├── aligner.py                   # Gọi chunker.py để căn chỉnh song song En↔Vi + lọc chất lượng + subsampling
+│   ├── chunker.py                   # 2 tầng: split_structural_units (cho aligner) + split_markdown_chunks (cho inference) + hậu xử lý
+│   ├── aligner.py                   # Gọi split_structural_units() để căn chỉnh song song En↔Vi → train_aligned_base.csv (7 cột)
 │   ├── glossary.py                  # Tra cứu Glossary tĩnh 2 chiều (gọn 2 hàm, không Dynamic Glossary)
 │   ├── prompt_builder.py            # Module dựng prompt DUY NHẤT dùng chung cả train & inference
 │   ├── train_qlora.py               # Pipeline fine-tune QLoRA nhận config qua CLI (hỗ trợ subsampling, 1 epoch)
@@ -113,7 +113,9 @@ en-vi-legal-mt/
 * **Tập Validation cố định:** Chia 854 cặp trong `en-vi-train.csv` tỷ lệ **90/10** (`seed=42`, phân tầng trực tiếp theo cột `category`) thành `train_split.csv` (~768 cặp) và `val_split.csv` (~86 cặp). Trích thêm `val_fast.csv` (**21 tài liệu = 3 bài × 7 lĩnh vực**, ngắn–vừa–dài) bên trong `val_split.csv` để chạy benchmark/đánh giá nhanh và trích đoạn chấm Human Rubric.
   * **Chuẩn hóa Unicode NFC ở cả 4 điểm:** `split_data.py`, `glossary.py`, `inference.py` (đầu vào & đầu ra), và `eval.py`.
   * **Cấm tuyệt đối** đưa bất kỳ mẫu nào từ `val_split.csv` hoặc `public_test.csv` vào Glossary hay Augmentation.
-* **Một nguồn sự thật cho Logic cắt (`src/chunker.py`):** `src/aligner.py` (TV1) **gọi trực tiếp hàm cắt của `src/chunker.py` (TV3)** cho cả hai phía EN & VI rồi ghép cặp theo số điều/mục → đảm bảo độ dài và phân bố chunk lúc train khớp hoàn toàn với lúc inference, đồng thời không trùng lặp regex ở hai nơi.
+* **Một nguồn sự thật cho Logic cắt (`src/chunker.py` — 2 tầng):**
+  * **Tầng 1 (`split_structural_units`):** Chỉ tách thuần theo cấu trúc văn bản (Preamble Quốc hiệu, `Article|Điều` tăng đơn điệu kèm `article_num`, fallback `Chương/I./1./a)/\n\s*\n`) — **không gộp/tách theo ngưỡng token**. `src/aligner.py` (TV1) gọi tầng 1 cho cả EN & VI để tránh lệch ranh giới chunk do chênh lệch số token giữa hai ngôn ngữ.
+  * **Tầng 2 (`split_markdown_chunks`):** Gọi tầng 1 rồi mới gộp đơn vị ngắn / tách đơn vị vượt `max_chunk_tokens=1024` cho `inference.py` (TV3).
 * **Một nguồn sự thật cho Prompt (`src/prompt_builder.py`):** Cả `src/train_qlora.py` (TV2) và `inference.py` (TV3) bắt buộc import cùng hàm dựng prompt từ `src/prompt_builder.py`.
 
 ### 3.3. Quy ước CLI, cấu hình `./models` & CSV Markdown nhiều dòng
@@ -163,17 +165,17 @@ en-vi-legal-mt/
   * Tính tỷ lệ `vi_tokens / en_tokens` để TV3 chốt `length_ratio` động trong `inference_config.json`.
 
 #### 5.1.2. Baseline NMT & Benchmark ứng viên Encoder-Decoder (`Ngày 2–3`, chuyển từ TV3)
-- [ ] Trên **Kaggle #3**, viết `notebooks/baseline_nmt.ipynb` chạy **`vinai/vinai-translate-en2vi-v2` + `vinai/vinai-translate-vi2en-v2`** (~420M/chiều, hoặc `EnViT5-base` ~275M):
-  * Unwrap các dòng ngắt cứng ~100 ký tự trong cùng đoạn văn (ngăn bởi `\n\s*\n`, trừ phần Quốc hiệu 2 cột) trước khi dịch câu.
+- [ ] Trên **Kaggle #3**, viết `notebooks/baseline_nmt.ipynb` chạy **`vinai/vinai-translate-en2vi-v2` + `vinai/vinai-translate-vi2en-v2`** (~611M/chiều, `mBART-large-50`, hoặc `EnViT5-base` ~275M):
+  * Unwrap các dòng ngắt cứng ~100 ký tự trong cùng đoạn văn (ngăn bởi `\n\s*\n`, trừ phần Quốc hiệu 2 cột), **sau đó tách thành từng đoạn ngắn/câu `≤ 256` tokens** để dịch theo batch rồi ghép lại theo `\n\n` gốc (không đưa nguyên chunk 1.024 tokens vào `vinai-translate-v2`).
   * Đo trên **10 bài của `val_fast.csv`** ngay Ngày 2–3 (cả SacreBLEU lẫn giây/tài liệu) để so sánh trực tiếp với `Qwen` của TV2 tại **Mốc 1 (Cuối Ngày 3)**, rồi chạy đủ `val_split.csv` làm Baseline NMT cho báo cáo.
 
-#### 5.1.3. Căn chỉnh song song dùng chung `chunker.py` (`src/aligner.py` — `Ngày 3`)
+#### 5.1.3. Căn chỉnh song song dùng chung tầng 1 `chunker.py` (`src/aligner.py` — `Ngày 3`)
 > [!IMPORTANT]
-> **Đường găng của dự án:** TV2 không thể chạy Run 1 nếu chưa có dữ liệu cắt song song vì văn bản quá dài. Do đó TV1 **import trực tiếp hàm cắt từ `src/chunker.py` (TV3 bàn giao Ngày 2)** để xây `src/aligner.py` bản v1 xong ngay **cuối Ngày 3**, vừa rút ngắn thời gian vừa đảm bảo train và inference có cùng phân bố độ dài chunk.
+> **Đường găng của dự án:** TV2 không thể chạy Run 1 nếu chưa có dữ liệu cắt song song vì văn bản quá dài. TV1 **import trực tiếp `split_structural_units()` (tầng 1 của `src/chunker.py` do TV3 bàn giao Ngày 2)** để xây `src/aligner.py` bản v1 xong ngay **cuối Ngày 3** mà không bị lệch ranh giới chunk EN–VI.
 
-- [ ] Gọi `split_markdown_chunks()` từ `src/chunker.py` cho cả phía EN và VI của `train_split.csv`, ghép cặp song song theo số thứ tự `Article X` ↔ `Điều X` / Preamble / vị trí tương ứng.
+- [ ] Gọi `split_structural_units()` từ `src/chunker.py` cho cả phía EN và VI của `train_split.csv`, ghép cặp 1-1 theo `article_num` / Preamble / vị trí tương ứng; nếu cặp điều khoản nào vượt trần `3072` tokens thì tách nhỏ đồng thời cả 2 bên theo khoản (`1., 2.`).
 - [ ] Lọc chất lượng: bỏ cặp rỗng, cặp chỉ có tiêu đề, cặp lệch chữ số/mã hiệu, cặp có tỷ lệ `vi_chars / en_chars` ngoài **`[0.62, 1.45]`** và cặp vượt **`src_tokens + tgt_tokens + 350 > 3072`**.
-- [ ] **Subsampling phân tầng cho Run 1:** Trích tập huấn luyện gọn (ví dụ **~10–20% số chunk sạch phân tầng đều 7 lĩnh vực**, khoảng 3.000–6.000 cặp/chiều ≈ 6–12M tokens/epoch) để TV2 chạy gọn **1 epoch trong 3–5 giờ trên Kaggle T4** mà không chạm trần 30h/tuần. Manual spot-check ≥ 20 cặp (mục tiêu ≥ 95%).
+- [ ] **Xuất tập Run 1 thống nhất schema (`data/splits/train_aligned_base.csv`):** Dùng **đúng 7 cột y hệt `aug_bidirectional.csv`** (`aug_id,parent_sample_id,domain,granularity,direction,source_text,target_text`, với `granularity` là `"clause"`/`"section"`), lấy mẫu con phân tầng đều 7 lĩnh vực (**~10–20% số chunk sạch**, khoảng 3.000–6.000 cặp/chiều ≈ 6–12M tokens/epoch) để TV2 chạy gọn **1 epoch trong 3–5 giờ trên Kaggle T4**. Manual spot-check ≥ 20 cặp (mục tiêu ≥ 95%).
 
 #### 5.1.4. Glossary tĩnh 2 chiều, Augmentation nội tại & `src/eval_metrics.py` (`Ngày 4–7`)
 - [ ] Xây dựng **Glossary pháp lý tĩnh 2 chiều** từ `train_split.csv` (150–400 mục chất lượng phân nhóm 7 lĩnh vực + bảng chuẩn hóa động từ tình thái/điều kiện/ngoại lệ) lưu tại `data/glossary/legal_glossary.json`.
@@ -182,7 +184,7 @@ en-vi-legal-mt/
 - [ ] Viết `data/augmented/data_card.md` (5 mục bắt buộc theo đề bài) và bàn giao TV2 cuối Ngày 5.
 - [ ] **(Chuyển từ TV3, Ngày 6–7)** Viết `src/eval_metrics.py` cung cấp các hàm đo chuẩn hóa NFC:
   * `compute_terminology_correctness(sources, preds, glossary, direction)`
-  * `compute_terminology_consistency(sources, preds, glossary, direction)`
+  * `compute_terminology_consistency(sources, preds, glossary, direction)` *(công thức tất định: lọc thuật ngữ nguồn lặp `c_src >= 2` trong tài liệu, tính `min(c_tgt, c_src) / c_src` trung bình macro, kèm tỷ lệ biến thể chiếm đa số `max_variant_count / total_variant_count` nếu có đồng nghĩa)*
   * `compute_legal_auto_accuracy(sources, preds, direction)` (bảo toàn modals/ngoại lệ, số liệu, ngày/thời hạn, ký hiệu văn bản, số tiêu đề/dòng bảng).
 - [ ] Đồng chấm **Human Rubric** (đoạn trích 1–2k ký tự), viết `report/part1_data_glossary.md` (cuối Ngày 10) và kiểm tra chéo `public_test_submission.csv` (Ngày 11).
 
@@ -209,10 +211,11 @@ en-vi-legal-mt/
   * **Cấu hình Kaggle T4/P100:** 4-bit NF4, **`fp16=True` / `bf16=False`**, `gradient_checkpointing=True`, `optim="paged_adamw_8bit"`, `save_total_limit=2`, **`max_seq_len=3072` (filter-drop mẫu vượt trần, cấm `truncation`)**.
   * **Completion-only loss masking** (`labels = -100` cho phần prompt + Glossary).
   * **Ngân sách train thực tế:** Mỗi Run huấn luyện **1 epoch** trên tập lấy mẫu con phân tầng (~6–12M tokens/epoch, chạy gọn 3–5 giờ trên Kaggle T4), cân bằng đều `en2vi` và `vi2en`.
-- [ ] Chạy **2 vòng Ablation lõi** (dùng `val_fast.csv` để kiểm tra nhanh; dùng **Kaggle `T4×2` song song 2 GPU** để chấm full `val_split.csv` ở Mốc 2):
-  1. **Run 1 (`LoRA Base` — Ngày 4–5):** Fine-tune 2 chiều trên dữ liệu căn chỉnh sạch từ `aligner.py` (subsampled, 1 epoch).
+- [ ] Chạy **2 vòng Ablation lõi** (nạp cùng 1 hàm loader 7 cột cho cả `train_aligned_base.csv` và `aug_bidirectional.csv`; dùng `val_fast.csv` để kiểm tra nhanh; dùng **Kaggle `T4×2` song song 2 GPU** để chấm full `val_split.csv` ở Mốc 2):
+  1. **Run 1 (`LoRA Base` — Ngày 4–5):** Fine-tune 2 chiều trên `data/splits/train_aligned_base.csv` (subsampled, 1 epoch).
   2. **Run 2 (`LoRA + Glossary & Window Aug` — Ngày 6–7):** Fine-tune kết hợp `aug_bidirectional.csv` + **Static Glossary Prompting** (kèm **15–20% glossary dropout**, 1 epoch).
-  *(Nếu kích hoạt nhánh dự phòng `vinai-translate-v2`, TV2 dùng cùng 2 vòng so sánh Zero-shot vs Fine-tuned trên tập subsampled cho cả 2 chiều.)*
+  3. **Đối chiếu tách tác động Glossary (0 phút train thêm):** Dùng chính checkpoint **Run 2** suy luận trên `val_fast.csv` (21 bài) ở 2 chế độ **`Run 2 (WITHOUT glossary)`** vs **`Run 2 (WITH glossary)`** để tách bạch đóng góp của Static Glossary vs Augmentation khi vấn đáp.
+  *(Nếu kích hoạt nhánh dự phòng `vinai-translate-v2`, TV2 chuyển sang fine-tune Seq2Seq trên cặp đoạn ngắn cho cả 2 chiều, không dùng `prompt_builder.py` kiểu Causal LM.)*
 
 #### 5.2.3. Merge FP16, Đăng Hugging Face Public & Clean-Machine Test (`Ngày 8–12`)
 > [!CAUTION]
@@ -234,11 +237,10 @@ en-vi-legal-mt/
 
 **Phạm vi tự chủ:** Module cắt/ghép Markdown dùng chung, pipeline suy luận local 1 pha tối ưu tốc độ/VRAM, khung đánh giá `src/eval.py`, sinh `public_test_submission.csv` sớm, tài liệu `README.md`, ghép `Final_Report.pdf` và đóng gói `.zip`.
 
-#### 5.3.1. Module cắt lõi dùng chung & Hậu xử lý (`src/chunker.py` — `v1 Ngày 2 / Full Ngày 4–5`)
-- [ ] **Hoàn thiện v1 ngay Ngày 2** để TV1 import vào `src/aligner.py`:
-  * Tách riêng phần mở đầu (Quốc hiệu – Tiêu ngữ 2 cột căn khoảng trắng + Căn cứ).
-  * Nhận diện điều khoản bằng regex `(?m)^\s*(?:\*\*)?(?:Article|Điều)\s+(\d+[a-zA-ZđĐ]?)\s*[\.:]` sau `\n\s*\n` kèm kiểm tra số điều tăng đơn điệu.
-  * Fallback cho `81/854` bài không có `Điều` và `988` `Điều` dài (> `max_chunk_tokens`): `Chapter/Chương` → `I.` → `1.` → `a)` → `\n\s*\n`. Dự phòng bảo toàn bảng pipe `|...|` và danh sách cho Private Test.
+#### 5.3.1. Module cắt 2 tầng dùng chung & Hậu xử lý (`src/chunker.py` — `v1 Ngày 2 / Full Ngày 4–5`)
+- [ ] **Hoàn thiện v1 ngay Ngày 2** gồm 2 tầng để TV1 import vào `src/aligner.py` không bị lệch ranh giới EN–VI:
+  * **Tầng 1 — `split_structural_units(text)` (dùng chung cho `aligner.py`):** Tách thuần theo cấu trúc — phần mở đầu (Quốc hiệu – Tiêu ngữ 2 cột + Căn cứ), điều khoản tăng đơn điệu (`(?m)^\s*(?:\*\*)?(?:Article|Điều)\s+(\d+[a-zA-ZđĐ]?)\s*[\.:]` sau `\n\s*\n`, trả `article_num`), fallback `Chapter/Chương` → `I.` → `1.` → `a)` → `\n\s*\n` — **không gộp/cắt theo ngưỡng token**.
+  * **Tầng 2 — `split_markdown_chunks(text, tokenizer, max_chunk_tokens=1024)` (dùng cho `inference.py`):** Gọi tầng 1 rồi gộp đơn vị ngắn / tách đơn vị vượt `max_chunk_tokens`, kèm dự phòng bảo toàn bảng pipe `|...|` và danh sách cho Private Test.
   * *(Bỏ cờ `is_definition_chunk` vì không còn suy luận 2 pha.)*
 - [ ] Hoàn thiện `reconstruct_markdown` & `postprocess_translation` (cắt lời dẫn thừa, code fence ```markdown, `<think>...</think>`, cảnh báo lệch số liệu/ngày/mã văn bản/bảng).
 
@@ -246,7 +248,7 @@ en-vi-legal-mt/
 - [ ] **Ngay Ngày 2–3:** Dựng `inference.py` v1 (chạy bằng base model trong `./models/`) và **đo tốc độ thực tế (tokens/giây & ước tính tổng thời gian cho 50 bài `public_test.csv`)** trên **RTX 3050 6GB** để cùng TV1 & TV2 chốt backbone tại Mốc 1.
 - [ ] **Ngày 5–7:** Tối ưu `inference.py` 1 pha:
   * Chuẩn hóa NFC đầu vào & đầu ra; nạp 1 mô hình FP16 + `attn_implementation="sdpa"` (fallback 4-bit chỉ khi VRAM trống < 5 GB).
-  * Gom chunk → gắn Static Glossary từ `src/glossary.py` → sắp xếp theo độ dài → **Dynamic Token-Budget Batching** (`max_batch_tokens = 2048–3072`, `logits_to_keep = 1`, **`padding_side = "left"`**), `max_new_tokens` động, `do_sample = False`, tự giảm batch khi OOM, lưu checkpoint tạm mỗi N tài liệu.
+  * Gom chunk → gắn Static Glossary từ `src/glossary.py` → sắp xếp theo độ dài → **Dynamic Token-Budget Batching** (`max_batch_tokens = 2048–3072`, `logits_to_keep = 1`, **`padding_side = "left"`**), `max_new_tokens` động, `do_sample = False`, tự giảm batch khi OOM. **Cơ chế checkpoint tạm an toàn:** mặc định **TẮT resume** khi chạy lệnh chuẩn đề bài (chỉ kích hoạt khi có cờ `--resume`), file tạm gắn hash `<output>.<input_hash>.tmp.jsonl` và **tự xóa sạch ngay sau khi ghi xong `--output`**.
   * Xử lý đủ 4 kịch bản biên của `private.csv` (chỉ EN, chỉ VI, xen kẽ `NaN`, multiline Markdown có `,` và `"`).
 - [ ] Viết `scripts/download_models.py` tải thẳng HF về `./models/` + in kiểm tra `total_params <= 3_000_000_000`.
 

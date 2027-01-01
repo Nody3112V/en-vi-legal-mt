@@ -1,7 +1,7 @@
 # Playbook Thực Chiến — Thành Viên 1 (TV1): Dữ Liệu, Alignment, Glossary Tĩnh, Baseline NMT & Metric Thuật Ngữ
 
 > **Tài liệu liên kết:** [Phan_cong_chung.md](Phan_cong_chung.md)
-> **Backbone mặc định (chốt chính thức tại Mốc 1 — Cuối Ngày 3 sau benchmark):** `Qwen/Qwen2.5-1.5B-Instruct` (~1.54B tham số, chắc chắn `≤ 3.00B`; đối chiếu với `Qwen3-1.7B` và `vinai/vinai-translate-en2vi-v2` / `vi2en-v2` ~420M/chiều ngay Ngày 2–3).
+> **Backbone mặc định (chốt chính thức tại Mốc 1 — Cuối Ngày 3 sau benchmark):** `Qwen/Qwen2.5-1.5B-Instruct` (~1.54B tham số, chắc chắn `≤ 3.00B`; đối chiếu với `Qwen3-1.7B` và `vinai/vinai-translate-en2vi-v2` / `vi2en-v2` ~611M/chiều, `mBART-large-50`, ngay Ngày 2–3).
 > **Môi trường local tham chiếu:** **Windows, Python 3.12**, PowerShell (`$env:PYTHONUTF8 = "1"`) + CPU xử lý dữ liệu; dùng **Kaggle #3** để chạy Baseline NMT (`vinai-translate-v2` / `EnViT5-base`).
 > **Mục tiêu cốt lõi:** Chốt splits + EDA đo token thật (Ngày 2), chạy Baseline NMT & hoàn thiện `aligner.py` dùng chung `chunker.py` (Ngày 3), bàn giao Glossary tĩnh + `aug_bidirectional.csv` (Cuối Ngày 5), và viết `src/eval_metrics.py` (Ngày 6–7).
 
@@ -19,7 +19,8 @@
 | `data/splits/public_test.csv` | Đúng **50 bản ghi** chuẩn NFC UTF-8 từ `en-vi-public_test.csv` | **Sáng Ngày 2** |
 | `notebooks/eda_and_align.ipynb` | EDA đo **token thật** trên tokenizer, kiểm tra NFC, spot-check alignment | **Ngày 2 → 4** |
 | `notebooks/baseline_nmt.ipynb` | *(Chuyển từ TV3)* Baseline NMT (`vinai-translate-v2` / `EnViT5-base`) trên Kaggle #3 | **Benchmark: Ngày 3 / Full val: Ngày 4** |
-| `src/aligner.py` | **Gọi chung `chunker.py` của TV3** để căn chỉnh song song En↔Vi + lọc + subsampling | **Cuối Ngày 3** *(đường găng cho Run 1)* |
+| `src/aligner.py` | **Gọi tầng 1 `split_structural_units()` của `chunker.py`** để căn chỉnh song song En↔Vi + lọc + subsampling | **Cuối Ngày 3** *(đường găng cho Run 1)* |
+| `data/splits/train_aligned_base.csv` | Tập dữ liệu đầu vào cố định cho **Run 1** (đúng **7 cột** giống `aug_bidirectional.csv`, đã subsampling) | **Cuối Ngày 3** |
 | `data/glossary/legal_glossary.json` | Glossary pháp lý **tĩnh** 2 chiều (150–400 mục theo 7 lĩnh vực + modals) | **Cuối Ngày 5** |
 | `src/glossary.py` | Tra cứu Glossary tĩnh 2 chiều (gọn **2 hàm**, bỏ Dynamic Glossary) | **Cuối Ngày 5** |
 | `data/augmented/aug_bidirectional.csv` | Dữ liệu tăng cường nội tại (subsampled gọn trong ngân sách 1 epoch Kaggle) | **Cuối Ngày 5** |
@@ -30,10 +31,10 @@
 ### 1.2. Quan hệ phụ thuộc với TV2 & TV3
 * **Đầu vào TV1 cần nhận:**
   * Dữ liệu thô thực tế trong zip: `en-vi-train.csv` (~96.7 MB, 6 cột) và `en-vi-public_test.csv` (~5.68 MB, 6 cột — **đã là CSV, không cần chuyển Excel hay cài `openpyxl`**). 7 giá trị cột `category`: `Bat_dong_san`, `Dich_vu_phap_ly`, `Quyen_dan_su`, `So_huu_tri_tue`, `Thu_tuc_to_tung`, `Trach_nhiem_hinh_su`, `Vi_pham_hanh_chinh`.
-  * Từ **TV3 (Cuối Ngày 2):** `src/chunker.py` v1 (hàm `split_markdown_chunks`) để `src/aligner.py` gọi trực tiếp, tránh trùng lặp regex và chống lệch phân bố chunk giữa train và inference.
+  * Từ **TV3 (Cuối Ngày 2):** `src/chunker.py` v1 (hàm tầng 1 `split_structural_units`) để `src/aligner.py` gọi trực tiếp, tránh trùng lặp regex và tránh lệch ranh giới chunk EN–VI do chênh lệch số token.
 * **Đầu ra TV1 bàn giao:**
   * Cho **TV2 & TV3 (Sáng Ngày 2):** `data/splits/{train_split,val_split,val_fast,public_test}.csv` + số liệu token thật từ EDA.
-  * Cho **TV2 & TV3 (Cuối Ngày 3 — Mốc 1):** Kết quả benchmark `vinai-translate-v2` trên 10 bài `val_fast.csv` (BLEU + giây/tài liệu) và `src/aligner.py` + tập cặp song song subsampled cho **Run 1**.
+  * Cho **TV2 & TV3 (Cuối Ngày 3 — Mốc 1):** Kết quả benchmark `vinai-translate-v2` trên 10 bài `val_fast.csv` (BLEU + giây/tài liệu), `src/aligner.py` và **`data/splits/train_aligned_base.csv`** (7 cột, subsampled) cho **Run 1**.
   * Cho **TV2 & TV3 (Cuối Ngày 5):** `data/glossary/legal_glossary.json`, `src/glossary.py`, `data/augmented/aug_bidirectional.csv` và `data_card.md` cho **Run 2**.
   * Cho **TV3 (Cuối Ngày 7):** `src/eval_metrics.py` và dự đoán Baseline NMT trên full `val_split.csv`.
   * Cho **TV3 (Cuối Ngày 10):** `report/part1_data_glossary.md` + kiểm tra chéo `public_test_submission.csv` (Ngày 11).
@@ -60,13 +61,14 @@ git push -u origin feat/tv1-data-glossary
   ```text
   sample_id,english_markdown,vietnamese_markdown
   ```
-* **`data/augmented/aug_bidirectional.csv`:**
+* **`data/splits/train_aligned_base.csv` (đầu vào Run 1) & `data/augmented/aug_bidirectional.csv` (đầu vào Run 2) — DÙNG CHUNG ĐÚNG 1 SCHEMA 7 CỘT:**
   ```text
   aug_id,parent_sample_id,domain,granularity,direction,source_text,target_text
   ```
-  * `granularity` chỉ nhận 1 trong 4 giá trị: `"doc"`, `"section"`, `"clause"`, `"window"` *(đã bỏ `"backtrans"`).*
+  * Trong `train_aligned_base.csv`: `granularity` chỉ nhận `"clause"` hoặc `"section"` (không gồm `"doc"`, `"window"`).
+  * Trong `aug_bidirectional.csv`: `granularity` nhận `"doc"`, `"section"`, `"clause"`, `"window"` *(đã bỏ `"backtrans"`).*
   * `direction` chỉ nhận `"en2vi"` hoặc `"vi2en"`.
-  * **Assertion bắt buộc:** `set(aug_df["parent_sample_id"]) & set(val_df["sample_id"]) == set()`.
+  * **Assertion bắt buộc cho cả 2 file:** `set(df["parent_sample_id"]) & set(val_df["sample_id"]) == set()`.
 
 > [!WARNING]
 > **Quy chuẩn UTF-8 & Multiline Markdown CSV trên Windows:** Luôn đọc `encoding="utf-8-sig"`, ghi `encoding="utf-8"`, `lineterminator="\n"`, quoting chuẩn (`csv.QUOTE_MINIMAL` hoặc `QUOTE_ALL`). Luôn kiểm tra số bản ghi bằng `len(pd.read_csv(path))`, không dùng `wc -l`.
@@ -130,7 +132,13 @@ def compute_terminology_correctness(
 def compute_terminology_consistency(
     sources: list[str], preds: list[str], glossary_data: dict, direction: str
 ) -> dict:
-    """Đo tỷ lệ thuật ngữ lặp >= 2 lần trong cùng tài liệu được dịch nhất quán 1 cách dịch."""
+    """
+    Công thức tất định (không cần word aligner):
+    - Lọc mọi thuật ngữ nguồn trong legal_glossary.json có số lần xuất hiện c_src >= 2 trong tài liệu.
+    - Tính tỷ lệ khớp lặp min(c_tgt, c_src) / c_src (trung bình macro trên các tài liệu có thuật ngữ lặp >= 2).
+    - Nếu thuật ngữ có nhiều biến thể đích trong từ điển đồng nghĩa, tính thêm tỷ lệ dùng biến thể chiếm đa số
+      max_variant_count / total_variant_count.
+    """
 
 def compute_legal_auto_accuracy(
     sources: list[str], preds: list[str], direction: str
@@ -161,16 +169,16 @@ def compute_legal_auto_accuracy(
 - [ ] Chạy EDA trong `notebooks/eda_and_align.ipynb`:
   * Đo **phân bố token thật** (`mean`, `median`, `P90`, `P95`, `P99`, `max`, **tổng số token toàn tập train và public_test**) bằng tokenizer `Qwen/Qwen2.5-1.5B-Instruct`.
   * Tính tỷ lệ `vi_tokens / en_tokens` và gửi ngay số liệu cho TV2 & TV3.
-- [ ] Khởi tạo `notebooks/baseline_nmt.ipynb` trên **Kaggle #3** với `vinai/vinai-translate-en2vi-v2` + `vinai/vinai-translate-vi2en-v2` (~420M/chiều; có thể test thêm `EnViT5-base` ~275M):
-  * Viết hàm **unwrap hard-wrap**: nối các dòng ngắt cứng ~100 ký tự trong cùng đoạn (ngăn bởi `\n\s*\n`, **trừ phần Quốc hiệu 2 cột**) thành câu hoàn chỉnh trước khi dịch câu.
+- [ ] Khởi tạo `notebooks/baseline_nmt.ipynb` trên **Kaggle #3** với `vinai/vinai-translate-en2vi-v2` + `vinai/vinai-translate-vi2en-v2` (~611M/chiều, `mBART-large-50`; xác nhận `sum(p.numel()) <= 3e9`; có thể test thêm `EnViT5-base` ~275M):
+  * Viết hàm **unwrap hard-wrap + tách câu/đoạn ngắn `≤ 256` tokens**: nối các dòng ngắt cứng ~100 ký tự trong cùng đoạn (ngăn bởi `\n\s*\n`, **trừ phần Quốc hiệu 2 cột**), sau đó tách thành các câu/đoạn ngắn `≤ 256` tokens để dịch batch rồi ghép lại theo `\n\n` gốc (**không đưa chunk 1.024 tokens vào `vinai-translate-v2`** vì mô hình chỉ học dịch câu/đoạn ngắn).
 
 ### Ngày 3 (`03/01/2027`) — Hoàn tất Benchmark NMT & `src/aligner.py` v1 (Mốc 1)
 - [ ] Chạy `vinai-translate-v2` trên **10 bài đầu của `val_fast.csv`** (cả 2 chiều), ghi nhận **SacreBLEU** và **thời gian trung bình (giây/tài liệu)** → mang vào họp **Mốc 1 (Cuối Ngày 3)** để so trực tiếp với `Qwen` của TV2/TV3 và **chốt backbone chính thức**.
 - [ ] Kéo `src/chunker.py` v1 của TV3 về và viết **`src/aligner.py`** *(đường găng cho Run 1)*:
-  1. **Gọi trực tiếp `split_markdown_chunks()` từ `src/chunker.py`** cho cả hai phía EN & VI của `train_split.csv` (đảm bảo cùng logic tách Quốc hiệu, `Article/Điều` đơn điệu, fallback `Chương/I./1./a)/\n\s*\n` và cùng kích thước chunk với inference).
-  2. Ghép cặp song song theo số điều (`Article k` ↔ `Điều k`), Preamble ↔ Preamble, hoặc thứ tự khối khi hai bên khớp số lượng chunk.
+  1. **Gọi trực tiếp `split_structural_units()` (tầng 1 của `src/chunker.py`)** cho cả hai phía EN & VI của `train_split.csv` (chỉ tách thuần cấu trúc, **chưa gộp/cắt theo ngưỡng token** nên không bị lệch ranh giới chunk EN–VI).
+  2. Ghép cặp 1-1 theo `article_num` (`Article k` ↔ `Điều k`), Preamble ↔ Preamble, hoặc vị trí tương ứng; nếu cặp điều khoản nào vượt trần `3072` tokens thì **tách nhỏ đồng thời cả 2 bên theo khoản (`1., 2.`)**.
   3. **Bộ lọc chất lượng:** bỏ cặp rỗng/chỉ có tiêu đề, bỏ cặp lệch tỷ lệ `vi_chars / en_chars` ngoài **`[0.62, 1.45]`**, kiểm tra khớp chữ số/mã hiệu cơ bản, và **lọc `src_tokens + tgt_tokens + 350 <= 3072`**.
-  4. **Subsampling phân tầng cho Run 1:** Xuất tập cặp song song sạch đã lấy mẫu con phân tầng đều 7 lĩnh vực (**~10–20% số chunk sạch**, khoảng 3.000–6.000 cặp/chiều ≈ 6–12M tokens/epoch) để TV2 chạy Run 1 trong 3–5 giờ/epoch trên Kaggle T4.
+  4. **Xuất `data/splits/train_aligned_base.csv` cho Run 1 (đúng schema 7 cột):** Lấy mẫu con phân tầng đều 7 lĩnh vực (**~10–20% số chunk sạch**, khoảng 3.000–6.000 cặp/chiều ≈ 6–12M tokens/epoch) để TV2 chạy Run 1 trong 3–5 giờ/epoch trên Kaggle T4.
 - [ ] **Manual spot-check ≥ 20 cặp** ngẫu nhiên trên 7 lĩnh vực trong `notebooks/eda_and_align.ipynb` (mục tiêu ≥ 95% ghép đúng).
 - [ ] Push nhánh `feat/tv1-data-glossary` để TV2 khởi chạy **Run 1** ngay sáng Ngày 4.
 
@@ -265,7 +273,7 @@ def compute_legal_auto_accuracy(
 ### Checklist DoD
 - [ ] `data/splits/{train_split,val_split,val_fast,public_test}.csv` đúng số lượng, đủ 7 `category`, chuẩn NFC UTF-8.
 - [ ] Hoàn thành EDA đo token thật & `notebooks/baseline_nmt.ipynb` (benchmark 10 bài Ngày 3, full `val_split` Ngày 4–5).
-- [ ] `src/aligner.py` gọi chung `src/chunker.py`, lọc `[0.62, 1.45]` & `<= 3072` tokens, có subsampling cho Run 1 và spot-check ≥ 20 cặp.
+- [ ] `src/aligner.py` gọi tầng 1 `split_structural_units()` của `src/chunker.py`, lọc `[0.62, 1.45]` & `<= 3072` tokens, xuất `data/splits/train_aligned_base.csv` (7 cột, zero-leakage) và spot-check ≥ 20 cặp.
 - [ ] `data/glossary/legal_glossary.json` + `src/glossary.py` (2 hàm) + `data/augmented/aug_bidirectional.csv` (zero-leakage) + `data_card.md`.
 - [ ] `src/eval_metrics.py` đúng 3 hàm contract và chạy ổn định trong `src/eval.py`.
 - [ ] Hoàn tất chấm Human Rubric (đoạn trích), `report/part1_data_glossary.md` và kiểm tra chéo `public_test_submission.csv`.

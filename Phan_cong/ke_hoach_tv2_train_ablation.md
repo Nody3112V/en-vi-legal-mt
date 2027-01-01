@@ -2,7 +2,7 @@
 
 > **Tài liệu liên kết:** [Phan_cong_chung.md](Phan_cong_chung.md)
 > **Backbone mặc định:** `Qwen/Qwen2.5-1.5B-Instruct` (~**1.54B** tham số, chắc chắn `≤ 3.00B`).
-> **Vòng benchmark chốt mô hình (Ngày 2–3):** So sánh thực tế cả **SacreBLEU lẫn tốc độ trên RTX 3050 6GB** giữa `Qwen/Qwen2.5-1.5B-Instruct`, `Qwen/Qwen3-1.7B` (`enable_thinking=False`) và phương án dự phòng Encoder-Decoder `vinai/vinai-translate-en2vi-v2` / `vi2en-v2` (~420M/chiều, do TV1 chạy) trước khi khóa backbone tại **Mốc 1 (Cuối Ngày 3)**. **Loại `Qwen2.5-3B-Instruct` (~3.09B) và cắt bỏ `Gemma-2-2B-it`.**
+> **Vòng benchmark chốt mô hình (Ngày 2–3):** So sánh thực tế cả **SacreBLEU lẫn tốc độ trên RTX 3050 6GB** giữa `Qwen/Qwen2.5-1.5B-Instruct`, `Qwen/Qwen3-1.7B` (`enable_thinking=False`) và phương án dự phòng Encoder-Decoder `vinai/vinai-translate-en2vi-v2` / `vi2en-v2` (~611M/chiều, `mBART-large-50`, do TV1 chạy) trước khi khóa backbone tại **Mốc 1 (Cuối Ngày 3)**. **Loại `Qwen2.5-3B-Instruct` (~3.09B) và cắt bỏ `Gemma-2-2B-it`.**
 > **Tài nguyên GPU:** **Kaggle #1 & Kaggle #2** (mỗi tài khoản ~30h GPU T4×2/P100 mỗi tuần — chỉ hỗ trợ **`fp16` gốc, KHÔNG bật `bf16`**, ổ đĩa `/kaggle/working` ~20 GB).
 
 ---
@@ -16,7 +16,7 @@
 | Benchmark 10 bài + `val_preds_zeroshot.csv` | So sánh `Qwen` vs NMT (Ngày 3) & Baseline SLM Zero-shot trên `val_split.csv` | **Ngày 3** |
 | `src/train_qlora.py` | Pipeline QLoRA nhận config CLI (hỗ trợ subsampling, **1 epoch/Run**) | **Ngày 4** |
 | `notebooks/train_bidirectional.ipynb` | Notebook Kaggle gọi `src/train_qlora.py` | **Ngày 4** |
-| `val_preds_run1.csv`, `val_preds_run2.csv` | Dự đoán trên `val_fast.csv` & full `val_split.csv` cho **2 Run lõi** | **Ngày 5 / Ngày 7** |
+| `val_preds_run1.csv`, `val_preds_run2.csv` + `val_fast_run2_noglossary.csv` | Dự đoán cho **2 Run lõi** trên `val_split.csv` + phép đối chiếu **Run 2 tắt vs bật Glossary** trên `val_fast.csv` | **Ngày 5 / Ngày 7** |
 | Repo **Hugging Face Public** | Checkpoint đã merge FP16 (`≤ 3.00B` tham số) + Model Card | **Ngày 8** |
 | `config/inference_config.json` | Cấu hình suy luận tối ưu riêng từng chiều (`en2vi`, `vi2en`) | **Ngày 8** |
 | `report/part2_modeling_ablation.md` | Phần báo cáo chọn model, QLoRA, Ablation 2 Run & lỗi định tính | **Cuối Ngày 10** |
@@ -25,7 +25,7 @@
 ### 1.2. Quan hệ phụ thuộc với TV1 & TV3
 * **Đầu vào TV2 cần nhận:**
   * Từ **TV1 (Sáng Ngày 2):** `data/splits/{train_split,val_split,val_fast}.csv` + số liệu phân bố token thật từ EDA.
-  * Từ **TV1 & TV3 (Cuối Ngày 3 — Mốc 1):** Kết quả benchmark `vinai-translate-v2` (TV1) + tốc độ token/giây trên RTX 3050 6GB (TV3) để chốt backbone; tập cặp song song subsampled từ `src/aligner.py` (TV1) để chạy **Run 1**.
+  * Từ **TV1 & TV3 (Cuối Ngày 3 — Mốc 1):** Kết quả benchmark `vinai-translate-v2` (TV1) + tốc độ token/giây trên RTX 3050 6GB (TV3) để chốt backbone; **`data/splits/train_aligned_base.csv`** (7 cột y hệt `aug_bidirectional.csv`) để chạy **Run 1**.
   * Từ **TV1 (Cuối Ngày 5):** `data/glossary/legal_glossary.json`, `src/glossary.py` (2 hàm tĩnh), `data/augmented/aug_bidirectional.csv` cho **Run 2**.
   * Từ **TV3 (Ngày 6–7):** `src/eval.py` (đã ghép `eval_metrics.py` của TV1) để chấm toàn diện Run 1 & Run 2.
 * **Đầu ra TV2 bàn giao:**
@@ -117,7 +117,7 @@ def format_prompt(
   }
 }
 ```
-*(Nếu Mốc 1 kích hoạt nhánh dự phòng Encoder-Decoder `vinai-translate-v2`, đổi `"architecture": "dual_nmt"` và ghi rõ `en2vi.model_subdir` / `vi2en.model_subdir` tương ứng trong file này.)*
+*(Nếu Mốc 1 kích hoạt nhánh dự phòng Encoder-Decoder `vinai-translate-v2`, đổi `"architecture": "dual_nmt"`, ghi rõ `en2vi.model_subdir` / `vi2en.model_subdir`, và chuyển sang fine-tune Seq2Seq trên cặp đoạn ngắn `≤ 256` tokens, không dùng `prompt_builder.py` kiểu Causal LM.)*
 
 ---
 
@@ -145,7 +145,7 @@ def format_prompt(
 - [ ] Chạy **Baseline SLM Zero-shot** trên full `val_split.csv` (dùng Kaggle `T4×2`: `CUDA_VISIBLE_DEVICES=0` dịch `en2vi`, `1` dịch `vi2en`), xuất `val_preds_zeroshot.csv`.
 
 ### Ngày 4–5 (`04–05/01/2027`) — Xây dựng `src/train_qlora.py` & Chạy Run 1 (`LoRA Base`)
-- [ ] Nhận tập cặp song song sạch đã **subsampling phân tầng** từ `src/aligner.py` của TV1 (~3.000–6.000 cặp/chiều ≈ 6–12M tokens/epoch).
+- [ ] Nhận **`data/splits/train_aligned_base.csv`** từ TV1 (đúng schema 7 cột `aug_id,parent_sample_id,domain,granularity,direction,source_text,target_text`, đã subsampling phân tầng ~3.000–6.000 cặp/chiều ≈ 6–12M tokens/epoch) → viết **1 hàm loader duy nhất** trong `src/train_qlora.py` dùng chung cho cả Run 1 và Run 2.
 - [ ] Viết `src/train_qlora.py` nhận tham số dòng lệnh (`--data_path`, `--output_dir`, `--use_glossary`, `--glossary_dropout`, `--max_samples`, `--lora_r`, `--lr`, `--epochs`, `--max_seq_len`, `--seed`) và gói gọi gọn trong `notebooks/train_bidirectional.ipynb`:
   * **Cấu hình QLoRA cho Kaggle T4×2 / P100:**
     ```python
@@ -173,7 +173,12 @@ def format_prompt(
 - [ ] Chạy **Run 2 (`LoRA + Glossary & Window Aug` — 1 epoch)** trên Kaggle #1 (giữ nguyên `r=16`, `lr=2e-4` như Run 1 để so sánh Ablation công bằng):
   * Gọi `match_glossary_for_chunk(...)` từ `src/glossary.py` khi tạo prompt huấn luyện.
   * Áp dụng **15–20% glossary dropout** (ngẫu nhiên bỏ trống Glossary ở một phần mẫu để mô hình không bị phụ thuộc cứng khi chunk không khớp từ điển).
-- [ ] Sinh `val_preds_run2.csv` trên full `val_split.csv` (Kaggle `T4×2`), phối hợp TV3 chạy `src/eval.py` và chốt **Mốc 2 (Cuối Ngày 7)** chọn mô hình thắng cuộc dựa trên tổng hòa 5 tiêu chí.
+- [ ] Sinh `val_preds_run2.csv` trên full `val_split.csv` (Kaggle `T4×2`).
+- [ ] **Hóa giải câu hỏi "biến nhiễu" (0 phút train thêm):** Dùng chính checkpoint **Run 2** (đã train kèm 15–20% glossary dropout) chạy suy luận đối chiếu trên **`data/splits/val_fast.csv` (21 bài, ~20–30 phút trên `T4×2`)** ở 2 chế độ:
+  1. `Run 2 (infer WITHOUT glossary)` → lưu `val_fast_run2_noglossary.csv`
+  2. `Run 2 (infer WITH glossary)` → tách riêng 21 bài tương ứng từ `val_preds_run2.csv`
+  để chứng minh rõ đóng góp riêng của **Static Glossary** vs **Augmentation + Training** trong báo cáo & vấn đáp.
+- [ ] Phối hợp TV3 chạy `src/eval.py` và chốt **Mốc 2 (Cuối Ngày 7)** chọn mô hình thắng cuộc dựa trên tổng hòa 5 tiêu chí.
 
 ### Ngày 8–9 (`08–09/01/2027`) — Merge FP16, Đăng Hugging Face Public & Mốc Freeze
 > [!CAUTION]
@@ -227,8 +232,9 @@ def format_prompt(
    | :--- | ---: | ---: | ---: | ---: | ---: | :--- |
    | Baseline NMT (`vinai-translate`) | ... | ... | ... | ... | ... | Encoder-Decoder (TV1) |
    | Zero-shot SLM | ... | ... | ... | ... | ... | Base chưa train |
-   | Run 1 (`LoRA Base`) | ... | ... | ... | ... | ... | `aligner.py` subsampled, 1 ep |
+   | Run 1 (`LoRA Base`) | ... | ... | ... | ... | ... | `train_aligned_base.csv`, 1 ep |
    | Run 2 (`+ Glossary & Window Aug`) | ... | ... | ... | ... | ... | Final HF Checkpoint, 1 ep |
+   | *Đối chiếu trên `val_fast` (21 bài):* Run 2 tắt vs bật Glossary | ... | ... | ... | ... | ... | Tách bạch tác động riêng của Glossary |
 5. **Phân tích định tính trước/sau Ablation:** 3–5 ví dụ rõ nét (modals/ngoại lệ/thuật ngữ từ Zero-shot → Run 1 → Run 2).
 6. **Quy trình merge FP16 & kiểm định checkpoint Hugging Face:** Xác nhận số tham số `≤ 3B`, smoke test và kết quả Clean-Machine Test.
 
@@ -249,7 +255,7 @@ def format_prompt(
 
 ### Checklist DoD
 - [ ] `src/prompt_builder.py` dùng chung train & inference (3 hàm, không hardcode prompt nơi khác).
-- [ ] Có kết quả benchmark chọn mô hình (Ngày 3) và đủ `Zero-shot`, `Run 1`, `Run 2` trên `val_split.csv`.
+- [ ] Có kết quả benchmark chọn mô hình (Ngày 3), đủ `Zero-shot`, `Run 1`, `Run 2` trên `val_split.csv` và phép đối chiếu `Run 2` tắt vs bật Glossary trên `val_fast.csv`.
 - [ ] Merge LoRA trên **base model FP16**, `assert total_params <= 3_000_000_000` pass.
 - [ ] Repo Hugging Face **Public** (đã kiểm tra ẩn danh), có Model Card và `config/inference_config.json`.
 - [ ] Hoàn tất Human Rubric (đoạn trích), `report/part2_modeling_ablation.md` và Clean-Machine Test trên `.zip` cuối.
@@ -260,4 +266,4 @@ def format_prompt(
 3. **Completion-only loss masking là gì và vì sao không được bật `truncation` khi train?** *(Gán `-100` cho prompt để chỉ học sinh bản dịch; `truncation` cắt mất đuôi bản dịch đích & `EOS` khiến mô hình sinh lặp vô hạn.)*
 4. **Vì sao không merge adapter trực tiếp lên mô hình 4-bit NF4?**
 5. **Tại sao dùng subsampling phân tầng + 1 epoch/Run và `glossary dropout` ở Run 2?**
-6. **Run 2 cải thiện rõ nhất ở tiêu chí nào so với Run 1 và Baseline NMT?**
+6. **Làm sao biết mức tăng ở Run 2 là do Augmentation (`window`/`doc`) hay do Static Glossary?** *(Dẫn trực tiếp kết quả đối chiếu cùng checkpoint Run 2 khi suy luận tắt vs bật Glossary trên `val_fast.csv` — không tốn thêm GPU train mà vẫn tách bạch được hai yếu tố.)*
