@@ -1,8 +1,8 @@
-# Playbook Thực Chiến — Thành Viên 2 (TV2): Benchmark SLM, Huấn Luyện QLoRA (2 Run Lõi), Merge FP16 & Checkpoint HF
+# Playbook Thực Chiến — Thành Viên 2 (TV2): Benchmark SLM, Huấn Luyện QLoRA (2 Run Lõi), Merge FP16 & Checkpoint HF (v3.2)
 
 > **Tài liệu liên kết:** [Phan_cong_chung.md](Phan_cong_chung.md)
 > **Backbone mặc định:** `Qwen/Qwen2.5-1.5B-Instruct` (~**1.54B** tham số, chắc chắn `≤ 3.00B`).
-> **Vòng benchmark chốt mô hình (Ngày 2–3):** So sánh thực tế cả **SacreBLEU lẫn tốc độ trên RTX 3050 6GB** giữa `Qwen/Qwen2.5-1.5B-Instruct`, `Qwen/Qwen3-1.7B` (`enable_thinking=False`) và phương án dự phòng Encoder-Decoder `vinai/vinai-translate-en2vi-v2` / `vi2en-v2` (~611M/chiều, `mBART-large-50`, do TV1 chạy) trước khi khóa backbone tại **Mốc 1 (Cuối Ngày 3)**. **Loại `Qwen2.5-3B-Instruct` (~3.09B) và cắt bỏ `Gemma-2-2B-it`.**
+> **Vòng benchmark chốt mô hình (Ngày 2–3):** So sánh thực tế cả **SacreBLEU lẫn tốc độ trên RTX 4050 6GB** giữa `Qwen/Qwen2.5-1.5B-Instruct`, `Qwen/Qwen3-1.7B` (~**1.7B theo model card**, lưu ý `sum(p.numel())` thực tế có thể ~2.0B do embedding chưa tie; vẫn `≤ 3.00B`, xác nhận bằng `assert`; bắt buộc `enable_thinking=False`) và phương án dự phòng Encoder-Decoder `vinai/vinai-translate-en2vi-v2` / `vi2en-v2` (~611M/chiều, `mBART-large-50`, do TV1 chạy) trước khi khóa backbone tại **Mốc 1 (Cuối Ngày 3)**. **Loại `Qwen2.5-3B-Instruct` (~3.09B) và cắt bỏ `Gemma-2-2B-it`.**
 > **Tài nguyên GPU:** **Kaggle #1 & Kaggle #2** (mỗi tài khoản ~30h GPU T4×2/P100 mỗi tuần — chỉ hỗ trợ **`fp16` gốc, KHÔNG bật `bf16`**, ổ đĩa `/kaggle/working` ~20 GB).
 
 ---
@@ -24,8 +24,8 @@
 
 ### 1.2. Quan hệ phụ thuộc với TV1 & TV3
 * **Đầu vào TV2 cần nhận:**
-  * Từ **TV1 (Sáng Ngày 2):** `data/splits/{train_split,val_split,val_fast}.csv` + số liệu phân bố token thật từ EDA.
-  * Từ **TV1 & TV3 (Cuối Ngày 3 — Mốc 1):** Kết quả benchmark `vinai-translate-v2` (TV1) + tốc độ token/giây trên RTX 3050 6GB (TV3) để chốt backbone; **`data/splits/train_aligned_base.csv`** (7 cột y hệt `aug_bidirectional.csv`) để chạy **Run 1**.
+  * Từ **TV1 (Sáng Ngày 2):** `data/splits/{train_split,val_split,val_fast}.csv` *(đã khử 18 cặp trùng nội dung → ~752 train / ~84 val)* + số liệu phân bố token thật từ EDA.
+  * Từ **TV1 & TV3 (Cuối Ngày 3 — Mốc 1):** Kết quả benchmark `vinai-translate-v2` (TV1) + tốc độ token/giây trên RTX 4050 6GB (TV3) để chốt backbone; **`data/splits/train_aligned_base.csv`** (7 cột y hệt `aug_bidirectional.csv`) để chạy **Run 1**.
   * Từ **TV1 (Cuối Ngày 5):** `data/glossary/legal_glossary.json`, `src/glossary.py` (2 hàm tĩnh), `data/augmented/aug_bidirectional.csv` cho **Run 2**.
   * Từ **TV3 (Ngày 6–7):** `src/eval.py` (đã ghép `eval_metrics.py` của TV1) để chấm toàn diện Run 1 & Run 2.
 * **Đầu ra TV2 bàn giao:**
@@ -81,7 +81,7 @@ def format_prompt(
     """
 ```
 
-### 2.2. Schema `config/inference_config.json` (tối ưu cho RTX 3050 6GB VRAM)
+### 2.2. Schema `config/inference_config.json` (tối ưu cho RTX 4050 6GB VRAM)
 ```json
 {
   "architecture": "single_bidirectional_slm",
@@ -96,6 +96,7 @@ def format_prompt(
     "max_new_tokens_cap": 1800,
     "do_sample": false,
     "repetition_penalty": 1.0,
+    "repetition_retry_penalty": 1.1,
     "max_batch_tokens": 2560,
     "max_batch_size": 16,
     "fallback_batch_size": 1,
@@ -109,6 +110,7 @@ def format_prompt(
     "max_new_tokens_cap": 1600,
     "do_sample": false,
     "repetition_penalty": 1.0,
+    "repetition_retry_penalty": 1.1,
     "max_batch_tokens": 2560,
     "max_batch_size": 16,
     "fallback_batch_size": 1,
@@ -141,7 +143,7 @@ def format_prompt(
 ### Ngày 3 (`03/01/2027`) — Benchmark 10 bài, Baseline Zero-shot & Mốc 1 (Chốt Backbone)
 - [ ] Nhận `data/splits/val_fast.csv` & `val_split.csv` từ TV1, `src/chunker.py` v1 từ TV3.
 - [ ] Chạy **benchmark nhanh trên 10 bài đầu của `val_fast.csv`** cho `Qwen/Qwen2.5-1.5B-Instruct` và `Qwen/Qwen3-1.7B` (`enable_thinking=False`) trên Kaggle #2.
-- [ ] Họp **Mốc 1 (Cuối Ngày 3)** cùng TV1 & TV3, đối chiếu bảng 3 ứng viên (`Qwen2.5-1.5B` vs `Qwen3-1.7B` vs `vinai-translate-v2`) trên **SacreBLEU + tốc độ suy luận ước tính cho 50 bài `public_test.csv` trên RTX 3050 6GB** → **khóa chính thức backbone**.
+- [ ] Họp **Mốc 1 (Cuối Ngày 3)** cùng TV1 & TV3, đối chiếu bảng 3 ứng viên (`Qwen2.5-1.5B` vs `Qwen3-1.7B` vs `vinai-translate-v2`) trên **SacreBLEU + tốc độ suy luận ước tính cho 50 bài `public_test.csv` trên RTX 4050 6GB** → **khóa chính thức backbone**.
 - [ ] Chạy **Baseline SLM Zero-shot** trên full `val_split.csv` (dùng Kaggle `T4×2`: `CUDA_VISIBLE_DEVICES=0` dịch `en2vi`, `1` dịch `vi2en`), xuất `val_preds_zeroshot.csv`.
 
 ### Ngày 4–5 (`04–05/01/2027`) — Xây dựng `src/train_qlora.py` & Chạy Run 1 (`LoRA Base`)
@@ -171,6 +173,7 @@ def format_prompt(
 - [ ] Nhận từ TV1: `data/augmented/aug_bidirectional.csv`, `data/glossary/legal_glossary.json`, `src/glossary.py` (2 hàm tĩnh).
 - [ ] Xác nhận ngân sách token của `aug_bidirectional.csv` (~8–14M tokens) và zero-leakage trước khi train.
 - [ ] Chạy **Run 2 (`LoRA + Glossary & Window Aug` — 1 epoch)** trên Kaggle #1 (giữ nguyên `r=16`, `lr=2e-4` như Run 1 để so sánh Ablation công bằng):
+  * **Chỉ nạp `data/augmented/aug_bidirectional.csv`** *(tập cha đã chứa `clause`/`section` + `doc` + `window`, không nối trùng với `train_aligned_base.csv`)*.
   * Gọi `match_glossary_for_chunk(...)` từ `src/glossary.py` khi tạo prompt huấn luyện.
   * Áp dụng **15–20% glossary dropout** (ngẫu nhiên bỏ trống Glossary ở một phần mẫu để mô hình không bị phụ thuộc cứng khi chunk không khớp từ điển).
 - [ ] Sinh `val_preds_run2.csv` trên full `val_split.csv` (Kaggle `T4×2`).
@@ -209,9 +212,12 @@ def format_prompt(
   print("Merged OK! Params:", f"{n_params:,}")
   ```
 - [ ] **Smoke test ngay sau merge:** Nạp lại từ `MERGED_DIR` ở FP16, dịch thử 1 đoạn Anh→Việt và 1 đoạn Việt→Anh có điều khoản ngoại lệ & số liệu.
-- [ ] Đẩy lên **Hugging Face ở chế độ Public** kèm Model Card (base model, số tham số chính xác, LoRA config, subsampling/data, cách nạp), kiểm tra bằng trình duyệt ẩn danh.
+- [ ] Đẩy lên **Hugging Face ở chế độ Public**:
+  * **Upload kèm `inference_config.json` lên gốc repo HF** để `download_models.py` tải thẳng vào `./models/inference_config.json` (giúp `inference.py` chạy độc lập chỉ với `--model_dir ./models`).
+  * Model Card ghi rõ base model, số tham số chính xác, LoRA config, subsampling/data, **cấu hình & cách dùng riêng cho từng chiều `en2vi` và `vi2en`**.
+  * Kiểm tra repo mở được bằng trình duyệt ẩn danh chưa đăng nhập.
 - [ ] Cập nhật `config/inference_config.json` với `model_repo_id` chính thức và bàn giao TV3 ngay trong Ngày 8.
-- [ ] Đồng chấm **Human Rubric** (14–21 đoạn trích 1–2k ký tự từ `val_fast.csv`, Ngày 8–9) và chốt **Mốc Freeze (Cuối Ngày 9)**.
+- [ ] Đồng chấm mù **Human Rubric** (14 đoạn trích × 2 hệ thống Baseline vs Final từ `val_fast.csv`, Ngày 8–9) và chốt **Mốc Freeze (Cuối Ngày 9)**.
 
 ### Ngày 10–12 (`10–12/01/2027`) — Viết báo cáo Phần 2 & Clean-Machine Test
 - [ ] Viết hoàn chỉnh `report/part2_modeling_ablation.md` (dàn ý Mục 4) gửi TV3 ghép PDF **trước cuối Ngày 10**.
@@ -257,8 +263,8 @@ def format_prompt(
 - [ ] `src/prompt_builder.py` dùng chung train & inference (3 hàm, không hardcode prompt nơi khác).
 - [ ] Có kết quả benchmark chọn mô hình (Ngày 3), đủ `Zero-shot`, `Run 1`, `Run 2` trên `val_split.csv` và phép đối chiếu `Run 2` tắt vs bật Glossary trên `val_fast.csv`.
 - [ ] Merge LoRA trên **base model FP16**, `assert total_params <= 3_000_000_000` pass.
-- [ ] Repo Hugging Face **Public** (đã kiểm tra ẩn danh), có Model Card và `config/inference_config.json`.
-- [ ] Hoàn tất Human Rubric (đoạn trích), `report/part2_modeling_ablation.md` và Clean-Machine Test trên `.zip` cuối.
+- [ ] Repo Hugging Face **Public** (đã kiểm tra ẩn danh), có **`inference_config.json` ở gốc repo**, Model Card ghi rõ cấu hình/cách dùng từng chiều, và bản sao `config/inference_config.json` trong repo code.
+- [ ] Hoàn tất chấm mù Human Rubric (14 đoạn × 2 hệ thống), `report/part2_modeling_ablation.md` và Clean-Machine Test trên `.zip` cuối.
 
 ### Ngân hàng câu hỏi vấn đáp trọng tâm (TV2)
 1. **Tại sao nhóm benchmark cả LLM (`Qwen`) lẫn Encoder-Decoder (`vinai-translate-v2`) trước khi chốt mô hình?** *(Do văn bản pháp luật rất dài — ~1,4M output tokens trên public test — nên cần cân bằng cả chất lượng dịch lẫn tiêu chí Inference Time trên GPU 6 GB.)*
