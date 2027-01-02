@@ -1,0 +1,4783 @@
+{
+  "version": "1.0",
+  "source": "data/splits/train_split.csv (752 unique train docs; zero val/public leakage)",
+  "modals_and_conditions": [
+    {
+      "en": "shall not",
+      "vi": "không được",
+      "vi_variants": [
+        "không được",
+        "không được phép"
+      ],
+      "en_variants": [
+        "shall not",
+        "must not",
+        "may not"
+      ],
+      "note": "Nghĩa vụ cấm"
+    },
+    {
+      "en": "must not",
+      "vi": "không được",
+      "vi_variants": [
+        "không được",
+        "không được phép"
+      ],
+      "en_variants": [
+        "must not",
+        "shall not"
+      ],
+      "note": "Nghĩa vụ cấm"
+    },
+    {
+      "en": "is prohibited from",
+      "vi": "bị nghiêm cấm",
+      "vi_variants": [
+        "bị nghiêm cấm",
+        "nghiêm cấm",
+        "bị cấm"
+      ],
+      "en_variants": [
+        "is prohibited from",
+        "are prohibited from",
+        "strictly prohibited"
+      ],
+      "note": "Hành vi bị nghiêm cấm"
+    },
+    {
+      "en": "strictly prohibited",
+      "vi": "nghiêm cấm",
+      "vi_variants": [
+        "nghiêm cấm",
+        "bị nghiêm cấm"
+      ],
+      "en_variants": [
+        "strictly prohibited",
+        "prohibited"
+      ],
+      "note": "Hành vi bị nghiêm cấm"
+    },
+    {
+      "en": "shall",
+      "vi": "phải",
+      "vi_variants": [
+        "phải",
+        "có nghĩa vụ",
+        "có trách nhiệm"
+      ],
+      "en_variants": [
+        "shall",
+        "must"
+      ],
+      "note": "Nghĩa vụ bắt buộc"
+    },
+    {
+      "en": "must",
+      "vi": "phải",
+      "vi_variants": [
+        "phải",
+        "bắt buộc"
+      ],
+      "en_variants": [
+        "must",
+        "shall"
+      ],
+      "note": "Yêu cầu bắt buộc"
+    },
+    {
+      "en": "is entitled to",
+      "vi": "có quyền",
+      "vi_variants": [
+        "có quyền",
+        "được quyền",
+        "được hưởng"
+      ],
+      "en_variants": [
+        "is entitled to",
+        "are entitled to",
+        "has the right to",
+        "have the right to"
+      ],
+      "note": "Quyền của chủ thể"
+    },
+    {
+      "en": "has the right to",
+      "vi": "có quyền",
+      "vi_variants": [
+        "có quyền",
+        "được quyền"
+      ],
+      "en_variants": [
+        "has the right to",
+        "have the right to",
+        "is entitled to"
+      ],
+      "note": "Quyền của chủ thể"
+    },
+    {
+      "en": "may",
+      "vi": "có thể",
+      "vi_variants": [
+        "có thể",
+        "có quyền",
+        "được phép"
+      ],
+      "en_variants": [
+        "may"
+      ],
+      "note": "Quyền/sự cho phép (lọc tháng May)"
+    },
+    {
+      "en": "unless otherwise provided",
+      "vi": "trừ trường hợp có quy định khác",
+      "vi_variants": [
+        "trừ trường hợp có quy định khác",
+        "trừ trường hợp pháp luật có quy định khác"
+      ],
+      "en_variants": [
+        "unless otherwise provided",
+        "unless otherwise prescribed",
+        "unless otherwise stipulated"
+      ],
+      "note": "Ngoại lệ"
+    },
+    {
+      "en": "except where",
+      "vi": "trừ trường hợp",
+      "vi_variants": [
+        "trừ trường hợp",
+        "trừ khi",
+        "ngoại trừ trường hợp"
+      ],
+      "en_variants": [
+        "except where",
+        "except for",
+        "unless"
+      ],
+      "note": "Ngoại lệ"
+    },
+    {
+      "en": "except for",
+      "vi": "trừ trường hợp",
+      "vi_variants": [
+        "trừ trường hợp",
+        "ngoại trừ",
+        "trừ"
+      ],
+      "en_variants": [
+        "except for",
+        "except where"
+      ],
+      "note": "Ngoại lệ"
+    },
+    {
+      "en": "notwithstanding",
+      "vi": "bất kể",
+      "vi_variants": [
+        "bất kể",
+        "mặc dù",
+        "không kể"
+      ],
+      "en_variants": [
+        "notwithstanding",
+        "regardless of"
+      ],
+      "note": "Điều khoản ưu tiên"
+    },
+    {
+      "en": "provided that",
+      "vi": "với điều kiện là",
+      "vi_variants": [
+        "với điều kiện là",
+        "với điều kiện",
+        "miễn là"
+      ],
+      "en_variants": [
+        "provided that",
+        "on condition that"
+      ],
+      "note": "Điều kiện kèm theo"
+    },
+    {
+      "en": "subject to",
+      "vi": "tùy thuộc vào",
+      "vi_variants": [
+        "tùy thuộc vào",
+        "tuân theo",
+        "theo quy định của",
+        "chịu sự điều chỉnh của"
+      ],
+      "en_variants": [
+        "subject to"
+      ],
+      "note": "Ràng buộc điều khoản khác"
+    },
+    {
+      "en": "in accordance with",
+      "vi": "theo quy định của",
+      "vi_variants": [
+        "theo quy định của",
+        "phù hợp với",
+        "theo đúng"
+      ],
+      "en_variants": [
+        "in accordance with",
+        "in compliance with",
+        "pursuant to"
+      ],
+      "note": "Căn cứ/tuân thủ pháp luật"
+    },
+    {
+      "en": "pursuant to",
+      "vi": "căn cứ",
+      "vi_variants": [
+        "căn cứ",
+        "theo quy định tại",
+        "chiếu theo"
+      ],
+      "en_variants": [
+        "pursuant to",
+        "based on",
+        "in accordance with"
+      ],
+      "note": "Căn cứ ban hành/áp dụng"
+    }
+  ],
+  "terms": [
+    {
+      "en": "Government",
+      "vi": "Chính phủ",
+      "domains": [
+        "Bat_dong_san",
+        "Dich_vu_phap_ly",
+        "Quyen_dan_su",
+        "So_huu_tri_tue",
+        "Trach_nhiem_hinh_su",
+        "Vi_pham_hanh_chinh"
+      ],
+      "priority": 1,
+      "train_cooccur_docs": 674
+    },
+    {
+      "en": "Decision",
+      "vi": "Quyết định",
+      "domains": [
+        "Bat_dong_san",
+        "Dich_vu_phap_ly",
+        "Quyen_dan_su",
+        "So_huu_tri_tue",
+        "Thu_tuc_to_tung",
+        "Trach_nhiem_hinh_su",
+        "Vi_pham_hanh_chinh"
+      ],
+      "priority": 1,
+      "train_cooccur_docs": 569
+    },
+    {
+      "en": "Decree",
+      "vi": "Nghị định",
+      "domains": [
+        "Bat_dong_san",
+        "Dich_vu_phap_ly",
+        "Quyen_dan_su",
+        "So_huu_tri_tue",
+        "Trach_nhiem_hinh_su",
+        "Vi_pham_hanh_chinh"
+      ],
+      "priority": 1,
+      "train_cooccur_docs": 550
+    },
+    {
+      "en": "entry into force",
+      "vi": "hiệu lực thi hành",
+      "domains": [
+        "Dich_vu_phap_ly",
+        "Quyen_dan_su",
+        "So_huu_tri_tue",
+        "Thu_tuc_to_tung",
+        "Trach_nhiem_hinh_su",
+        "Vi_pham_hanh_chinh"
+      ],
+      "priority": 1,
+      "train_cooccur_docs": 538,
+      "en_variants": [
+        "implementation effect",
+        "take effect",
+        "takes effect"
+      ],
+      "vi_variants": [
+        "có hiệu lực thi hành",
+        "có hiệu lực"
+      ]
+    },
+    {
+      "en": "promulgate",
+      "vi": "ban hành",
+      "domains": [
+        "Bat_dong_san",
+        "Dich_vu_phap_ly",
+        "Quyen_dan_su",
+        "So_huu_tri_tue",
+        "Thu_tuc_to_tung",
+        "Trach_nhiem_hinh_su",
+        "Vi_pham_hanh_chinh"
+      ],
+      "priority": 1,
+      "train_cooccur_docs": 520,
+      "en_variants": [
+        "promulgated",
+        "issue"
+      ]
+    },
+    {
+      "en": "inspection",
+      "vi": "thanh tra",
+      "domains": [
+        "Bat_dong_san",
+        "Dich_vu_phap_ly",
+        "Quyen_dan_su",
+        "So_huu_tri_tue",
+        "Trach_nhiem_hinh_su",
+        "Vi_pham_hanh_chinh"
+      ],
+      "priority": 1,
+      "train_cooccur_docs": 436,
+      "en_variants": [
+        "examination"
+      ],
+      "vi_variants": [
+        "kiểm tra"
+      ]
+    },
+    {
+      "en": "jurisdiction",
+      "vi": "thẩm quyền",
+      "domains": [
+        "Bat_dong_san",
+        "Dich_vu_phap_ly",
+        "Quyen_dan_su",
+        "So_huu_tri_tue",
+        "Thu_tuc_to_tung",
+        "Trach_nhiem_hinh_su",
+        "Vi_pham_hanh_chinh"
+      ],
+      "priority": 1,
+      "train_cooccur_docs": 403,
+      "en_variants": [
+        "competence"
+      ],
+      "vi_variants": [
+        "thẩm quyền giải quyết"
+      ]
+    },
+    {
+      "en": "Prime Minister",
+      "vi": "Thủ tướng Chính phủ",
+      "domains": [
+        "Bat_dong_san",
+        "Dich_vu_phap_ly",
+        "Quyen_dan_su",
+        "Trach_nhiem_hinh_su",
+        "Vi_pham_hanh_chinh"
+      ],
+      "priority": 1,
+      "train_cooccur_docs": 375,
+      "vi_variants": [
+        "Thủ tướng"
+      ]
+    },
+    {
+      "en": "competent state agency",
+      "vi": "cơ quan nhà nước có thẩm quyền",
+      "domains": [
+        "Bat_dong_san",
+        "Dich_vu_phap_ly",
+        "Quyen_dan_su",
+        "So_huu_tri_tue",
+        "Trach_nhiem_hinh_su",
+        "Vi_pham_hanh_chinh"
+      ],
+      "priority": 1,
+      "train_cooccur_docs": 353,
+      "en_variants": [
+        "competent agency",
+        "competent authority"
+      ],
+      "vi_variants": [
+        "cơ quan có thẩm quyền"
+      ]
+    },
+    {
+      "en": "property",
+      "vi": "tài sản",
+      "domains": [
+        "Bat_dong_san",
+        "Quyen_dan_su",
+        "So_huu_tri_tue",
+        "Thu_tuc_to_tung",
+        "Trach_nhiem_hinh_su",
+        "Vi_pham_hanh_chinh"
+      ],
+      "priority": 1,
+      "train_cooccur_docs": 340,
+      "en_variants": [
+        "assets"
+      ]
+    },
+    {
+      "en": "natural person",
+      "vi": "cá nhân",
+      "domains": [
+        "Bat_dong_san",
+        "Quyen_dan_su",
+        "So_huu_tri_tue",
+        "Thu_tuc_to_tung",
+        "Vi_pham_hanh_chinh"
+      ],
+      "priority": 1,
+      "train_cooccur_docs": 336,
+      "en_variants": [
+        "individual"
+      ]
+    },
+    {
+      "en": "People's Committee",
+      "vi": "Ủy ban nhân dân",
+      "domains": [
+        "Bat_dong_san",
+        "Dich_vu_phap_ly",
+        "Quyen_dan_su",
+        "Thu_tuc_to_tung",
+        "Trach_nhiem_hinh_su",
+        "Vi_pham_hanh_chinh"
+      ],
+      "priority": 1,
+      "train_cooccur_docs": 269,
+      "en_variants": [
+        "People’s Committee"
+      ],
+      "vi_variants": [
+        "UBND"
+      ]
+    },
+    {
+      "en": "case file",
+      "vi": "hồ sơ vụ án",
+      "domains": [
+        "Dich_vu_phap_ly",
+        "Quyen_dan_su",
+        "So_huu_tri_tue",
+        "Thu_tuc_to_tung",
+        "Trach_nhiem_hinh_su",
+        "Vi_pham_hanh_chinh"
+      ],
+      "priority": 1,
+      "train_cooccur_docs": 263,
+      "en_variants": [
+        "dossier"
+      ],
+      "vi_variants": [
+        "hồ sơ"
+      ]
+    },
+    {
+      "en": "regulated entities",
+      "vi": "đối tượng áp dụng",
+      "domains": [
+        "Bat_dong_san",
+        "Quyen_dan_su",
+        "So_huu_tri_tue",
+        "Thu_tuc_to_tung",
+        "Trach_nhiem_hinh_su",
+        "Vi_pham_hanh_chinh"
+      ],
+      "priority": 1,
+      "train_cooccur_docs": 259,
+      "en_variants": [
+        "subjects of application",
+        "applicable entities"
+      ]
+    },
+    {
+      "en": "residence",
+      "vi": "cư trú",
+      "domains": [
+        "Quyen_dan_su",
+        "Thu_tuc_to_tung",
+        "Trach_nhiem_hinh_su",
+        "Vi_pham_hanh_chinh"
+      ],
+      "priority": 1,
+      "train_cooccur_docs": 252
+    },
+    {
+      "en": "investigation",
+      "vi": "điều tra",
+      "domains": [
+        "Quyen_dan_su",
+        "Trach_nhiem_hinh_su",
+        "Vi_pham_hanh_chinh"
+      ],
+      "priority": 1,
+      "train_cooccur_docs": 246
+    },
+    {
+      "en": "Ministry of Public Security",
+      "vi": "Bộ Công an",
+      "domains": [
+        "Bat_dong_san",
+        "Quyen_dan_su",
+        "Thu_tuc_to_tung",
+        "Trach_nhiem_hinh_su",
+        "Vi_pham_hanh_chinh"
+      ],
+      "priority": 1,
+      "train_cooccur_docs": 238
+    },
+    {
+      "en": "Circular",
+      "vi": "Thông tư",
+      "domains": [
+        "Dich_vu_phap_ly",
+        "Quyen_dan_su",
+        "So_huu_tri_tue",
+        "Thu_tuc_to_tung",
+        "Trach_nhiem_hinh_su",
+        "Vi_pham_hanh_chinh"
+      ],
+      "priority": 1,
+      "train_cooccur_docs": 232
+    },
+    {
+      "en": "contract",
+      "vi": "hợp đồng",
+      "domains": [
+        "Bat_dong_san",
+        "Dich_vu_phap_ly",
+        "Quyen_dan_su",
+        "So_huu_tri_tue",
+        "Thu_tuc_to_tung",
+        "Vi_pham_hanh_chinh"
+      ],
+      "priority": 1,
+      "train_cooccur_docs": 232
+    },
+    {
+      "en": "state budget",
+      "vi": "ngân sách nhà nước",
+      "domains": [
+        "Bat_dong_san",
+        "Dich_vu_phap_ly",
+        "Quyen_dan_su",
+        "So_huu_tri_tue",
+        "Thu_tuc_to_tung",
+        "Trach_nhiem_hinh_su",
+        "Vi_pham_hanh_chinh"
+      ],
+      "priority": 1,
+      "train_cooccur_docs": 228
+    },
+    {
+      "en": "National Assembly",
+      "vi": "Quốc hội",
+      "domains": [
+        "Bat_dong_san",
+        "Dich_vu_phap_ly",
+        "Quyen_dan_su",
+        "Thu_tuc_to_tung",
+        "Trach_nhiem_hinh_su",
+        "Vi_pham_hanh_chinh"
+      ],
+      "priority": 1,
+      "train_cooccur_docs": 222
+    },
+    {
+      "en": "Ministry of Justice",
+      "vi": "Bộ Tư pháp",
+      "domains": [
+        "Dich_vu_phap_ly",
+        "Quyen_dan_su",
+        "Thu_tuc_to_tung",
+        "Trach_nhiem_hinh_su"
+      ],
+      "priority": 1,
+      "train_cooccur_docs": 210
+    },
+    {
+      "en": "Ordinance",
+      "vi": "Pháp lệnh",
+      "domains": [
+        "Quyen_dan_su",
+        "Thu_tuc_to_tung",
+        "Trach_nhiem_hinh_su",
+        "Vi_pham_hanh_chinh"
+      ],
+      "priority": 1,
+      "train_cooccur_docs": 203
+    },
+    {
+      "en": "Resolution",
+      "vi": "Nghị quyết",
+      "domains": [
+        "Bat_dong_san",
+        "Dich_vu_phap_ly",
+        "Quyen_dan_su",
+        "Thu_tuc_to_tung",
+        "Trach_nhiem_hinh_su",
+        "Vi_pham_hanh_chinh"
+      ],
+      "priority": 1,
+      "train_cooccur_docs": 198
+    },
+    {
+      "en": "Ministry of Finance",
+      "vi": "Bộ Tài chính",
+      "domains": [
+        "Bat_dong_san",
+        "Dich_vu_phap_ly",
+        "Quyen_dan_su",
+        "So_huu_tri_tue",
+        "Trach_nhiem_hinh_su",
+        "Vi_pham_hanh_chinh"
+      ],
+      "priority": 1,
+      "train_cooccur_docs": 190
+    },
+    {
+      "en": "fine",
+      "vi": "phạt tiền",
+      "domains": [
+        "So_huu_tri_tue",
+        "Vi_pham_hanh_chinh"
+      ],
+      "priority": 1,
+      "train_cooccur_docs": 183,
+      "en_variants": [
+        "monetary fine"
+      ],
+      "vi_variants": [
+        "mức phạt tiền"
+      ]
+    },
+    {
+      "en": "administrative violation",
+      "vi": "vi phạm hành chính",
+      "domains": [
+        "So_huu_tri_tue",
+        "Vi_pham_hanh_chinh"
+      ],
+      "priority": 1,
+      "train_cooccur_docs": 182,
+      "en_variants": [
+        "administrative offense",
+        "administrative offence"
+      ]
+    },
+    {
+      "en": "ownership right",
+      "vi": "quyền sở hữu",
+      "domains": [
+        "Bat_dong_san",
+        "Dich_vu_phap_ly",
+        "Quyen_dan_su",
+        "So_huu_tri_tue",
+        "Thu_tuc_to_tung",
+        "Vi_pham_hanh_chinh"
+      ],
+      "priority": 1,
+      "train_cooccur_docs": 181,
+      "en_variants": [
+        "right of ownership",
+        "ownership"
+      ]
+    },
+    {
+      "en": "crime",
+      "vi": "tội phạm",
+      "domains": [
+        "Quyen_dan_su",
+        "Thu_tuc_to_tung",
+        "Trach_nhiem_hinh_su",
+        "Vi_pham_hanh_chinh"
+      ],
+      "priority": 1,
+      "train_cooccur_docs": 168,
+      "en_variants": [
+        "offense",
+        "offence"
+      ]
+    },
+    {
+      "en": "handling of administrative violations",
+      "vi": "xử lý vi phạm hành chính",
+      "domains": [
+        "So_huu_tri_tue",
+        "Vi_pham_hanh_chinh"
+      ],
+      "priority": 1,
+      "train_cooccur_docs": 161
+    },
+    {
+      "en": "amend and supplement",
+      "vi": "sửa đổi, bổ sung",
+      "domains": [
+        "Dich_vu_phap_ly",
+        "Quyen_dan_su",
+        "So_huu_tri_tue",
+        "Trach_nhiem_hinh_su",
+        "Vi_pham_hanh_chinh"
+      ],
+      "priority": 1,
+      "train_cooccur_docs": 158,
+      "en_variants": [
+        "amending and supplementing"
+      ]
+    },
+    {
+      "en": "judgment",
+      "vi": "bản án",
+      "domains": [
+        "Quyen_dan_su",
+        "Thu_tuc_to_tung",
+        "Trach_nhiem_hinh_su",
+        "Vi_pham_hanh_chinh"
+      ],
+      "priority": 1,
+      "train_cooccur_docs": 158,
+      "en_variants": [
+        "judgement",
+        "verdict"
+      ]
+    },
+    {
+      "en": "criminal liability",
+      "vi": "trách nhiệm hình sự",
+      "domains": [
+        "Dich_vu_phap_ly",
+        "Quyen_dan_su",
+        "Thu_tuc_to_tung",
+        "Trach_nhiem_hinh_su",
+        "Vi_pham_hanh_chinh"
+      ],
+      "priority": 1,
+      "train_cooccur_docs": 156,
+      "en_variants": [
+        "penal liability"
+      ]
+    },
+    {
+      "en": "People's Court",
+      "vi": "Tòa án nhân dân",
+      "domains": [
+        "Quyen_dan_su",
+        "Thu_tuc_to_tung",
+        "Trach_nhiem_hinh_su",
+        "Vi_pham_hanh_chinh"
+      ],
+      "priority": 1,
+      "train_cooccur_docs": 156,
+      "en_variants": [
+        "People’s Court"
+      ],
+      "vi_variants": [
+        "Tòa án"
+      ]
+    },
+    {
+      "en": "nationality",
+      "vi": "quốc tịch",
+      "domains": [
+        "Quyen_dan_su",
+        "Trach_nhiem_hinh_su",
+        "Vi_pham_hanh_chinh"
+      ],
+      "priority": 1,
+      "train_cooccur_docs": 154,
+      "en_variants": [
+        "citizenship"
+      ]
+    },
+    {
+      "en": "People's Procuracy",
+      "vi": "Viện kiểm sát nhân dân",
+      "domains": [
+        "Quyen_dan_su",
+        "Thu_tuc_to_tung",
+        "Trach_nhiem_hinh_su",
+        "Vi_pham_hanh_chinh"
+      ],
+      "priority": 1,
+      "train_cooccur_docs": 152,
+      "en_variants": [
+        "People’s Procuracy"
+      ],
+      "vi_variants": [
+        "Viện kiểm sát"
+      ]
+    },
+    {
+      "en": "administrative complaint",
+      "vi": "khiếu nại",
+      "domains": [
+        "Bat_dong_san",
+        "Dich_vu_phap_ly",
+        "Quyen_dan_su",
+        "So_huu_tri_tue",
+        "Thu_tuc_to_tung",
+        "Vi_pham_hanh_chinh"
+      ],
+      "priority": 1,
+      "train_cooccur_docs": 148,
+      "en_variants": [
+        "complaint"
+      ]
+    },
+    {
+      "en": "tax",
+      "vi": "thuế",
+      "domains": [
+        "Bat_dong_san",
+        "Dich_vu_phap_ly",
+        "Quyen_dan_su",
+        "So_huu_tri_tue",
+        "Vi_pham_hanh_chinh"
+      ],
+      "priority": 1,
+      "train_cooccur_docs": 143
+    },
+    {
+      "en": "Constitution",
+      "vi": "Hiến pháp",
+      "domains": [
+        "Bat_dong_san",
+        "Dich_vu_phap_ly",
+        "Quyen_dan_su",
+        "Thu_tuc_to_tung",
+        "Trach_nhiem_hinh_su",
+        "Vi_pham_hanh_chinh"
+      ],
+      "priority": 1,
+      "train_cooccur_docs": 142
+    },
+    {
+      "en": "legal proceedings",
+      "vi": "tố tụng",
+      "domains": [
+        "Dich_vu_phap_ly",
+        "Quyen_dan_su",
+        "Thu_tuc_to_tung",
+        "Trach_nhiem_hinh_su",
+        "Vi_pham_hanh_chinh"
+      ],
+      "priority": 1,
+      "train_cooccur_docs": 142,
+      "en_variants": [
+        "proceedings",
+        "litigation"
+      ]
+    },
+    {
+      "en": "enterprise",
+      "vi": "doanh nghiệp",
+      "domains": [
+        "Bat_dong_san",
+        "Dich_vu_phap_ly",
+        "Quyen_dan_su",
+        "So_huu_tri_tue",
+        "Thu_tuc_to_tung",
+        "Vi_pham_hanh_chinh"
+      ],
+      "priority": 1,
+      "train_cooccur_docs": 136
+    },
+    {
+      "en": "criminal procedure",
+      "vi": "tố tụng hình sự",
+      "domains": [
+        "Thu_tuc_to_tung",
+        "Trach_nhiem_hinh_su",
+        "Vi_pham_hanh_chinh"
+      ],
+      "priority": 1,
+      "train_cooccur_docs": 131,
+      "en_variants": [
+        "criminal proceedings"
+      ]
+    },
+    {
+      "en": "statute of limitations",
+      "vi": "thời hiệu",
+      "domains": [
+        "So_huu_tri_tue",
+        "Thu_tuc_to_tung",
+        "Vi_pham_hanh_chinh"
+      ],
+      "priority": 1,
+      "train_cooccur_docs": 131,
+      "en_variants": [
+        "prescriptive period",
+        "limitation period"
+      ],
+      "vi_variants": [
+        "thời hiệu khởi kiện"
+      ]
+    },
+    {
+      "en": "Supreme People's Procuracy",
+      "vi": "Viện kiểm sát nhân dân tối cao",
+      "domains": [
+        "Quyen_dan_su",
+        "Thu_tuc_to_tung",
+        "Trach_nhiem_hinh_su"
+      ],
+      "priority": 1,
+      "train_cooccur_docs": 131,
+      "en_variants": [
+        "Supreme People’s Procuracy"
+      ]
+    },
+    {
+      "en": "power of attorney",
+      "vi": "giấy ủy quyền",
+      "domains": [
+        "Bat_dong_san",
+        "Dich_vu_phap_ly",
+        "Quyen_dan_su",
+        "So_huu_tri_tue",
+        "Thu_tuc_to_tung",
+        "Vi_pham_hanh_chinh"
+      ],
+      "priority": 1,
+      "train_cooccur_docs": 125,
+      "en_variants": [
+        "authorization"
+      ],
+      "vi_variants": [
+        "văn bản ủy quyền",
+        "ủy quyền"
+      ]
+    },
+    {
+      "en": "Supreme People's Court",
+      "vi": "Tòa án nhân dân tối cao",
+      "domains": [
+        "Quyen_dan_su",
+        "Thu_tuc_to_tung",
+        "Trach_nhiem_hinh_su",
+        "Vi_pham_hanh_chinh"
+      ],
+      "priority": 1,
+      "train_cooccur_docs": 123,
+      "en_variants": [
+        "Supreme People’s Court"
+      ]
+    },
+    {
+      "en": "intellectual property",
+      "vi": "sở hữu trí tuệ",
+      "domains": [
+        "So_huu_tri_tue",
+        "Thu_tuc_to_tung",
+        "Vi_pham_hanh_chinh"
+      ],
+      "priority": 1,
+      "train_cooccur_docs": 116
+    },
+    {
+      "en": "warning",
+      "vi": "cảnh cáo",
+      "domains": [
+        "Vi_pham_hanh_chinh"
+      ],
+      "priority": 1,
+      "train_cooccur_docs": 115
+    },
+    {
+      "en": "evidence",
+      "vi": "chứng cứ",
+      "domains": [
+        "Dich_vu_phap_ly",
+        "Quyen_dan_su",
+        "So_huu_tri_tue",
+        "Thu_tuc_to_tung",
+        "Trach_nhiem_hinh_su",
+        "Vi_pham_hanh_chinh"
+      ],
+      "priority": 1,
+      "train_cooccur_docs": 114
+    },
+    {
+      "en": "authentication",
+      "vi": "chứng thực",
+      "domains": [
+        "Bat_dong_san",
+        "Dich_vu_phap_ly",
+        "Quyen_dan_su",
+        "So_huu_tri_tue",
+        "Vi_pham_hanh_chinh"
+      ],
+      "priority": 1,
+      "train_cooccur_docs": 113,
+      "en_variants": [
+        "certification"
+      ]
+    },
+    {
+      "en": "customs",
+      "vi": "hải quan",
+      "domains": [
+        "So_huu_tri_tue",
+        "Trach_nhiem_hinh_su",
+        "Vi_pham_hanh_chinh"
+      ],
+      "priority": 1,
+      "train_cooccur_docs": 113
+    },
+    {
+      "en": "Ministry of National Defense",
+      "vi": "Bộ Quốc phòng",
+      "domains": [
+        "Bat_dong_san",
+        "Quyen_dan_su",
+        "Thu_tuc_to_tung",
+        "Trach_nhiem_hinh_su",
+        "Vi_pham_hanh_chinh"
+      ],
+      "priority": 1,
+      "train_cooccur_docs": 113,
+      "en_variants": [
+        "Ministry of National Defence"
+      ]
+    },
+    {
+      "en": "scope of regulation",
+      "vi": "phạm vi điều chỉnh",
+      "domains": [
+        "Dich_vu_phap_ly",
+        "Quyen_dan_su",
+        "So_huu_tri_tue",
+        "Thu_tuc_to_tung",
+        "Trach_nhiem_hinh_su",
+        "Vi_pham_hanh_chinh"
+      ],
+      "priority": 1,
+      "train_cooccur_docs": 113,
+      "en_variants": [
+        "scope of application"
+      ]
+    },
+    {
+      "en": "compensation for damage",
+      "vi": "bồi thường thiệt hại",
+      "domains": [
+        "Bat_dong_san",
+        "Dich_vu_phap_ly",
+        "Quyen_dan_su",
+        "So_huu_tri_tue",
+        "Thu_tuc_to_tung",
+        "Trach_nhiem_hinh_su",
+        "Vi_pham_hanh_chinh"
+      ],
+      "priority": 1,
+      "train_cooccur_docs": 112,
+      "en_variants": [
+        "damages",
+        "damage compensation"
+      ]
+    },
+    {
+      "en": "remedial measure",
+      "vi": "biện pháp khắc phục hậu quả",
+      "domains": [
+        "So_huu_tri_tue",
+        "Vi_pham_hanh_chinh"
+      ],
+      "priority": 1,
+      "train_cooccur_docs": 111,
+      "en_variants": [
+        "remedial measures"
+      ]
+    },
+    {
+      "en": "Civil Code",
+      "vi": "Bộ luật Dân sự",
+      "domains": [
+        "Quyen_dan_su",
+        "So_huu_tri_tue",
+        "Thu_tuc_to_tung",
+        "Vi_pham_hanh_chinh"
+      ],
+      "priority": 1,
+      "train_cooccur_docs": 109
+    },
+    {
+      "en": "Ministry of Foreign Affairs",
+      "vi": "Bộ Ngoại giao",
+      "domains": [
+        "Dich_vu_phap_ly",
+        "Quyen_dan_su",
+        "Trach_nhiem_hinh_su",
+        "Vi_pham_hanh_chinh"
+      ],
+      "priority": 1,
+      "train_cooccur_docs": 109
+    },
+    {
+      "en": "force majeure",
+      "vi": "bất khả kháng",
+      "domains": [
+        "Bat_dong_san",
+        "Quyen_dan_su",
+        "Thu_tuc_to_tung",
+        "Trach_nhiem_hinh_su",
+        "Vi_pham_hanh_chinh"
+      ],
+      "priority": 1,
+      "train_cooccur_docs": 107,
+      "en_variants": [
+        "force majeure event"
+      ],
+      "vi_variants": [
+        "sự kiện bất khả kháng"
+      ]
+    },
+    {
+      "en": "permanent residence",
+      "vi": "thường trú",
+      "domains": [
+        "Bat_dong_san",
+        "Quyen_dan_su",
+        "Vi_pham_hanh_chinh"
+      ],
+      "priority": 1,
+      "train_cooccur_docs": 107
+    },
+    {
+      "en": "transitional provisions",
+      "vi": "quy định chuyển tiếp",
+      "domains": [
+        "Bat_dong_san",
+        "Dich_vu_phap_ly",
+        "Quyen_dan_su",
+        "So_huu_tri_tue",
+        "Thu_tuc_to_tung",
+        "Vi_pham_hanh_chinh"
+      ],
+      "priority": 1,
+      "train_cooccur_docs": 105,
+      "en_variants": [
+        "transitional clauses"
+      ],
+      "vi_variants": [
+        "điều khoản chuyển tiếp"
+      ]
+    },
+    {
+      "en": "coercive enforcement",
+      "vi": "cưỡng chế thi hành",
+      "domains": [
+        "Bat_dong_san",
+        "Thu_tuc_to_tung",
+        "Vi_pham_hanh_chinh"
+      ],
+      "priority": 1,
+      "train_cooccur_docs": 104,
+      "en_variants": [
+        "enforcement"
+      ],
+      "vi_variants": [
+        "cưỡng chế"
+      ]
+    },
+    {
+      "en": "land use right",
+      "vi": "quyền sử dụng đất",
+      "domains": [
+        "Bat_dong_san",
+        "Dich_vu_phap_ly",
+        "Quyen_dan_su",
+        "Thu_tuc_to_tung"
+      ],
+      "priority": 1,
+      "train_cooccur_docs": 104,
+      "en_variants": [
+        "land use rights"
+      ]
+    },
+    {
+      "en": "inspector",
+      "vi": "thanh tra viên",
+      "domains": [
+        "So_huu_tri_tue",
+        "Vi_pham_hanh_chinh"
+      ],
+      "priority": 1,
+      "train_cooccur_docs": 103
+    },
+    {
+      "en": "certificate of registration",
+      "vi": "giấy chứng nhận đăng ký",
+      "domains": [
+        "Bat_dong_san",
+        "Quyen_dan_su",
+        "So_huu_tri_tue",
+        "Thu_tuc_to_tung",
+        "Vi_pham_hanh_chinh"
+      ],
+      "priority": 1,
+      "train_cooccur_docs": 102,
+      "en_variants": [
+        "registration certificate"
+      ]
+    },
+    {
+      "en": "temporary residence",
+      "vi": "tạm trú",
+      "domains": [
+        "Quyen_dan_su",
+        "Trach_nhiem_hinh_su",
+        "Vi_pham_hanh_chinh"
+      ],
+      "priority": 1,
+      "train_cooccur_docs": 100
+    },
+    {
+      "en": "temporary detention",
+      "vi": "tạm giam",
+      "domains": [
+        "Quyen_dan_su",
+        "Thu_tuc_to_tung",
+        "Trach_nhiem_hinh_su",
+        "Vi_pham_hanh_chinh"
+      ],
+      "priority": 1,
+      "train_cooccur_docs": 99,
+      "en_variants": [
+        "detention"
+      ]
+    },
+    {
+      "en": "Penal Code",
+      "vi": "Bộ luật Hình sự",
+      "domains": [
+        "Thu_tuc_to_tung",
+        "Trach_nhiem_hinh_su",
+        "Vi_pham_hanh_chinh"
+      ],
+      "priority": 1,
+      "train_cooccur_docs": 93,
+      "en_variants": [
+        "Criminal Code"
+      ]
+    },
+    {
+      "en": "housing",
+      "vi": "nhà ở",
+      "domains": [
+        "Bat_dong_san",
+        "Quyen_dan_su",
+        "Thu_tuc_to_tung",
+        "Vi_pham_hanh_chinh"
+      ],
+      "priority": 1,
+      "train_cooccur_docs": 90
+    },
+    {
+      "en": "environmental protection",
+      "vi": "bảo vệ môi trường",
+      "domains": [
+        "Bat_dong_san",
+        "Vi_pham_hanh_chinh"
+      ],
+      "priority": 1,
+      "train_cooccur_docs": 87
+    },
+    {
+      "en": "immovable property",
+      "vi": "bất động sản",
+      "domains": [
+        "Bat_dong_san",
+        "Dich_vu_phap_ly",
+        "Thu_tuc_to_tung",
+        "Vi_pham_hanh_chinh"
+      ],
+      "priority": 1,
+      "train_cooccur_docs": 85,
+      "en_variants": [
+        "real estate",
+        "real property"
+      ]
+    },
+    {
+      "en": "practicing certificate",
+      "vi": "chứng chỉ hành nghề",
+      "domains": [
+        "Dich_vu_phap_ly",
+        "So_huu_tri_tue",
+        "Vi_pham_hanh_chinh"
+      ],
+      "priority": 1,
+      "train_cooccur_docs": 84,
+      "en_variants": [
+        "practising certificate",
+        "practice certificate"
+      ]
+    },
+    {
+      "en": "temporary custody",
+      "vi": "tạm giữ",
+      "domains": [
+        "Quyen_dan_su",
+        "Thu_tuc_to_tung",
+        "Trach_nhiem_hinh_su",
+        "Vi_pham_hanh_chinh"
+      ],
+      "priority": 1,
+      "train_cooccur_docs": 82,
+      "en_variants": [
+        "custody"
+      ]
+    },
+    {
+      "en": "lawsuit",
+      "vi": "khởi kiện",
+      "domains": [
+        "Bat_dong_san",
+        "Dich_vu_phap_ly",
+        "Quyen_dan_su",
+        "So_huu_tri_tue",
+        "Thu_tuc_to_tung",
+        "Vi_pham_hanh_chinh"
+      ],
+      "priority": 1,
+      "train_cooccur_docs": 81,
+      "en_variants": [
+        "petition",
+        "claim"
+      ],
+      "vi_variants": [
+        "vụ kiện"
+      ]
+    },
+    {
+      "en": "imprisonment",
+      "vi": "phạt tù",
+      "domains": [
+        "Quyen_dan_su",
+        "Thu_tuc_to_tung",
+        "Trach_nhiem_hinh_su",
+        "Vi_pham_hanh_chinh"
+      ],
+      "priority": 1,
+      "train_cooccur_docs": 80,
+      "en_variants": [
+        "prison sentence",
+        "termed imprisonment"
+      ],
+      "vi_variants": [
+        "tù có thời hạn"
+      ]
+    },
+    {
+      "en": "Ministry of Health",
+      "vi": "Bộ Y tế",
+      "domains": [
+        "Dich_vu_phap_ly",
+        "Quyen_dan_su",
+        "Trach_nhiem_hinh_su",
+        "Vi_pham_hanh_chinh"
+      ],
+      "priority": 1,
+      "train_cooccur_docs": 80
+    },
+    {
+      "en": "real estate",
+      "vi": "bất động sản",
+      "domains": [
+        "Bat_dong_san",
+        "Dich_vu_phap_ly",
+        "Thu_tuc_to_tung",
+        "Vi_pham_hanh_chinh"
+      ],
+      "priority": 1,
+      "train_cooccur_docs": 80,
+      "en_variants": [
+        "immovable property"
+      ]
+    },
+    {
+      "en": "repeal",
+      "vi": "bãi bỏ",
+      "domains": [
+        "Quyen_dan_su",
+        "So_huu_tri_tue",
+        "Trach_nhiem_hinh_su",
+        "Vi_pham_hanh_chinh"
+      ],
+      "priority": 1,
+      "train_cooccur_docs": 79,
+      "en_variants": [
+        "abrogate",
+        "annul"
+      ]
+    },
+    {
+      "en": "Joint Circular",
+      "vi": "Thông tư liên tịch",
+      "domains": [
+        "Dich_vu_phap_ly",
+        "Quyen_dan_su",
+        "So_huu_tri_tue",
+        "Thu_tuc_to_tung",
+        "Trach_nhiem_hinh_su"
+      ],
+      "priority": 1,
+      "train_cooccur_docs": 78
+    },
+    {
+      "en": "juvenile",
+      "vi": "người chưa thành niên",
+      "domains": [
+        "Quyen_dan_su",
+        "Thu_tuc_to_tung",
+        "Trach_nhiem_hinh_su",
+        "Vi_pham_hanh_chinh"
+      ],
+      "priority": 1,
+      "train_cooccur_docs": 78,
+      "en_variants": [
+        "minor",
+        "underage person"
+      ],
+      "vi_variants": [
+        "người dưới 18 tuổi"
+      ]
+    },
+    {
+      "en": "business registration",
+      "vi": "đăng ký kinh doanh",
+      "domains": [
+        "Bat_dong_san",
+        "Quyen_dan_su",
+        "So_huu_tri_tue",
+        "Thu_tuc_to_tung",
+        "Vi_pham_hanh_chinh"
+      ],
+      "priority": 1,
+      "train_cooccur_docs": 77,
+      "en_variants": [
+        "enterprise registration"
+      ],
+      "vi_variants": [
+        "đăng ký doanh nghiệp"
+      ]
+    },
+    {
+      "en": "central-affiliated city",
+      "vi": "thành phố trực thuộc trung ương",
+      "domains": [
+        "Bat_dong_san",
+        "Dich_vu_phap_ly",
+        "Quyen_dan_su",
+        "Thu_tuc_to_tung",
+        "Trach_nhiem_hinh_su",
+        "Vi_pham_hanh_chinh"
+      ],
+      "priority": 1,
+      "train_cooccur_docs": 77,
+      "en_variants": [
+        "centrally run city",
+        "centrally-run city",
+        "central-level city"
+      ]
+    },
+    {
+      "en": "prosecution",
+      "vi": "truy tố",
+      "domains": [
+        "Dich_vu_phap_ly",
+        "Quyen_dan_su",
+        "Thu_tuc_to_tung",
+        "Trach_nhiem_hinh_su",
+        "Vi_pham_hanh_chinh"
+      ],
+      "priority": 1,
+      "train_cooccur_docs": 77
+    },
+    {
+      "en": "market surveillance",
+      "vi": "quản lý thị trường",
+      "domains": [
+        "So_huu_tri_tue",
+        "Vi_pham_hanh_chinh"
+      ],
+      "priority": 1,
+      "train_cooccur_docs": 75,
+      "en_variants": [
+        "market management"
+      ]
+    },
+    {
+      "en": "notarization",
+      "vi": "công chứng",
+      "domains": [
+        "Bat_dong_san",
+        "Dich_vu_phap_ly",
+        "Quyen_dan_su",
+        "So_huu_tri_tue",
+        "Thu_tuc_to_tung"
+      ],
+      "priority": 1,
+      "train_cooccur_docs": 75,
+      "en_variants": [
+        "notary"
+      ]
+    },
+    {
+      "en": "smuggling",
+      "vi": "buôn lậu",
+      "domains": [
+        "So_huu_tri_tue",
+        "Trach_nhiem_hinh_su",
+        "Vi_pham_hanh_chinh"
+      ],
+      "priority": 1,
+      "train_cooccur_docs": 75
+    },
+    {
+      "en": "denunciation",
+      "vi": "tố cáo",
+      "domains": [
+        "Bat_dong_san",
+        "Dich_vu_phap_ly",
+        "Quyen_dan_su",
+        "So_huu_tri_tue",
+        "Thu_tuc_to_tung",
+        "Trach_nhiem_hinh_su",
+        "Vi_pham_hanh_chinh"
+      ],
+      "priority": 1,
+      "train_cooccur_docs": 74
+    },
+    {
+      "en": "civil status",
+      "vi": "hộ tịch",
+      "domains": [
+        "Dich_vu_phap_ly",
+        "Quyen_dan_su",
+        "Thu_tuc_to_tung",
+        "Trach_nhiem_hinh_su"
+      ],
+      "priority": 1,
+      "train_cooccur_docs": 71
+    },
+    {
+      "en": "corruption",
+      "vi": "tham nhũng",
+      "domains": [
+        "Bat_dong_san",
+        "Trach_nhiem_hinh_su",
+        "Vi_pham_hanh_chinh"
+      ],
+      "priority": 1,
+      "train_cooccur_docs": 69
+    },
+    {
+      "en": "legal entity",
+      "vi": "pháp nhân",
+      "domains": [
+        "Bat_dong_san",
+        "Dich_vu_phap_ly",
+        "Quyen_dan_su",
+        "So_huu_tri_tue",
+        "Thu_tuc_to_tung",
+        "Trach_nhiem_hinh_su",
+        "Vi_pham_hanh_chinh"
+      ],
+      "priority": 1,
+      "train_cooccur_docs": 69,
+      "en_variants": [
+        "juridical person",
+        "legal person"
+      ]
+    },
+    {
+      "en": "administrative sanction",
+      "vi": "xử phạt hành chính",
+      "domains": [
+        "So_huu_tri_tue",
+        "Vi_pham_hanh_chinh"
+      ],
+      "priority": 1,
+      "train_cooccur_docs": 68,
+      "en_variants": [
+        "administrative penalty"
+      ],
+      "vi_variants": [
+        "hình thức xử phạt"
+      ]
+    },
+    {
+      "en": "overseas Vietnamese",
+      "vi": "người Việt Nam ở nước ngoài",
+      "domains": [
+        "Bat_dong_san",
+        "Quyen_dan_su"
+      ],
+      "priority": 1,
+      "train_cooccur_docs": 68,
+      "vi_variants": [
+        "người Việt Nam định cư ở nước ngoài"
+      ]
+    },
+    {
+      "en": "petition",
+      "vi": "đơn khởi kiện",
+      "domains": [
+        "Dich_vu_phap_ly",
+        "Quyen_dan_su",
+        "So_huu_tri_tue",
+        "Thu_tuc_to_tung"
+      ],
+      "priority": 1,
+      "train_cooccur_docs": 68,
+      "en_variants": [
+        "complaint"
+      ],
+      "vi_variants": [
+        "đơn yêu cầu"
+      ]
+    },
+    {
+      "en": "enforcement of civil judgments",
+      "vi": "thi hành án dân sự",
+      "domains": [
+        "Bat_dong_san",
+        "Dich_vu_phap_ly",
+        "Quyen_dan_su",
+        "Thu_tuc_to_tung",
+        "Trach_nhiem_hinh_su",
+        "Vi_pham_hanh_chinh"
+      ],
+      "priority": 1,
+      "train_cooccur_docs": 66,
+      "en_variants": [
+        "civil judgment enforcement"
+      ]
+    },
+    {
+      "en": "inheritance",
+      "vi": "thừa kế",
+      "domains": [
+        "Bat_dong_san",
+        "Dich_vu_phap_ly",
+        "Quyen_dan_su",
+        "So_huu_tri_tue",
+        "Thu_tuc_to_tung"
+      ],
+      "priority": 1,
+      "train_cooccur_docs": 66
+    },
+    {
+      "en": "penalty",
+      "vi": "hình phạt",
+      "domains": [
+        "Thu_tuc_to_tung",
+        "Trach_nhiem_hinh_su",
+        "Vi_pham_hanh_chinh"
+      ],
+      "priority": 1,
+      "train_cooccur_docs": 65,
+      "en_variants": [
+        "punishment"
+      ]
+    },
+    {
+      "en": "marriage and family",
+      "vi": "hôn nhân và gia đình",
+      "domains": [
+        "Bat_dong_san",
+        "Quyen_dan_su",
+        "Thu_tuc_to_tung",
+        "Trach_nhiem_hinh_su",
+        "Vi_pham_hanh_chinh"
+      ],
+      "priority": 1,
+      "train_cooccur_docs": 64
+    },
+    {
+      "en": "President",
+      "vi": "Chủ tịch nước",
+      "domains": [
+        "Quyen_dan_su",
+        "Trach_nhiem_hinh_su"
+      ],
+      "priority": 1,
+      "train_cooccur_docs": 64,
+      "en_variants": [
+        "State President"
+      ]
+    },
+    {
+      "en": "mortgage",
+      "vi": "thế chấp",
+      "domains": [
+        "Bat_dong_san",
+        "Dich_vu_phap_ly",
+        "Quyen_dan_su",
+        "Thu_tuc_to_tung",
+        "Vi_pham_hanh_chinh"
+      ],
+      "priority": 1,
+      "train_cooccur_docs": 62
+    },
+    {
+      "en": "Ministry of Agriculture and Rural Development",
+      "vi": "Bộ Nông nghiệp và Phát triển nông thôn",
+      "domains": [
+        "Bat_dong_san",
+        "So_huu_tri_tue",
+        "Trach_nhiem_hinh_su",
+        "Vi_pham_hanh_chinh"
+      ],
+      "priority": 1,
+      "train_cooccur_docs": 61
+    },
+    {
+      "en": "third party",
+      "vi": "bên thứ ba",
+      "domains": [
+        "Dich_vu_phap_ly",
+        "Quyen_dan_su",
+        "So_huu_tri_tue",
+        "Thu_tuc_to_tung",
+        "Vi_pham_hanh_chinh"
+      ],
+      "priority": 1,
+      "train_cooccur_docs": 60,
+      "en_variants": [
+        "third person"
+      ],
+      "vi_variants": [
+        "người thứ ba"
+      ]
+    },
+    {
+      "en": "sanctioning of administrative violations",
+      "vi": "xử phạt vi phạm hành chính",
+      "domains": [
+        "So_huu_tri_tue",
+        "Vi_pham_hanh_chinh"
+      ],
+      "priority": 1,
+      "train_cooccur_docs": 59,
+      "en_variants": [
+        "imposition of administrative sanctions"
+      ]
+    },
+    {
+      "en": "civil procedure",
+      "vi": "tố tụng dân sự",
+      "domains": [
+        "Dich_vu_phap_ly",
+        "Quyen_dan_su",
+        "So_huu_tri_tue",
+        "Thu_tuc_to_tung",
+        "Vi_pham_hanh_chinh"
+      ],
+      "priority": 1,
+      "train_cooccur_docs": 58,
+      "en_variants": [
+        "civil proceedings"
+      ]
+    },
+    {
+      "en": "infringement",
+      "vi": "xâm phạm",
+      "domains": [
+        "So_huu_tri_tue",
+        "Thu_tuc_to_tung",
+        "Trach_nhiem_hinh_su",
+        "Vi_pham_hanh_chinh"
+      ],
+      "priority": 1,
+      "train_cooccur_docs": 58,
+      "en_variants": [
+        "infringing act"
+      ],
+      "vi_variants": [
+        "hành vi xâm phạm"
+      ]
+    },
+    {
+      "en": "intellectual property right",
+      "vi": "quyền sở hữu trí tuệ",
+      "domains": [
+        "So_huu_tri_tue",
+        "Thu_tuc_to_tung",
+        "Vi_pham_hanh_chinh"
+      ],
+      "priority": 1,
+      "train_cooccur_docs": 57,
+      "en_variants": [
+        "intellectual property rights"
+      ]
+    },
+    {
+      "en": "cooperative",
+      "vi": "hợp tác xã",
+      "domains": [
+        "Bat_dong_san",
+        "Quyen_dan_su",
+        "Thu_tuc_to_tung",
+        "Vi_pham_hanh_chinh"
+      ],
+      "priority": 1,
+      "train_cooccur_docs": 56
+    },
+    {
+      "en": "Ministry of Science and Technology",
+      "vi": "Bộ Khoa học và Công nghệ",
+      "domains": [
+        "Bat_dong_san",
+        "So_huu_tri_tue",
+        "Trach_nhiem_hinh_su",
+        "Vi_pham_hanh_chinh"
+      ],
+      "priority": 1,
+      "train_cooccur_docs": 56
+    },
+    {
+      "en": "witness",
+      "vi": "người làm chứng",
+      "domains": [
+        "Dich_vu_phap_ly",
+        "Quyen_dan_su",
+        "Thu_tuc_to_tung",
+        "Vi_pham_hanh_chinh"
+      ],
+      "priority": 1,
+      "train_cooccur_docs": 56
+    },
+    {
+      "en": "appellate trial",
+      "vi": "xét xử phúc thẩm",
+      "domains": [
+        "Dich_vu_phap_ly",
+        "Quyen_dan_su",
+        "Thu_tuc_to_tung",
+        "Trach_nhiem_hinh_su",
+        "Vi_pham_hanh_chinh"
+      ],
+      "priority": 1,
+      "train_cooccur_docs": 55,
+      "en_variants": [
+        "appeal",
+        "appellate"
+      ],
+      "vi_variants": [
+        "phúc thẩm"
+      ]
+    },
+    {
+      "en": "assignment",
+      "vi": "chuyển nhượng",
+      "domains": [
+        "Bat_dong_san",
+        "Dich_vu_phap_ly",
+        "So_huu_tri_tue",
+        "Thu_tuc_to_tung",
+        "Vi_pham_hanh_chinh"
+      ],
+      "priority": 1,
+      "train_cooccur_docs": 55
+    },
+    {
+      "en": "copyright",
+      "vi": "quyền tác giả",
+      "domains": [
+        "Quyen_dan_su",
+        "So_huu_tri_tue",
+        "Vi_pham_hanh_chinh"
+      ],
+      "priority": 1,
+      "train_cooccur_docs": 55
+    },
+    {
+      "en": "Ministry of Construction",
+      "vi": "Bộ Xây dựng",
+      "domains": [
+        "Bat_dong_san",
+        "Dich_vu_phap_ly",
+        "Vi_pham_hanh_chinh"
+      ],
+      "priority": 1,
+      "train_cooccur_docs": 55
+    },
+    {
+      "en": "Ministry of Natural Resources and Environment",
+      "vi": "Bộ Tài nguyên và Môi trường",
+      "domains": [
+        "Bat_dong_san",
+        "Dich_vu_phap_ly",
+        "Vi_pham_hanh_chinh"
+      ],
+      "priority": 1,
+      "train_cooccur_docs": 55
+    },
+    {
+      "en": "investor",
+      "vi": "chủ đầu tư",
+      "domains": [
+        "Bat_dong_san",
+        "Quyen_dan_su",
+        "Vi_pham_hanh_chinh"
+      ],
+      "priority": 1,
+      "train_cooccur_docs": 54,
+      "en_variants": [
+        "project owner"
+      ],
+      "vi_variants": [
+        "nhà đầu tư"
+      ]
+    },
+    {
+      "en": "narcotics",
+      "vi": "ma túy",
+      "domains": [
+        "Trach_nhiem_hinh_su",
+        "Vi_pham_hanh_chinh"
+      ],
+      "priority": 1,
+      "train_cooccur_docs": 54,
+      "en_variants": [
+        "drugs"
+      ],
+      "vi_variants": [
+        "chất ma túy"
+      ]
+    },
+    {
+      "en": "civil capacity",
+      "vi": "năng lực hành vi dân sự",
+      "domains": [
+        "Dich_vu_phap_ly",
+        "Quyen_dan_su",
+        "So_huu_tri_tue",
+        "Thu_tuc_to_tung"
+      ],
+      "priority": 1,
+      "train_cooccur_docs": 53,
+      "en_variants": [
+        "civil act capacity"
+      ]
+    },
+    {
+      "en": "industrial property",
+      "vi": "sở hữu công nghiệp",
+      "domains": [
+        "Quyen_dan_su",
+        "So_huu_tri_tue",
+        "Vi_pham_hanh_chinh"
+      ],
+      "priority": 1,
+      "train_cooccur_docs": 53
+    },
+    {
+      "en": "land lease",
+      "vi": "cho thuê đất",
+      "domains": [
+        "Bat_dong_san",
+        "Thu_tuc_to_tung"
+      ],
+      "priority": 1,
+      "train_cooccur_docs": 53,
+      "en_variants": [
+        "land leasing"
+      ],
+      "vi_variants": [
+        "thuê đất"
+      ]
+    },
+    {
+      "en": "cassation",
+      "vi": "giám đốc thẩm",
+      "domains": [
+        "Quyen_dan_su",
+        "Thu_tuc_to_tung",
+        "Trach_nhiem_hinh_su"
+      ],
+      "priority": 1,
+      "train_cooccur_docs": 52
+    },
+    {
+      "en": "guardian",
+      "vi": "người giám hộ",
+      "domains": [
+        "Quyen_dan_su",
+        "Vi_pham_hanh_chinh"
+      ],
+      "priority": 1,
+      "train_cooccur_docs": 52
+    },
+    {
+      "en": "bidding",
+      "vi": "đấu thầu",
+      "domains": [
+        "Bat_dong_san",
+        "Vi_pham_hanh_chinh"
+      ],
+      "priority": 1,
+      "train_cooccur_docs": 51,
+      "en_variants": [
+        "tendering"
+      ]
+    },
+    {
+      "en": "lawyer",
+      "vi": "luật sư",
+      "domains": [
+        "Dich_vu_phap_ly",
+        "So_huu_tri_tue",
+        "Thu_tuc_to_tung",
+        "Vi_pham_hanh_chinh"
+      ],
+      "priority": 1,
+      "train_cooccur_docs": 50,
+      "en_variants": [
+        "attorney"
+      ]
+    },
+    {
+      "en": "social insurance",
+      "vi": "bảo hiểm xã hội",
+      "domains": [
+        "Bat_dong_san",
+        "Dich_vu_phap_ly",
+        "Quyen_dan_su",
+        "Thu_tuc_to_tung",
+        "Trach_nhiem_hinh_su",
+        "Vi_pham_hanh_chinh"
+      ],
+      "priority": 1,
+      "train_cooccur_docs": 50
+    },
+    {
+      "en": "recidivism",
+      "vi": "tái phạm",
+      "domains": [
+        "So_huu_tri_tue",
+        "Trach_nhiem_hinh_su",
+        "Vi_pham_hanh_chinh"
+      ],
+      "priority": 1,
+      "train_cooccur_docs": 49
+    },
+    {
+      "en": "confiscation of exhibits",
+      "vi": "tịch thu tang vật",
+      "domains": [
+        "So_huu_tri_tue",
+        "Vi_pham_hanh_chinh"
+      ],
+      "priority": 1,
+      "train_cooccur_docs": 47,
+      "en_variants": [
+        "confiscation of material evidence"
+      ],
+      "vi_variants": [
+        "tịch thu tang vật, phương tiện"
+      ]
+    },
+    {
+      "en": "judge",
+      "vi": "thẩm phán",
+      "domains": [
+        "Dich_vu_phap_ly",
+        "Thu_tuc_to_tung",
+        "Trach_nhiem_hinh_su",
+        "Vi_pham_hanh_chinh"
+      ],
+      "priority": 1,
+      "train_cooccur_docs": 47
+    },
+    {
+      "en": "specialized inspection",
+      "vi": "thanh tra chuyên ngành",
+      "domains": [
+        "So_huu_tri_tue",
+        "Vi_pham_hanh_chinh"
+      ],
+      "priority": 1,
+      "train_cooccur_docs": 47
+    },
+    {
+      "en": "deportation",
+      "vi": "trục xuất",
+      "domains": [
+        "Bat_dong_san",
+        "Quyen_dan_su",
+        "Trach_nhiem_hinh_su",
+        "Vi_pham_hanh_chinh"
+      ],
+      "priority": 1,
+      "train_cooccur_docs": 46,
+      "en_variants": [
+        "expulsion"
+      ]
+    },
+    {
+      "en": "employee",
+      "vi": "người lao động",
+      "domains": [
+        "Bat_dong_san",
+        "Quyen_dan_su",
+        "So_huu_tri_tue",
+        "Thu_tuc_to_tung",
+        "Trach_nhiem_hinh_su",
+        "Vi_pham_hanh_chinh"
+      ],
+      "priority": 1,
+      "train_cooccur_docs": 46,
+      "en_variants": [
+        "worker"
+      ]
+    },
+    {
+      "en": "Ministry of Education and Training",
+      "vi": "Bộ Giáo dục và Đào tạo",
+      "domains": [
+        "Dich_vu_phap_ly",
+        "Quyen_dan_su",
+        "So_huu_tri_tue",
+        "Trach_nhiem_hinh_su",
+        "Vi_pham_hanh_chinh"
+      ],
+      "priority": 1,
+      "train_cooccur_docs": 46
+    },
+    {
+      "en": "birth certificate",
+      "vi": "giấy khai sinh",
+      "domains": [
+        "Quyen_dan_su"
+      ],
+      "priority": 1,
+      "train_cooccur_docs": 45
+    },
+    {
+      "en": "reopening",
+      "vi": "tái thẩm",
+      "domains": [
+        "Quyen_dan_su",
+        "Thu_tuc_to_tung",
+        "Trach_nhiem_hinh_su"
+      ],
+      "priority": 1,
+      "train_cooccur_docs": 45,
+      "en_variants": [
+        "retrial"
+      ]
+    },
+    {
+      "en": "Standing Committee of the National Assembly",
+      "vi": "Ủy ban Thường vụ Quốc hội",
+      "domains": [
+        "Bat_dong_san",
+        "Dich_vu_phap_ly",
+        "Quyen_dan_su",
+        "Thu_tuc_to_tung",
+        "Trach_nhiem_hinh_su",
+        "Vi_pham_hanh_chinh"
+      ],
+      "priority": 1,
+      "train_cooccur_docs": 45,
+      "en_variants": [
+        "National Assembly Standing Committee"
+      ]
+    },
+    {
+      "en": "credit institution",
+      "vi": "tổ chức tín dụng",
+      "domains": [
+        "Bat_dong_san",
+        "Dich_vu_phap_ly",
+        "Quyen_dan_su",
+        "So_huu_tri_tue",
+        "Thu_tuc_to_tung",
+        "Trach_nhiem_hinh_su",
+        "Vi_pham_hanh_chinh"
+      ],
+      "priority": 1,
+      "train_cooccur_docs": 44
+    },
+    {
+      "en": "guarantee",
+      "vi": "bảo lãnh",
+      "domains": [
+        "Bat_dong_san",
+        "Quyen_dan_su",
+        "So_huu_tri_tue",
+        "Trach_nhiem_hinh_su",
+        "Vi_pham_hanh_chinh"
+      ],
+      "priority": 1,
+      "train_cooccur_docs": 44
+    },
+    {
+      "en": "People's Council",
+      "vi": "Hội đồng nhân dân",
+      "domains": [
+        "Bat_dong_san",
+        "Dich_vu_phap_ly",
+        "Quyen_dan_su",
+        "Thu_tuc_to_tung",
+        "Vi_pham_hanh_chinh"
+      ],
+      "priority": 1,
+      "train_cooccur_docs": 44,
+      "en_variants": [
+        "People’s Council"
+      ],
+      "vi_variants": [
+        "HĐND"
+      ]
+    },
+    {
+      "en": "plant variety",
+      "vi": "giống cây trồng",
+      "domains": [
+        "Quyen_dan_su",
+        "So_huu_tri_tue",
+        "Vi_pham_hanh_chinh"
+      ],
+      "priority": 1,
+      "train_cooccur_docs": 44,
+      "en_variants": [
+        "plant varieties"
+      ]
+    },
+    {
+      "en": "accused",
+      "vi": "bị can",
+      "domains": [
+        "Dich_vu_phap_ly",
+        "Quyen_dan_su",
+        "Thu_tuc_to_tung",
+        "Trach_nhiem_hinh_su",
+        "Vi_pham_hanh_chinh"
+      ],
+      "priority": 1,
+      "train_cooccur_docs": 43,
+      "en_variants": [
+        "suspect"
+      ]
+    },
+    {
+      "en": "child adoption",
+      "vi": "nuôi con nuôi",
+      "domains": [
+        "Quyen_dan_su",
+        "Trach_nhiem_hinh_su"
+      ],
+      "priority": 1,
+      "train_cooccur_docs": 43,
+      "en_variants": [
+        "adoption"
+      ]
+    },
+    {
+      "en": "dispute resolution",
+      "vi": "giải quyết tranh chấp",
+      "domains": [
+        "Bat_dong_san",
+        "Dich_vu_phap_ly",
+        "Quyen_dan_su",
+        "So_huu_tri_tue",
+        "Thu_tuc_to_tung",
+        "Vi_pham_hanh_chinh"
+      ],
+      "priority": 1,
+      "train_cooccur_docs": 43,
+      "en_variants": [
+        "settlement of disputes"
+      ]
+    },
+    {
+      "en": "land allocation",
+      "vi": "giao đất",
+      "domains": [
+        "Bat_dong_san"
+      ],
+      "priority": 1,
+      "train_cooccur_docs": 43
+    },
+    {
+      "en": "administrative procedure",
+      "vi": "thủ tục hành chính",
+      "domains": [
+        "Bat_dong_san",
+        "Dich_vu_phap_ly",
+        "Quyen_dan_su",
+        "Thu_tuc_to_tung",
+        "Trach_nhiem_hinh_su",
+        "Vi_pham_hanh_chinh"
+      ],
+      "priority": 1,
+      "train_cooccur_docs": 42,
+      "en_variants": [
+        "administrative proceedings"
+      ],
+      "vi_variants": [
+        "tố tụng hành chính"
+      ]
+    },
+    {
+      "en": "execution of criminal judgments",
+      "vi": "thi hành án hình sự",
+      "domains": [
+        "Quyen_dan_su",
+        "Thu_tuc_to_tung",
+        "Trach_nhiem_hinh_su",
+        "Vi_pham_hanh_chinh"
+      ],
+      "priority": 1,
+      "train_cooccur_docs": 42,
+      "en_variants": [
+        "criminal judgment execution"
+      ]
+    },
+    {
+      "en": "Ministry of Planning and Investment",
+      "vi": "Bộ Kế hoạch và Đầu tư",
+      "domains": [
+        "Bat_dong_san",
+        "Dich_vu_phap_ly",
+        "Quyen_dan_su",
+        "So_huu_tri_tue",
+        "Trach_nhiem_hinh_su",
+        "Vi_pham_hanh_chinh"
+      ],
+      "priority": 1,
+      "train_cooccur_docs": 42
+    },
+    {
+      "en": "criminal record",
+      "vi": "án tích",
+      "domains": [
+        "Dich_vu_phap_ly",
+        "Quyen_dan_su",
+        "Thu_tuc_to_tung",
+        "Trach_nhiem_hinh_su"
+      ],
+      "priority": 1,
+      "train_cooccur_docs": 41,
+      "en_variants": [
+        "judicial record"
+      ],
+      "vi_variants": [
+        "lý lịch tư pháp"
+      ]
+    },
+    {
+      "en": "Official Gazette",
+      "vi": "Công báo",
+      "domains": [
+        "Dich_vu_phap_ly",
+        "Quyen_dan_su",
+        "So_huu_tri_tue",
+        "Vi_pham_hanh_chinh"
+      ],
+      "priority": 1,
+      "train_cooccur_docs": 41
+    },
+    {
+      "en": "sanctioning decision",
+      "vi": "quyết định xử phạt",
+      "domains": [
+        "So_huu_tri_tue",
+        "Vi_pham_hanh_chinh"
+      ],
+      "priority": 1,
+      "train_cooccur_docs": 41,
+      "en_variants": [
+        "decision on sanctioning"
+      ]
+    },
+    {
+      "en": "counterfeit goods",
+      "vi": "hàng hóa giả mạo",
+      "domains": [
+        "So_huu_tri_tue",
+        "Trach_nhiem_hinh_su",
+        "Vi_pham_hanh_chinh"
+      ],
+      "priority": 1,
+      "train_cooccur_docs": 40,
+      "en_variants": [
+        "counterfeit"
+      ],
+      "vi_variants": [
+        "hàng giả"
+      ]
+    },
+    {
+      "en": "divorce",
+      "vi": "ly hôn",
+      "domains": [
+        "Quyen_dan_su",
+        "Thu_tuc_to_tung",
+        "Vi_pham_hanh_chinh"
+      ],
+      "priority": 1,
+      "train_cooccur_docs": 40
+    },
+    {
+      "en": "exhibits and means",
+      "vi": "tang vật, phương tiện",
+      "domains": [
+        "So_huu_tri_tue",
+        "Vi_pham_hanh_chinh"
+      ],
+      "priority": 1,
+      "train_cooccur_docs": 40,
+      "en_variants": [
+        "material evidence and means"
+      ]
+    },
+    {
+      "en": "industrial property right",
+      "vi": "quyền sở hữu công nghiệp",
+      "domains": [
+        "Quyen_dan_su",
+        "So_huu_tri_tue",
+        "Trach_nhiem_hinh_su",
+        "Vi_pham_hanh_chinh"
+      ],
+      "priority": 1,
+      "train_cooccur_docs": 40,
+      "en_variants": [
+        "industrial property rights"
+      ]
+    },
+    {
+      "en": "residential land",
+      "vi": "đất ở",
+      "domains": [
+        "Bat_dong_san",
+        "Quyen_dan_su"
+      ],
+      "priority": 1,
+      "train_cooccur_docs": 40
+    },
+    {
+      "en": "bankruptcy",
+      "vi": "phá sản",
+      "domains": [
+        "Bat_dong_san",
+        "Quyen_dan_su",
+        "Thu_tuc_to_tung",
+        "Vi_pham_hanh_chinh"
+      ],
+      "priority": 1,
+      "train_cooccur_docs": 39
+    },
+    {
+      "en": "cybersecurity",
+      "vi": "an ninh mạng",
+      "domains": [
+        "Bat_dong_san",
+        "So_huu_tri_tue",
+        "Trach_nhiem_hinh_su",
+        "Vi_pham_hanh_chinh"
+      ],
+      "priority": 1,
+      "train_cooccur_docs": 39,
+      "en_variants": [
+        "network security"
+      ]
+    },
+    {
+      "en": "labor contract",
+      "vi": "hợp đồng lao động",
+      "domains": [
+        "Bat_dong_san",
+        "Dich_vu_phap_ly",
+        "So_huu_tri_tue",
+        "Thu_tuc_to_tung",
+        "Vi_pham_hanh_chinh"
+      ],
+      "priority": 1,
+      "train_cooccur_docs": 39,
+      "en_variants": [
+        "labour contract",
+        "employment contract"
+      ]
+    },
+    {
+      "en": "personal data",
+      "vi": "dữ liệu cá nhân",
+      "domains": [
+        "Bat_dong_san",
+        "Quyen_dan_su",
+        "So_huu_tri_tue",
+        "Thu_tuc_to_tung",
+        "Trach_nhiem_hinh_su",
+        "Vi_pham_hanh_chinh"
+      ],
+      "priority": 1,
+      "train_cooccur_docs": 39,
+      "en_variants": [
+        "personal information"
+      ],
+      "vi_variants": [
+        "thông tin cá nhân"
+      ]
+    },
+    {
+      "en": "offender",
+      "vi": "người phạm tội",
+      "domains": [
+        "Thu_tuc_to_tung",
+        "Trach_nhiem_hinh_su"
+      ],
+      "priority": 1,
+      "train_cooccur_docs": 38,
+      "en_variants": [
+        "criminal"
+      ]
+    },
+    {
+      "en": "prison",
+      "vi": "trại giam",
+      "domains": [
+        "Quyen_dan_su",
+        "Thu_tuc_to_tung",
+        "Trach_nhiem_hinh_su"
+      ],
+      "priority": 1,
+      "train_cooccur_docs": 38
+    },
+    {
+      "en": "public asset",
+      "vi": "tài sản công",
+      "domains": [
+        "Bat_dong_san",
+        "Vi_pham_hanh_chinh"
+      ],
+      "priority": 1,
+      "train_cooccur_docs": 38,
+      "en_variants": [
+        "public property"
+      ]
+    },
+    {
+      "en": "related rights",
+      "vi": "quyền liên quan",
+      "domains": [
+        "Dich_vu_phap_ly",
+        "So_huu_tri_tue",
+        "Vi_pham_hanh_chinh"
+      ],
+      "priority": 1,
+      "train_cooccur_docs": 38,
+      "en_variants": [
+        "neighboring rights"
+      ]
+    },
+    {
+      "en": "state management agency",
+      "vi": "cơ quan quản lý nhà nước",
+      "domains": [
+        "Dich_vu_phap_ly",
+        "Quyen_dan_su",
+        "So_huu_tri_tue",
+        "Vi_pham_hanh_chinh"
+      ],
+      "priority": 1,
+      "train_cooccur_docs": 38,
+      "en_variants": [
+        "state management authority"
+      ]
+    },
+    {
+      "en": "trademark",
+      "vi": "nhãn hiệu",
+      "domains": [
+        "So_huu_tri_tue",
+        "Vi_pham_hanh_chinh"
+      ],
+      "priority": 1,
+      "train_cooccur_docs": 38,
+      "en_variants": [
+        "mark"
+      ]
+    },
+    {
+      "en": "arrest",
+      "vi": "bắt giữ",
+      "domains": [
+        "Quyen_dan_su",
+        "Thu_tuc_to_tung",
+        "Trach_nhiem_hinh_su",
+        "Vi_pham_hanh_chinh"
+      ],
+      "priority": 1,
+      "train_cooccur_docs": 37,
+      "vi_variants": [
+        "bắt"
+      ]
+    },
+    {
+      "en": "legal aid",
+      "vi": "trợ giúp pháp lý",
+      "domains": [
+        "Dich_vu_phap_ly",
+        "Quyen_dan_su",
+        "Thu_tuc_to_tung",
+        "Trach_nhiem_hinh_su",
+        "Vi_pham_hanh_chinh"
+      ],
+      "priority": 1,
+      "train_cooccur_docs": 37
+    },
+    {
+      "en": "legal representative",
+      "vi": "người đại diện theo pháp luật",
+      "domains": [
+        "Dich_vu_phap_ly",
+        "Quyen_dan_su",
+        "So_huu_tri_tue",
+        "Thu_tuc_to_tung",
+        "Trach_nhiem_hinh_su",
+        "Vi_pham_hanh_chinh"
+      ],
+      "priority": 1,
+      "train_cooccur_docs": 37,
+      "en_variants": [
+        "representative at law"
+      ],
+      "vi_variants": [
+        "đại diện theo pháp luật"
+      ]
+    },
+    {
+      "en": "Ministry of Culture, Sports and Tourism",
+      "vi": "Bộ Văn hóa, Thể thao và Du lịch",
+      "domains": [
+        "Dich_vu_phap_ly",
+        "So_huu_tri_tue",
+        "Thu_tuc_to_tung",
+        "Trach_nhiem_hinh_su",
+        "Vi_pham_hanh_chinh"
+      ],
+      "priority": 1,
+      "train_cooccur_docs": 37
+    },
+    {
+      "en": "State Bank of Vietnam",
+      "vi": "Ngân hàng Nhà nước Việt Nam",
+      "domains": [
+        "Bat_dong_san",
+        "Dich_vu_phap_ly",
+        "Quyen_dan_su",
+        "Thu_tuc_to_tung",
+        "Trach_nhiem_hinh_su",
+        "Vi_pham_hanh_chinh"
+      ],
+      "priority": 1,
+      "train_cooccur_docs": 37,
+      "vi_variants": [
+        "Ngân hàng Nhà nước"
+      ]
+    },
+    {
+      "en": "defendant",
+      "vi": "bị đơn",
+      "domains": [
+        "Dich_vu_phap_ly",
+        "Quyen_dan_su",
+        "So_huu_tri_tue",
+        "Thu_tuc_to_tung",
+        "Trach_nhiem_hinh_su"
+      ],
+      "priority": 1,
+      "train_cooccur_docs": 36,
+      "vi_variants": [
+        "bị cáo"
+      ]
+    },
+    {
+      "en": "land use right certificate",
+      "vi": "giấy chứng nhận quyền sử dụng đất",
+      "domains": [
+        "Bat_dong_san",
+        "Dich_vu_phap_ly",
+        "Quyen_dan_su",
+        "Thu_tuc_to_tung"
+      ],
+      "priority": 1,
+      "train_cooccur_docs": 36,
+      "en_variants": [
+        "certificate of land use rights"
+      ]
+    },
+    {
+      "en": "prosecutor",
+      "vi": "kiểm sát viên",
+      "domains": [
+        "Dich_vu_phap_ly",
+        "Thu_tuc_to_tung",
+        "Trach_nhiem_hinh_su",
+        "Vi_pham_hanh_chinh"
+      ],
+      "priority": 1,
+      "train_cooccur_docs": 36,
+      "en_variants": [
+        "procurator"
+      ]
+    },
+    {
+      "en": "land rent",
+      "vi": "tiền thuê đất",
+      "domains": [
+        "Bat_dong_san"
+      ],
+      "priority": 1,
+      "train_cooccur_docs": 35,
+      "en_variants": [
+        "land rental"
+      ]
+    },
+    {
+      "en": "Ministry of Information and Communications",
+      "vi": "Bộ Thông tin và Truyền thông",
+      "domains": [
+        "Bat_dong_san",
+        "Dich_vu_phap_ly",
+        "Quyen_dan_su",
+        "So_huu_tri_tue",
+        "Trach_nhiem_hinh_su",
+        "Vi_pham_hanh_chinh"
+      ],
+      "priority": 1,
+      "train_cooccur_docs": 35
+    },
+    {
+      "en": "author",
+      "vi": "tác giả",
+      "domains": [
+        "Quyen_dan_su",
+        "So_huu_tri_tue"
+      ],
+      "priority": 1,
+      "train_cooccur_docs": 34
+    },
+    {
+      "en": "food safety",
+      "vi": "an toàn thực phẩm",
+      "domains": [
+        "So_huu_tri_tue",
+        "Thu_tuc_to_tung",
+        "Trach_nhiem_hinh_su",
+        "Vi_pham_hanh_chinh"
+      ],
+      "priority": 1,
+      "train_cooccur_docs": 34
+    },
+    {
+      "en": "health insurance",
+      "vi": "bảo hiểm y tế",
+      "domains": [
+        "Bat_dong_san",
+        "Quyen_dan_su",
+        "Trach_nhiem_hinh_su",
+        "Vi_pham_hanh_chinh"
+      ],
+      "priority": 1,
+      "train_cooccur_docs": 33
+    },
+    {
+      "en": "land price",
+      "vi": "giá đất",
+      "domains": [
+        "Bat_dong_san",
+        "Vi_pham_hanh_chinh"
+      ],
+      "priority": 1,
+      "train_cooccur_docs": 33
+    },
+    {
+      "en": "real estate business",
+      "vi": "kinh doanh bất động sản",
+      "domains": [
+        "Bat_dong_san",
+        "Thu_tuc_to_tung",
+        "Vi_pham_hanh_chinh"
+      ],
+      "priority": 1,
+      "train_cooccur_docs": 33
+    },
+    {
+      "en": "social housing",
+      "vi": "nhà ở xã hội",
+      "domains": [
+        "Bat_dong_san",
+        "Quyen_dan_su"
+      ],
+      "priority": 1,
+      "train_cooccur_docs": 33
+    },
+    {
+      "en": "cadastral",
+      "vi": "địa chính",
+      "domains": [
+        "Bat_dong_san",
+        "Quyen_dan_su",
+        "Thu_tuc_to_tung"
+      ],
+      "priority": 1,
+      "train_cooccur_docs": 32
+    },
+    {
+      "en": "Ministry of Home Affairs",
+      "vi": "Bộ Nội vụ",
+      "domains": [
+        "Bat_dong_san",
+        "Dich_vu_phap_ly",
+        "Quyen_dan_su",
+        "So_huu_tri_tue",
+        "Thu_tuc_to_tung",
+        "Trach_nhiem_hinh_su",
+        "Vi_pham_hanh_chinh"
+      ],
+      "priority": 1,
+      "train_cooccur_docs": 32
+    },
+    {
+      "en": "Ministry of Transport",
+      "vi": "Bộ Giao thông vận tải",
+      "domains": [
+        "Quyen_dan_su",
+        "Thu_tuc_to_tung",
+        "Vi_pham_hanh_chinh"
+      ],
+      "priority": 1,
+      "train_cooccur_docs": 32
+    },
+    {
+      "en": "court fee",
+      "vi": "án phí",
+      "domains": [
+        "Quyen_dan_su",
+        "Thu_tuc_to_tung",
+        "Trach_nhiem_hinh_su",
+        "Vi_pham_hanh_chinh"
+      ],
+      "priority": 1,
+      "train_cooccur_docs": 31,
+      "en_variants": [
+        "court fees"
+      ]
+    },
+    {
+      "en": "judicial expertise",
+      "vi": "giám định tư pháp",
+      "domains": [
+        "Dich_vu_phap_ly",
+        "So_huu_tri_tue",
+        "Thu_tuc_to_tung",
+        "Trach_nhiem_hinh_su",
+        "Vi_pham_hanh_chinh"
+      ],
+      "priority": 1,
+      "train_cooccur_docs": 31,
+      "en_variants": [
+        "forensic examination",
+        "judicial assessment"
+      ]
+    },
+    {
+      "en": "suspension of operation",
+      "vi": "đình chỉ hoạt động",
+      "domains": [
+        "Bat_dong_san",
+        "Trach_nhiem_hinh_su",
+        "Vi_pham_hanh_chinh"
+      ],
+      "priority": 1,
+      "train_cooccur_docs": 31,
+      "en_variants": [
+        "operation suspension"
+      ]
+    },
+    {
+      "en": "agricultural land",
+      "vi": "đất nông nghiệp",
+      "domains": [
+        "Bat_dong_san",
+        "Quyen_dan_su",
+        "Vi_pham_hanh_chinh"
+      ],
+      "priority": 1,
+      "train_cooccur_docs": 30
+    },
+    {
+      "en": "asset auction",
+      "vi": "đấu giá tài sản",
+      "domains": [
+        "Bat_dong_san",
+        "Dich_vu_phap_ly",
+        "Thu_tuc_to_tung",
+        "Vi_pham_hanh_chinh"
+      ],
+      "priority": 1,
+      "train_cooccur_docs": 30,
+      "en_variants": [
+        "property auction"
+      ]
+    },
+    {
+      "en": "fire prevention and fighting",
+      "vi": "phòng cháy và chữa cháy",
+      "domains": [
+        "Bat_dong_san",
+        "Trach_nhiem_hinh_su",
+        "Vi_pham_hanh_chinh"
+      ],
+      "priority": 1,
+      "train_cooccur_docs": 29,
+      "en_variants": [
+        "fire prevention and control"
+      ],
+      "vi_variants": [
+        "phòng cháy, chữa cháy"
+      ]
+    },
+    {
+      "en": "first-instance trial",
+      "vi": "xét xử sơ thẩm",
+      "domains": [
+        "Quyen_dan_su",
+        "Thu_tuc_to_tung",
+        "Trach_nhiem_hinh_su",
+        "Vi_pham_hanh_chinh"
+      ],
+      "priority": 1,
+      "train_cooccur_docs": 29,
+      "en_variants": [
+        "first instance"
+      ],
+      "vi_variants": [
+        "sơ thẩm"
+      ]
+    },
+    {
+      "en": "land recovery",
+      "vi": "thu hồi đất",
+      "domains": [
+        "Bat_dong_san",
+        "Quyen_dan_su",
+        "Thu_tuc_to_tung"
+      ],
+      "priority": 1,
+      "train_cooccur_docs": 29,
+      "en_variants": [
+        "land expropriation",
+        "land acquisition"
+      ]
+    },
+    {
+      "en": "licensing",
+      "vi": "chuyển quyền sử dụng",
+      "domains": [
+        "Bat_dong_san",
+        "So_huu_tri_tue",
+        "Thu_tuc_to_tung"
+      ],
+      "priority": 1,
+      "train_cooccur_docs": 29,
+      "en_variants": [
+        "license",
+        "licence"
+      ],
+      "vi_variants": [
+        "li-xăng"
+      ]
+    },
+    {
+      "en": "pledge",
+      "vi": "cầm cố",
+      "domains": [
+        "Dich_vu_phap_ly",
+        "Quyen_dan_su",
+        "Thu_tuc_to_tung",
+        "Vi_pham_hanh_chinh"
+      ],
+      "priority": 1,
+      "train_cooccur_docs": 29
+    },
+    {
+      "en": "commercial housing",
+      "vi": "nhà ở thương mại",
+      "domains": [
+        "Bat_dong_san"
+      ],
+      "priority": 1,
+      "train_cooccur_docs": 28
+    },
+    {
+      "en": "construction permit",
+      "vi": "giấy phép xây dựng",
+      "domains": [
+        "Bat_dong_san",
+        "Quyen_dan_su",
+        "Vi_pham_hanh_chinh"
+      ],
+      "priority": 1,
+      "train_cooccur_docs": 28,
+      "en_variants": [
+        "building permit"
+      ]
+    },
+    {
+      "en": "Ministry of Industry and Trade",
+      "vi": "Bộ Công Thương",
+      "domains": [
+        "Dich_vu_phap_ly",
+        "So_huu_tri_tue",
+        "Trach_nhiem_hinh_su",
+        "Vi_pham_hanh_chinh"
+      ],
+      "priority": 1,
+      "train_cooccur_docs": 28
+    },
+    {
+      "en": "scientific and technological",
+      "vi": "khoa học và công nghệ",
+      "domains": [
+        "Bat_dong_san",
+        "Quyen_dan_su",
+        "So_huu_tri_tue",
+        "Trach_nhiem_hinh_su",
+        "Vi_pham_hanh_chinh"
+      ],
+      "priority": 1,
+      "train_cooccur_docs": 28
+    },
+    {
+      "en": "technology transfer",
+      "vi": "chuyển giao công nghệ",
+      "domains": [
+        "Quyen_dan_su",
+        "So_huu_tri_tue",
+        "Vi_pham_hanh_chinh"
+      ],
+      "priority": 1,
+      "train_cooccur_docs": 28
+    },
+    {
+      "en": "traffic safety",
+      "vi": "an toàn giao thông",
+      "domains": [
+        "So_huu_tri_tue",
+        "Trach_nhiem_hinh_su",
+        "Vi_pham_hanh_chinh"
+      ],
+      "priority": 1,
+      "train_cooccur_docs": 28
+    },
+    {
+      "en": "Ministry of Labor, War Invalids and Social Affairs",
+      "vi": "Bộ Lao động - Thương binh và Xã hội",
+      "domains": [
+        "Dich_vu_phap_ly",
+        "Quyen_dan_su",
+        "Trach_nhiem_hinh_su",
+        "Vi_pham_hanh_chinh"
+      ],
+      "priority": 1,
+      "train_cooccur_docs": 27,
+      "en_variants": [
+        "Ministry of Labour, Invalids and Social Affairs"
+      ]
+    },
+    {
+      "en": "death penalty",
+      "vi": "tử hình",
+      "domains": [
+        "Quyen_dan_su",
+        "Thu_tuc_to_tung",
+        "Trach_nhiem_hinh_su"
+      ],
+      "priority": 1,
+      "train_cooccur_docs": 25,
+      "en_variants": [
+        "capital punishment",
+        "death sentence"
+      ],
+      "vi_variants": [
+        "án tử hình"
+      ]
+    },
+    {
+      "en": "land clearance",
+      "vi": "giải phóng mặt bằng",
+      "domains": [
+        "Bat_dong_san",
+        "Vi_pham_hanh_chinh"
+      ],
+      "priority": 1,
+      "train_cooccur_docs": 25,
+      "en_variants": [
+        "site clearance"
+      ]
+    },
+    {
+      "en": "patent",
+      "vi": "bằng độc quyền sáng chế",
+      "domains": [
+        "So_huu_tri_tue"
+      ],
+      "priority": 1,
+      "train_cooccur_docs": 25,
+      "en_variants": [
+        "invention patent"
+      ],
+      "vi_variants": [
+        "sáng chế"
+      ]
+    },
+    {
+      "en": "resettlement",
+      "vi": "tái định cư",
+      "domains": [
+        "Bat_dong_san",
+        "Quyen_dan_su"
+      ],
+      "priority": 1,
+      "train_cooccur_docs": 25
+    },
+    {
+      "en": "aggravating circumstance",
+      "vi": "tình tiết tăng nặng",
+      "domains": [
+        "So_huu_tri_tue",
+        "Trach_nhiem_hinh_su",
+        "Vi_pham_hanh_chinh"
+      ],
+      "priority": 1,
+      "train_cooccur_docs": 24
+    },
+    {
+      "en": "amnesty",
+      "vi": "đặc xá",
+      "domains": [
+        "Quyen_dan_su",
+        "Thu_tuc_to_tung",
+        "Trach_nhiem_hinh_su"
+      ],
+      "priority": 1,
+      "train_cooccur_docs": 24,
+      "en_variants": [
+        "pardon"
+      ]
+    },
+    {
+      "en": "conciliation",
+      "vi": "hòa giải",
+      "domains": [
+        "Bat_dong_san",
+        "Dich_vu_phap_ly",
+        "Quyen_dan_su",
+        "So_huu_tri_tue",
+        "Thu_tuc_to_tung",
+        "Vi_pham_hanh_chinh"
+      ],
+      "priority": 1,
+      "train_cooccur_docs": 24,
+      "en_variants": [
+        "mediation"
+      ]
+    },
+    {
+      "en": "gender equality",
+      "vi": "bình đẳng giới",
+      "domains": [
+        "Bat_dong_san",
+        "Quyen_dan_su",
+        "Thu_tuc_to_tung",
+        "Trach_nhiem_hinh_su",
+        "Vi_pham_hanh_chinh"
+      ],
+      "priority": 1,
+      "train_cooccur_docs": 24
+    },
+    {
+      "en": "invention",
+      "vi": "sáng chế",
+      "domains": [
+        "So_huu_tri_tue"
+      ],
+      "priority": 1,
+      "train_cooccur_docs": 24
+    },
+    {
+      "en": "land use planning",
+      "vi": "quy hoạch sử dụng đất",
+      "domains": [
+        "Bat_dong_san",
+        "Quyen_dan_su"
+      ],
+      "priority": 1,
+      "train_cooccur_docs": 24,
+      "en_variants": [
+        "land use master plan"
+      ]
+    },
+    {
+      "en": "security interest",
+      "vi": "biện pháp bảo đảm",
+      "domains": [
+        "Bat_dong_san",
+        "Dich_vu_phap_ly",
+        "Quyen_dan_su",
+        "Thu_tuc_to_tung",
+        "Vi_pham_hanh_chinh"
+      ],
+      "priority": 1,
+      "train_cooccur_docs": 24,
+      "en_variants": [
+        "security measure",
+        "secured transaction"
+      ],
+      "vi_variants": [
+        "giao dịch bảo đảm"
+      ]
+    },
+    {
+      "en": "heir",
+      "vi": "người thừa kế",
+      "domains": [
+        "Bat_dong_san",
+        "Dich_vu_phap_ly",
+        "Quyen_dan_su",
+        "So_huu_tri_tue",
+        "Thu_tuc_to_tung",
+        "Vi_pham_hanh_chinh"
+      ],
+      "priority": 1,
+      "train_cooccur_docs": 23
+    },
+    {
+      "en": "house ownership",
+      "vi": "quyền sở hữu nhà ở",
+      "domains": [
+        "Bat_dong_san",
+        "Dich_vu_phap_ly",
+        "Quyen_dan_su",
+        "Thu_tuc_to_tung",
+        "Trach_nhiem_hinh_su"
+      ],
+      "priority": 1,
+      "train_cooccur_docs": 23,
+      "en_variants": [
+        "housing ownership"
+      ]
+    },
+    {
+      "en": "notary public",
+      "vi": "công chứng viên",
+      "domains": [
+        "Dich_vu_phap_ly",
+        "Thu_tuc_to_tung",
+        "Vi_pham_hanh_chinh"
+      ],
+      "priority": 1,
+      "train_cooccur_docs": 23,
+      "en_variants": [
+        "notary"
+      ]
+    },
+    {
+      "en": "record of administrative violation",
+      "vi": "biên bản vi phạm hành chính",
+      "domains": [
+        "So_huu_tri_tue",
+        "Vi_pham_hanh_chinh"
+      ],
+      "priority": 1,
+      "train_cooccur_docs": 23,
+      "en_variants": [
+        "administrative violation record"
+      ]
+    },
+    {
+      "en": "right holder",
+      "vi": "chủ sở hữu quyền",
+      "domains": [
+        "So_huu_tri_tue",
+        "Thu_tuc_to_tung"
+      ],
+      "priority": 1,
+      "train_cooccur_docs": 23,
+      "en_variants": [
+        "rights holder"
+      ],
+      "vi_variants": [
+        "chủ thể quyền"
+      ]
+    },
+    {
+      "en": "geographical indication",
+      "vi": "chỉ dẫn địa lý",
+      "domains": [
+        "So_huu_tri_tue",
+        "Trach_nhiem_hinh_su"
+      ],
+      "priority": 1,
+      "train_cooccur_docs": 22
+    },
+    {
+      "en": "land registration",
+      "vi": "đăng ký đất đai",
+      "domains": [
+        "Bat_dong_san",
+        "Dich_vu_phap_ly",
+        "Thu_tuc_to_tung"
+      ],
+      "priority": 1,
+      "train_cooccur_docs": 22
+    },
+    {
+      "en": "lease-purchase",
+      "vi": "thuê mua",
+      "domains": [
+        "Bat_dong_san",
+        "Quyen_dan_su",
+        "Vi_pham_hanh_chinh"
+      ],
+      "priority": 1,
+      "train_cooccur_docs": 22,
+      "en_variants": [
+        "hire-purchase"
+      ]
+    },
+    {
+      "en": "legal consultancy",
+      "vi": "tư vấn pháp luật",
+      "domains": [
+        "Dich_vu_phap_ly",
+        "Quyen_dan_su",
+        "So_huu_tri_tue",
+        "Trach_nhiem_hinh_su",
+        "Vi_pham_hanh_chinh"
+      ],
+      "priority": 1,
+      "train_cooccur_docs": 22,
+      "en_variants": [
+        "legal advice",
+        "legal counseling"
+      ]
+    },
+    {
+      "en": "legal normative document",
+      "vi": "văn bản quy phạm pháp luật",
+      "domains": [
+        "Bat_dong_san",
+        "Dich_vu_phap_ly",
+        "Quyen_dan_su",
+        "So_huu_tri_tue",
+        "Thu_tuc_to_tung",
+        "Trach_nhiem_hinh_su",
+        "Vi_pham_hanh_chinh"
+      ],
+      "priority": 1,
+      "train_cooccur_docs": 22,
+      "en_variants": [
+        "legal document",
+        "legislative document"
+      ]
+    },
+    {
+      "en": "summons",
+      "vi": "giấy triệu tập",
+      "domains": [
+        "Dich_vu_phap_ly",
+        "Quyen_dan_su",
+        "Thu_tuc_to_tung",
+        "Trach_nhiem_hinh_su",
+        "Vi_pham_hanh_chinh"
+      ],
+      "priority": 1,
+      "train_cooccur_docs": 22,
+      "en_variants": [
+        "subpoena"
+      ],
+      "vi_variants": [
+        "triệu tập"
+      ]
+    },
+    {
+      "en": "unfair competition",
+      "vi": "cạnh tranh không lành mạnh",
+      "domains": [
+        "Dich_vu_phap_ly",
+        "So_huu_tri_tue",
+        "Vi_pham_hanh_chinh"
+      ],
+      "priority": 1,
+      "train_cooccur_docs": 22
+    },
+    {
+      "en": "apartment building",
+      "vi": "nhà chung cư",
+      "domains": [
+        "Bat_dong_san",
+        "Vi_pham_hanh_chinh"
+      ],
+      "priority": 1,
+      "train_cooccur_docs": 21,
+      "en_variants": [
+        "condominium"
+      ],
+      "vi_variants": [
+        "chung cư"
+      ]
+    },
+    {
+      "en": "civil liability",
+      "vi": "trách nhiệm dân sự",
+      "domains": [
+        "Quyen_dan_su",
+        "So_huu_tri_tue",
+        "Trach_nhiem_hinh_su",
+        "Vi_pham_hanh_chinh"
+      ],
+      "priority": 1,
+      "train_cooccur_docs": 21
+    },
+    {
+      "en": "court ruling",
+      "vi": "quyết định của tòa án",
+      "domains": [
+        "Bat_dong_san",
+        "Dich_vu_phap_ly",
+        "Quyen_dan_su",
+        "Thu_tuc_to_tung",
+        "Trach_nhiem_hinh_su",
+        "Vi_pham_hanh_chinh"
+      ],
+      "priority": 1,
+      "train_cooccur_docs": 21,
+      "en_variants": [
+        "ruling"
+      ]
+    },
+    {
+      "en": "industrial design",
+      "vi": "kiểu dáng công nghiệp",
+      "domains": [
+        "So_huu_tri_tue"
+      ],
+      "priority": 1,
+      "train_cooccur_docs": 21
+    },
+    {
+      "en": "enforcement officer",
+      "vi": "chấp hành viên",
+      "domains": [
+        "Dich_vu_phap_ly",
+        "Quyen_dan_su",
+        "Thu_tuc_to_tung",
+        "Vi_pham_hanh_chinh"
+      ],
+      "priority": 1,
+      "train_cooccur_docs": 20,
+      "en_variants": [
+        "enforcer"
+      ]
+    },
+    {
+      "en": "illegal profits",
+      "vi": "số lợi bất hợp pháp",
+      "domains": [
+        "Bat_dong_san",
+        "Vi_pham_hanh_chinh"
+      ],
+      "priority": 1,
+      "train_cooccur_docs": 20,
+      "en_variants": [
+        "illicit gains",
+        "unlawful profits"
+      ],
+      "vi_variants": [
+        "khoản lợi bất hợp pháp"
+      ]
+    },
+    {
+      "en": "probation",
+      "vi": "thử thách",
+      "domains": [
+        "Bat_dong_san",
+        "Quyen_dan_su",
+        "Trach_nhiem_hinh_su",
+        "Vi_pham_hanh_chinh"
+      ],
+      "priority": 1,
+      "train_cooccur_docs": 20,
+      "vi_variants": [
+        "thời gian thử thách"
+      ]
+    },
+    {
+      "en": "Directive",
+      "vi": "Chỉ thị",
+      "domains": [
+        "Bat_dong_san",
+        "Dich_vu_phap_ly",
+        "Quyen_dan_su",
+        "So_huu_tri_tue",
+        "Thu_tuc_to_tung",
+        "Trach_nhiem_hinh_su",
+        "Vi_pham_hanh_chinh"
+      ],
+      "priority": 1,
+      "train_cooccur_docs": 19
+    },
+    {
+      "en": "guardianship",
+      "vi": "giám hộ",
+      "domains": [
+        "Quyen_dan_su",
+        "Thu_tuc_to_tung",
+        "Trach_nhiem_hinh_su",
+        "Vi_pham_hanh_chinh"
+      ],
+      "priority": 1,
+      "train_cooccur_docs": 19
+    },
+    {
+      "en": "land price list",
+      "vi": "bảng giá đất",
+      "domains": [
+        "Bat_dong_san"
+      ],
+      "priority": 1,
+      "train_cooccur_docs": 19,
+      "en_variants": [
+        "land price table"
+      ]
+    },
+    {
+      "en": "parole",
+      "vi": "tha tù trước thời hạn có điều kiện",
+      "domains": [
+        "Quyen_dan_su",
+        "Thu_tuc_to_tung",
+        "Trach_nhiem_hinh_su",
+        "Vi_pham_hanh_chinh"
+      ],
+      "priority": 1,
+      "train_cooccur_docs": 19,
+      "en_variants": [
+        "conditional early release"
+      ]
+    },
+    {
+      "en": "possession",
+      "vi": "chiếm hữu",
+      "domains": [
+        "Bat_dong_san",
+        "Quyen_dan_su",
+        "So_huu_tri_tue",
+        "Thu_tuc_to_tung",
+        "Trach_nhiem_hinh_su",
+        "Vi_pham_hanh_chinh"
+      ],
+      "priority": 1,
+      "train_cooccur_docs": 19
+    },
+    {
+      "en": "royalty",
+      "vi": "tiền bản quyền",
+      "domains": [
+        "Quyen_dan_su",
+        "So_huu_tri_tue"
+      ],
+      "priority": 1,
+      "train_cooccur_docs": 19,
+      "en_variants": [
+        "royalties"
+      ],
+      "vi_variants": [
+        "nhuận bút"
+      ]
+    },
+    {
+      "en": "domestic violence",
+      "vi": "bạo lực gia đình",
+      "domains": [
+        "Dich_vu_phap_ly",
+        "Quyen_dan_su",
+        "Thu_tuc_to_tung",
+        "Trach_nhiem_hinh_su",
+        "Vi_pham_hanh_chinh"
+      ],
+      "priority": 1,
+      "train_cooccur_docs": 18
+    },
+    {
+      "en": "mutual legal assistance",
+      "vi": "tương trợ tư pháp",
+      "domains": [
+        "Quyen_dan_su",
+        "Thu_tuc_to_tung",
+        "Trach_nhiem_hinh_su"
+      ],
+      "priority": 1,
+      "train_cooccur_docs": 18
+    },
+    {
+      "en": "protection title",
+      "vi": "văn bằng bảo hộ",
+      "domains": [
+        "So_huu_tri_tue"
+      ],
+      "priority": 1,
+      "train_cooccur_docs": 18
+    },
+    {
+      "en": "restoration of original state",
+      "vi": "buộc khôi phục lại tình trạng ban đầu",
+      "domains": [
+        "Thu_tuc_to_tung",
+        "Trach_nhiem_hinh_su",
+        "Vi_pham_hanh_chinh"
+      ],
+      "priority": 1,
+      "train_cooccur_docs": 18,
+      "en_variants": [
+        "restore the original state"
+      ],
+      "vi_variants": [
+        "khôi phục lại tình trạng ban đầu"
+      ]
+    },
+    {
+      "en": "utility solution",
+      "vi": "giải pháp hữu ích",
+      "domains": [
+        "So_huu_tri_tue"
+      ],
+      "priority": 1,
+      "train_cooccur_docs": 18
+    },
+    {
+      "en": "land use levy",
+      "vi": "tiền sử dụng đất",
+      "domains": [
+        "Bat_dong_san",
+        "Quyen_dan_su",
+        "Thu_tuc_to_tung"
+      ],
+      "priority": 1,
+      "train_cooccur_docs": 17,
+      "en_variants": [
+        "land use fee"
+      ]
+    },
+    {
+      "en": "non-agricultural land",
+      "vi": "đất phi nông nghiệp",
+      "domains": [
+        "Bat_dong_san"
+      ],
+      "priority": 1,
+      "train_cooccur_docs": 17
+    },
+    {
+      "en": "will",
+      "vi": "di chúc",
+      "domains": [
+        "Bat_dong_san",
+        "Dich_vu_phap_ly",
+        "Quyen_dan_su",
+        "So_huu_tri_tue",
+        "Thu_tuc_to_tung",
+        "Vi_pham_hanh_chinh"
+      ],
+      "priority": 1,
+      "train_cooccur_docs": 17,
+      "en_variants": [
+        "testament"
+      ]
+    },
+    {
+      "en": "commercial arbitration",
+      "vi": "trọng tài thương mại",
+      "domains": [
+        "Bat_dong_san",
+        "Dich_vu_phap_ly",
+        "Thu_tuc_to_tung",
+        "Vi_pham_hanh_chinh"
+      ],
+      "priority": 1,
+      "train_cooccur_docs": 16
+    },
+    {
+      "en": "deposit",
+      "vi": "đặt cọc",
+      "domains": [
+        "Bat_dong_san",
+        "Quyen_dan_su",
+        "Thu_tuc_to_tung",
+        "Vi_pham_hanh_chinh"
+      ],
+      "priority": 1,
+      "train_cooccur_docs": 16
+    },
+    {
+      "en": "extenuating circumstance",
+      "vi": "tình tiết giảm nhẹ",
+      "domains": [
+        "Trach_nhiem_hinh_su",
+        "Vi_pham_hanh_chinh"
+      ],
+      "priority": 1,
+      "train_cooccur_docs": 16,
+      "en_variants": [
+        "mitigating circumstance"
+      ]
+    },
+    {
+      "en": "extradition",
+      "vi": "dẫn độ",
+      "domains": [
+        "Quyen_dan_su",
+        "Thu_tuc_to_tung",
+        "Trach_nhiem_hinh_su"
+      ],
+      "priority": 1,
+      "train_cooccur_docs": 16
+    },
+    {
+      "en": "plaintiff",
+      "vi": "nguyên đơn",
+      "domains": [
+        "Dich_vu_phap_ly",
+        "Quyen_dan_su",
+        "So_huu_tri_tue",
+        "Thu_tuc_to_tung",
+        "Trach_nhiem_hinh_su"
+      ],
+      "priority": 1,
+      "train_cooccur_docs": 16,
+      "en_variants": [
+        "claimant"
+      ]
+    },
+    {
+      "en": "professional ethics",
+      "vi": "đạo đức nghề nghiệp",
+      "domains": [
+        "Bat_dong_san",
+        "Dich_vu_phap_ly",
+        "Quyen_dan_su",
+        "So_huu_tri_tue",
+        "Thu_tuc_to_tung"
+      ],
+      "priority": 1,
+      "train_cooccur_docs": 16
+    },
+    {
+      "en": "real estate market",
+      "vi": "thị trường bất động sản",
+      "domains": [
+        "Bat_dong_san",
+        "Vi_pham_hanh_chinh"
+      ],
+      "priority": 1,
+      "train_cooccur_docs": 16
+    },
+    {
+      "en": "employer",
+      "vi": "người sử dụng lao động",
+      "domains": [
+        "Quyen_dan_su",
+        "Thu_tuc_to_tung",
+        "Vi_pham_hanh_chinh"
+      ],
+      "priority": 1,
+      "train_cooccur_docs": 15
+    },
+    {
+      "en": "life imprisonment",
+      "vi": "tù chung thân",
+      "domains": [
+        "Quyen_dan_su",
+        "Thu_tuc_to_tung",
+        "Trach_nhiem_hinh_su"
+      ],
+      "priority": 1,
+      "train_cooccur_docs": 15
+    },
+    {
+      "en": "priority right",
+      "vi": "quyền ưu tiên",
+      "domains": [
+        "So_huu_tri_tue",
+        "Thu_tuc_to_tung",
+        "Vi_pham_hanh_chinh"
+      ],
+      "priority": 1,
+      "train_cooccur_docs": 15,
+      "en_variants": [
+        "right of priority"
+      ]
+    },
+    {
+      "en": "victim",
+      "vi": "bị hại",
+      "domains": [
+        "Dich_vu_phap_ly",
+        "Thu_tuc_to_tung",
+        "Trach_nhiem_hinh_su"
+      ],
+      "priority": 1,
+      "train_cooccur_docs": 15,
+      "en_variants": [
+        "aggrieved person"
+      ],
+      "vi_variants": [
+        "người bị hại"
+      ]
+    },
+    {
+      "en": "land fund",
+      "vi": "quỹ đất",
+      "domains": [
+        "Bat_dong_san",
+        "Thu_tuc_to_tung",
+        "Trach_nhiem_hinh_su",
+        "Vi_pham_hanh_chinh"
+      ],
+      "priority": 2,
+      "train_cooccur_docs": 14
+    },
+    {
+      "en": "land use plan",
+      "vi": "kế hoạch sử dụng đất",
+      "domains": [
+        "Bat_dong_san"
+      ],
+      "priority": 2,
+      "train_cooccur_docs": 14
+    },
+    {
+      "en": "layout-design",
+      "vi": "thiết kế bố trí",
+      "domains": [
+        "So_huu_tri_tue"
+      ],
+      "priority": 2,
+      "train_cooccur_docs": 14,
+      "en_variants": [
+        "layout design"
+      ]
+    },
+    {
+      "en": "visa exemption",
+      "vi": "miễn thị thực",
+      "domains": [
+        "Quyen_dan_su",
+        "Vi_pham_hanh_chinh"
+      ],
+      "priority": 2,
+      "train_cooccur_docs": 14
+    },
+    {
+      "en": "compensation and resettlement",
+      "vi": "bồi thường, hỗ trợ, tái định cư",
+      "domains": [
+        "Bat_dong_san",
+        "Quyen_dan_su"
+      ],
+      "priority": 2,
+      "train_cooccur_docs": 13,
+      "en_variants": [
+        "compensation, support and resettlement"
+      ],
+      "vi_variants": [
+        "bồi thường, tái định cư"
+      ]
+    },
+    {
+      "en": "criminal offense",
+      "vi": "hành vi phạm tội",
+      "domains": [
+        "Quyen_dan_su",
+        "Thu_tuc_to_tung",
+        "Trach_nhiem_hinh_su",
+        "Vi_pham_hanh_chinh"
+      ],
+      "priority": 2,
+      "train_cooccur_docs": 13,
+      "en_variants": [
+        "criminal act",
+        "criminal offence"
+      ],
+      "vi_variants": [
+        "phạm tội"
+      ]
+    },
+    {
+      "en": "electronic transaction",
+      "vi": "giao dịch điện tử",
+      "domains": [
+        "Bat_dong_san",
+        "Dich_vu_phap_ly",
+        "Quyen_dan_su",
+        "Trach_nhiem_hinh_su",
+        "Vi_pham_hanh_chinh"
+      ],
+      "priority": 2,
+      "train_cooccur_docs": 13,
+      "en_variants": [
+        "e-transaction"
+      ]
+    },
+    {
+      "en": "law-practicing organization",
+      "vi": "tổ chức hành nghề luật sư",
+      "domains": [
+        "Dich_vu_phap_ly",
+        "So_huu_tri_tue",
+        "Vi_pham_hanh_chinh"
+      ],
+      "priority": 2,
+      "train_cooccur_docs": 13,
+      "en_variants": [
+        "law-practising organization",
+        "law practice organization"
+      ]
+    },
+    {
+      "en": "suspended sentence",
+      "vi": "án treo",
+      "domains": [
+        "Quyen_dan_su",
+        "Trach_nhiem_hinh_su",
+        "Vi_pham_hanh_chinh"
+      ],
+      "priority": 2,
+      "train_cooccur_docs": 13
+    },
+    {
+      "en": "trade name",
+      "vi": "tên thương mại",
+      "domains": [
+        "So_huu_tri_tue",
+        "Vi_pham_hanh_chinh"
+      ],
+      "priority": 2,
+      "train_cooccur_docs": 13
+    },
+    {
+      "en": "bailiff",
+      "vi": "thừa phát lại",
+      "domains": [
+        "Bat_dong_san",
+        "Dich_vu_phap_ly",
+        "Quyen_dan_su",
+        "Thu_tuc_to_tung"
+      ],
+      "priority": 2,
+      "train_cooccur_docs": 12
+    },
+    {
+      "en": "land valuation",
+      "vi": "định giá đất",
+      "domains": [
+        "Bat_dong_san"
+      ],
+      "priority": 2,
+      "train_cooccur_docs": 12
+    },
+    {
+      "en": "professional liability insurance",
+      "vi": "bảo hiểm trách nhiệm nghề nghiệp",
+      "domains": [
+        "Bat_dong_san",
+        "Dich_vu_phap_ly",
+        "Thu_tuc_to_tung",
+        "Vi_pham_hanh_chinh"
+      ],
+      "priority": 2,
+      "train_cooccur_docs": 12
+    },
+    {
+      "en": "trade secret",
+      "vi": "bí mật kinh doanh",
+      "domains": [
+        "So_huu_tri_tue"
+      ],
+      "priority": 2,
+      "train_cooccur_docs": 12,
+      "en_variants": [
+        "business secret"
+      ]
+    },
+    {
+      "en": "transfer of land use rights",
+      "vi": "chuyển nhượng quyền sử dụng đất",
+      "domains": [
+        "Bat_dong_san"
+      ],
+      "priority": 2,
+      "train_cooccur_docs": 12
+    },
+    {
+      "en": "business license",
+      "vi": "giấy phép kinh doanh",
+      "domains": [
+        "Quyen_dan_su",
+        "So_huu_tri_tue",
+        "Vi_pham_hanh_chinh"
+      ],
+      "priority": 2,
+      "train_cooccur_docs": 11,
+      "en_variants": [
+        "business licence"
+      ]
+    },
+    {
+      "en": "civil transaction",
+      "vi": "giao dịch dân sự",
+      "domains": [
+        "Dich_vu_phap_ly",
+        "Quyen_dan_su",
+        "Thu_tuc_to_tung"
+      ],
+      "priority": 2,
+      "train_cooccur_docs": 11
+    },
+    {
+      "en": "defense counsel",
+      "vi": "người bào chữa",
+      "domains": [
+        "Dich_vu_phap_ly",
+        "Quyen_dan_su",
+        "Thu_tuc_to_tung",
+        "Trach_nhiem_hinh_su",
+        "Vi_pham_hanh_chinh"
+      ],
+      "priority": 2,
+      "train_cooccur_docs": 11,
+      "en_variants": [
+        "defence counsel",
+        "defender"
+      ]
+    },
+    {
+      "en": "household business",
+      "vi": "hộ kinh doanh",
+      "domains": [
+        "So_huu_tri_tue",
+        "Vi_pham_hanh_chinh"
+      ],
+      "priority": 2,
+      "train_cooccur_docs": 11,
+      "en_variants": [
+        "business household"
+      ]
+    },
+    {
+      "en": "human rights",
+      "vi": "quyền con người",
+      "domains": [
+        "Dich_vu_phap_ly",
+        "Quyen_dan_su",
+        "Trach_nhiem_hinh_su",
+        "Vi_pham_hanh_chinh"
+      ],
+      "priority": 2,
+      "train_cooccur_docs": 11
+    },
+    {
+      "en": "investigator",
+      "vi": "điều tra viên",
+      "domains": [
+        "Dich_vu_phap_ly",
+        "Thu_tuc_to_tung",
+        "Trach_nhiem_hinh_su"
+      ],
+      "priority": 2,
+      "train_cooccur_docs": 11
+    },
+    {
+      "en": "investment registration certificate",
+      "vi": "giấy chứng nhận đăng ký đầu tư",
+      "domains": [
+        "Bat_dong_san",
+        "Quyen_dan_su",
+        "So_huu_tri_tue",
+        "Vi_pham_hanh_chinh"
+      ],
+      "priority": 2,
+      "train_cooccur_docs": 11
+    },
+    {
+      "en": "legal service",
+      "vi": "dịch vụ pháp lý",
+      "domains": [
+        "Dich_vu_phap_ly",
+        "So_huu_tri_tue",
+        "Vi_pham_hanh_chinh"
+      ],
+      "priority": 2,
+      "train_cooccur_docs": 11,
+      "en_variants": [
+        "legal services"
+      ]
+    },
+    {
+      "en": "non-custodial reform",
+      "vi": "cải tạo không giam giữ",
+      "domains": [
+        "Quyen_dan_su",
+        "Trach_nhiem_hinh_su",
+        "Vi_pham_hanh_chinh"
+      ],
+      "priority": 2,
+      "train_cooccur_docs": 11,
+      "en_variants": [
+        "non-custodial re-education"
+      ]
+    },
+    {
+      "en": "notary office",
+      "vi": "văn phòng công chứng",
+      "domains": [
+        "Dich_vu_phap_ly",
+        "Vi_pham_hanh_chinh"
+      ],
+      "priority": 2,
+      "train_cooccur_docs": 11,
+      "en_variants": [
+        "notarization office"
+      ]
+    },
+    {
+      "en": "novelty",
+      "vi": "tính mới",
+      "domains": [
+        "So_huu_tri_tue"
+      ],
+      "priority": 2,
+      "train_cooccur_docs": 11
+    },
+    {
+      "en": "privacy",
+      "vi": "đời sống riêng tư",
+      "domains": [
+        "Dich_vu_phap_ly",
+        "Quyen_dan_su",
+        "Thu_tuc_to_tung",
+        "Trach_nhiem_hinh_su",
+        "Vi_pham_hanh_chinh"
+      ],
+      "priority": 2,
+      "train_cooccur_docs": 11,
+      "en_variants": [
+        "right to privacy"
+      ],
+      "vi_variants": [
+        "bí mật cá nhân"
+      ]
+    },
+    {
+      "en": "industrial property representative",
+      "vi": "tổ chức dịch vụ đại diện sở hữu công nghiệp",
+      "domains": [
+        "So_huu_tri_tue"
+      ],
+      "priority": 2,
+      "train_cooccur_docs": 10,
+      "en_variants": [
+        "industrial property agent"
+      ],
+      "vi_variants": [
+        "đại diện sở hữu công nghiệp"
+      ]
+    },
+    {
+      "en": "lawyer's card",
+      "vi": "thẻ luật sư",
+      "domains": [
+        "Dich_vu_phap_ly",
+        "Trach_nhiem_hinh_su",
+        "Vi_pham_hanh_chinh"
+      ],
+      "priority": 2,
+      "train_cooccur_docs": 10,
+      "en_variants": [
+        "lawyer card"
+      ]
+    },
+    {
+      "en": "money laundering",
+      "vi": "rửa tiền",
+      "domains": [
+        "Bat_dong_san",
+        "Dich_vu_phap_ly",
+        "Trach_nhiem_hinh_su"
+      ],
+      "priority": 2,
+      "train_cooccur_docs": 10
+    },
+    {
+      "en": "socio-political organization",
+      "vi": "tổ chức chính trị - xã hội",
+      "domains": [
+        "Quyen_dan_su",
+        "Thu_tuc_to_tung",
+        "Trach_nhiem_hinh_su",
+        "Vi_pham_hanh_chinh"
+      ],
+      "priority": 2,
+      "train_cooccur_docs": 10
+    },
+    {
+      "en": "authorized representative",
+      "vi": "người đại diện theo ủy quyền",
+      "domains": [
+        "Bat_dong_san",
+        "So_huu_tri_tue",
+        "Thu_tuc_to_tung",
+        "Vi_pham_hanh_chinh"
+      ],
+      "priority": 2,
+      "train_cooccur_docs": 9,
+      "vi_variants": [
+        "đại diện theo ủy quyền"
+      ]
+    },
+    {
+      "en": "bar association",
+      "vi": "đoàn luật sư",
+      "domains": [
+        "Dich_vu_phap_ly",
+        "Trach_nhiem_hinh_su",
+        "Vi_pham_hanh_chinh"
+      ],
+      "priority": 2,
+      "train_cooccur_docs": 9
+    },
+    {
+      "en": "civil obligation",
+      "vi": "nghĩa vụ dân sự",
+      "domains": [
+        "Bat_dong_san",
+        "Quyen_dan_su",
+        "Thu_tuc_to_tung"
+      ],
+      "priority": 2,
+      "train_cooccur_docs": 9
+    },
+    {
+      "en": "judicial expert",
+      "vi": "giám định viên tư pháp",
+      "domains": [
+        "Dich_vu_phap_ly",
+        "Thu_tuc_to_tung",
+        "Vi_pham_hanh_chinh"
+      ],
+      "priority": 2,
+      "train_cooccur_docs": 9
+    },
+    {
+      "en": "legal aid center",
+      "vi": "trung tâm trợ giúp pháp lý",
+      "domains": [
+        "Dich_vu_phap_ly",
+        "Thu_tuc_to_tung",
+        "Trach_nhiem_hinh_su",
+        "Vi_pham_hanh_chinh"
+      ],
+      "priority": 2,
+      "train_cooccur_docs": 9,
+      "en_variants": [
+        "legal aid centre"
+      ]
+    },
+    {
+      "en": "notarial practice organization",
+      "vi": "tổ chức hành nghề công chứng",
+      "domains": [
+        "Dich_vu_phap_ly",
+        "Vi_pham_hanh_chinh"
+      ],
+      "priority": 2,
+      "train_cooccur_docs": 9,
+      "en_variants": [
+        "notarization practice organization"
+      ]
+    },
+    {
+      "en": "revocation of license",
+      "vi": "tước quyền sử dụng giấy phép",
+      "domains": [
+        "So_huu_tri_tue",
+        "Trach_nhiem_hinh_su",
+        "Vi_pham_hanh_chinh"
+      ],
+      "priority": 2,
+      "train_cooccur_docs": 9,
+      "en_variants": [
+        "revocation of licence",
+        "deprivation of the right to use licenses"
+      ],
+      "vi_variants": [
+        "thu hồi giấy phép"
+      ]
+    },
+    {
+      "en": "Vietnam Bar Federation",
+      "vi": "Liên đoàn Luật sư Việt Nam",
+      "domains": [
+        "Dich_vu_phap_ly",
+        "Thu_tuc_to_tung"
+      ],
+      "priority": 2,
+      "train_cooccur_docs": 9
+    },
+    {
+      "en": "well-known trademark",
+      "vi": "nhãn hiệu nổi tiếng",
+      "domains": [
+        "So_huu_tri_tue"
+      ],
+      "priority": 2,
+      "train_cooccur_docs": 9,
+      "en_variants": [
+        "well-known mark"
+      ]
+    },
+    {
+      "en": "accomplice",
+      "vi": "đồng phạm",
+      "domains": [
+        "Thu_tuc_to_tung",
+        "Trach_nhiem_hinh_su"
+      ],
+      "priority": 2,
+      "train_cooccur_docs": 8,
+      "en_variants": [
+        "complicity"
+      ]
+    },
+    {
+      "en": "person with related rights and obligations",
+      "vi": "người có quyền lợi, nghĩa vụ liên quan",
+      "domains": [
+        "Thu_tuc_to_tung",
+        "Vi_pham_hanh_chinh"
+      ],
+      "priority": 2,
+      "train_cooccur_docs": 8
+    },
+    {
+      "en": "tax evasion",
+      "vi": "trốn thuế",
+      "domains": [
+        "Trach_nhiem_hinh_su",
+        "Vi_pham_hanh_chinh"
+      ],
+      "priority": 2,
+      "train_cooccur_docs": 8
+    },
+    {
+      "en": "law firm",
+      "vi": "công ty luật",
+      "domains": [
+        "Dich_vu_phap_ly",
+        "Vi_pham_hanh_chinh"
+      ],
+      "priority": 2,
+      "train_cooccur_docs": 7
+    },
+    {
+      "en": "additional penalty",
+      "vi": "hình phạt bổ sung",
+      "domains": [
+        "Trach_nhiem_hinh_su"
+      ],
+      "priority": 2,
+      "train_cooccur_docs": 6
+    },
+    {
+      "en": "auctioneer",
+      "vi": "đấu giá viên",
+      "domains": [
+        "Dich_vu_phap_ly",
+        "Thu_tuc_to_tung",
+        "Vi_pham_hanh_chinh"
+      ],
+      "priority": 2,
+      "train_cooccur_docs": 6
+    },
+    {
+      "en": "court clerk",
+      "vi": "thư ký tòa án",
+      "domains": [
+        "Thu_tuc_to_tung",
+        "Trach_nhiem_hinh_su",
+        "Vi_pham_hanh_chinh"
+      ],
+      "priority": 2,
+      "train_cooccur_docs": 6,
+      "en_variants": [
+        "clerk of court"
+      ]
+    },
+    {
+      "en": "freedom of belief and religion",
+      "vi": "tự do tín ngưỡng, tôn giáo",
+      "domains": [
+        "Quyen_dan_su",
+        "Thu_tuc_to_tung",
+        "Vi_pham_hanh_chinh"
+      ],
+      "priority": 2,
+      "train_cooccur_docs": 6
+    },
+    {
+      "en": "legal aid provider",
+      "vi": "trợ giúp viên pháp lý",
+      "domains": [
+        "Dich_vu_phap_ly",
+        "Vi_pham_hanh_chinh"
+      ],
+      "priority": 2,
+      "train_cooccur_docs": 6,
+      "en_variants": [
+        "legal aid assistant"
+      ]
+    },
+    {
+      "en": "mediator",
+      "vi": "hòa giải viên",
+      "domains": [
+        "Dich_vu_phap_ly",
+        "Thu_tuc_to_tung"
+      ],
+      "priority": 2,
+      "train_cooccur_docs": 6
+    },
+    {
+      "en": "socio-professional organization",
+      "vi": "tổ chức xã hội - nghề nghiệp",
+      "domains": [
+        "Dich_vu_phap_ly"
+      ],
+      "priority": 2,
+      "train_cooccur_docs": 6
+    },
+    {
+      "en": "civil rights",
+      "vi": "quyền dân sự",
+      "domains": [
+        "Quyen_dan_su",
+        "Thu_tuc_to_tung"
+      ],
+      "priority": 2,
+      "train_cooccur_docs": 5
+    },
+    {
+      "en": "confiscation of property",
+      "vi": "tịch thu tài sản",
+      "domains": [
+        "Quyen_dan_su",
+        "Thu_tuc_to_tung",
+        "Trach_nhiem_hinh_su",
+        "Vi_pham_hanh_chinh"
+      ],
+      "priority": 2,
+      "train_cooccur_docs": 5
+    },
+    {
+      "en": "embezzlement",
+      "vi": "tham ô",
+      "domains": [
+        "Dich_vu_phap_ly",
+        "Quyen_dan_su",
+        "Trach_nhiem_hinh_su"
+      ],
+      "priority": 2,
+      "train_cooccur_docs": 5
+    },
+    {
+      "en": "industrial applicability",
+      "vi": "khả năng áp dụng công nghiệp",
+      "domains": [
+        "So_huu_tri_tue"
+      ],
+      "priority": 2,
+      "train_cooccur_docs": 5
+    },
+    {
+      "en": "movable property",
+      "vi": "động sản",
+      "domains": [
+        "Dich_vu_phap_ly",
+        "Quyen_dan_su"
+      ],
+      "priority": 2,
+      "train_cooccur_docs": 5
+    },
+    {
+      "en": "real estate brokerage",
+      "vi": "môi giới bất động sản",
+      "domains": [
+        "Bat_dong_san",
+        "Vi_pham_hanh_chinh"
+      ],
+      "priority": 2,
+      "train_cooccur_docs": 5
+    },
+    {
+      "en": "arbitration center",
+      "vi": "trung tâm trọng tài",
+      "domains": [
+        "Dich_vu_phap_ly",
+        "Thu_tuc_to_tung",
+        "Vi_pham_hanh_chinh"
+      ],
+      "priority": 2,
+      "train_cooccur_docs": 4,
+      "en_variants": [
+        "arbitration centre"
+      ]
+    },
+    {
+      "en": "citizens' rights",
+      "vi": "quyền công dân",
+      "domains": [
+        "Quyen_dan_su"
+      ],
+      "priority": 2,
+      "train_cooccur_docs": 4,
+      "en_variants": [
+        "civic rights",
+        "rights of citizens"
+      ]
+    },
+    {
+      "en": "commercial mediation",
+      "vi": "hòa giải thương mại",
+      "domains": [
+        "Bat_dong_san",
+        "Dich_vu_phap_ly"
+      ],
+      "priority": 2,
+      "train_cooccur_docs": 4
+    },
+    {
+      "en": "land price bracket",
+      "vi": "khung giá đất",
+      "domains": [
+        "Bat_dong_san"
+      ],
+      "priority": 2,
+      "train_cooccur_docs": 4,
+      "en_variants": [
+        "land price framework"
+      ]
+    },
+    {
+      "en": "public non-business unit",
+      "vi": "đơn vị sự nghiệp công lập",
+      "domains": [
+        "Bat_dong_san",
+        "Dich_vu_phap_ly",
+        "So_huu_tri_tue"
+      ],
+      "priority": 2,
+      "train_cooccur_docs": 4,
+      "en_variants": [
+        "public service unit"
+      ]
+    },
+    {
+      "en": "civil contract",
+      "vi": "hợp đồng dân sự",
+      "domains": [
+        "Quyen_dan_su",
+        "Thu_tuc_to_tung"
+      ],
+      "priority": 2,
+      "train_cooccur_docs": 3
+    },
+    {
+      "en": "construction investment project",
+      "vi": "dự án đầu tư xây dựng",
+      "domains": [
+        "Bat_dong_san",
+        "Vi_pham_hanh_chinh"
+      ],
+      "priority": 2,
+      "train_cooccur_docs": 3
+    },
+    {
+      "en": "Government-attached agency",
+      "vi": "cơ quan thuộc Chính phủ",
+      "domains": [
+        "Bat_dong_san",
+        "Thu_tuc_to_tung",
+        "Vi_pham_hanh_chinh"
+      ],
+      "priority": 2,
+      "train_cooccur_docs": 3,
+      "en_variants": [
+        "governmental agency",
+        "agency attached to the Government"
+      ]
+    },
+    {
+      "en": "inventive step",
+      "vi": "trình độ sáng tạo",
+      "domains": [
+        "So_huu_tri_tue"
+      ],
+      "priority": 2,
+      "train_cooccur_docs": 3
+    },
+    {
+      "en": "lawyer's office",
+      "vi": "văn phòng luật sư",
+      "domains": [
+        "Dich_vu_phap_ly",
+        "Thu_tuc_to_tung"
+      ],
+      "priority": 2,
+      "train_cooccur_docs": 3,
+      "en_variants": [
+        "law office",
+        "lawyers' office"
+      ]
+    },
+    {
+      "en": "legal capacity",
+      "vi": "năng lực pháp luật dân sự",
+      "domains": [
+        "Quyen_dan_su"
+      ],
+      "priority": 2,
+      "train_cooccur_docs": 3,
+      "en_variants": [
+        "civil legal capacity"
+      ]
+    },
+    {
+      "en": "ministerial-level agency",
+      "vi": "cơ quan ngang bộ",
+      "domains": [
+        "Quyen_dan_su",
+        "Vi_pham_hanh_chinh"
+      ],
+      "priority": 2,
+      "train_cooccur_docs": 3
+    },
+    {
+      "en": "provisional emergency measure",
+      "vi": "biện pháp khẩn cấp tạm thời",
+      "domains": [
+        "Thu_tuc_to_tung"
+      ],
+      "priority": 2,
+      "train_cooccur_docs": 3,
+      "en_variants": [
+        "interim injunctive relief"
+      ]
+    },
+    {
+      "en": "real estate trading floor",
+      "vi": "sàn giao dịch bất động sản",
+      "domains": [
+        "Bat_dong_san"
+      ],
+      "priority": 2,
+      "train_cooccur_docs": 3
+    },
+    {
+      "en": "arbitrator",
+      "vi": "trọng tài viên",
+      "domains": [
+        "Thu_tuc_to_tung"
+      ],
+      "priority": 2,
+      "train_cooccur_docs": 2
+    },
+    {
+      "en": "asset management officer",
+      "vi": "quản tài viên",
+      "domains": [
+        "Dich_vu_phap_ly"
+      ],
+      "priority": 2,
+      "train_cooccur_docs": 2,
+      "en_variants": [
+        "administrator"
+      ]
+    },
+    {
+      "en": "breach of contract",
+      "vi": "vi phạm hợp đồng",
+      "domains": [
+        "Quyen_dan_su",
+        "So_huu_tri_tue"
+      ],
+      "priority": 2,
+      "train_cooccur_docs": 2
+    },
+    {
+      "en": "bribery",
+      "vi": "hối lộ",
+      "domains": [
+        "Vi_pham_hanh_chinh"
+      ],
+      "priority": 2,
+      "train_cooccur_docs": 2
+    },
+    {
+      "en": "good faith",
+      "vi": "thiện chí",
+      "domains": [
+        "Thu_tuc_to_tung"
+      ],
+      "priority": 2,
+      "train_cooccur_docs": 2,
+      "vi_variants": [
+        "trung thực"
+      ]
+    },
+    {
+      "en": "initiation of criminal proceedings",
+      "vi": "khởi tố vụ án hình sự",
+      "domains": [
+        "Quyen_dan_su",
+        "Trach_nhiem_hinh_su"
+      ],
+      "priority": 2,
+      "train_cooccur_docs": 2,
+      "en_variants": [
+        "institution of criminal cases"
+      ],
+      "vi_variants": [
+        "khởi tố"
+      ]
+    }
+  ]
+}
