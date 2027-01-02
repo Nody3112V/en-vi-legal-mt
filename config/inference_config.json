@@ -1,0 +1,35 @@
+{
+  "architecture": "single_bidirectional_slm",
+  "model_repo_id": "<hf_username>/qwen2.5-1.5b-legal-en-vi-mt",
+  "base_model_id": "Qwen/Qwen2.5-1.5B-Instruct",
+  "dtype": "float16",
+  "attn_implementation": "sdpa",
+  "en2vi": {
+    "max_chunk_tokens": 1024,
+    "length_ratio": 1.6,
+    "extra_tokens": 64,
+    "max_new_tokens_cap": 1800,
+    "do_sample": false,
+    "repetition_penalty": 1.0,
+    "repetition_retry_penalty": 1.1,
+    "max_batch_tokens": 2560,
+    "max_batch_size": 16,
+    "fallback_batch_size": 1,
+    "logits_to_keep": 1,
+    "max_glossary_items": 15
+  },
+  "vi2en": {
+    "max_chunk_tokens": 1024,
+    "length_ratio": 1.4,
+    "extra_tokens": 64,
+    "max_new_tokens_cap": 1600,
+    "do_sample": false,
+    "repetition_penalty": 1.0,
+    "repetition_retry_penalty": 1.1,
+    "max_batch_tokens": 2560,
+    "max_batch_size": 16,
+    "fallback_batch_size": 1,
+    "logits_to_keep": 1,
+    "max_glossary_items": 15
+  }
+}

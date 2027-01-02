@@ -1,6 +1,7 @@
 # Agent & Spec-Kit directories
 .agents/
 .specify/
+specs/
 
 # Python virtual environments & caches
 .venv/
