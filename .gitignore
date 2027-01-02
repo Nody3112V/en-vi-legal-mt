@@ -1,0 +1,41 @@
+# Agent & Spec-Kit directories
+.agents/
+.specify/
+
+# Python virtual environments & caches
+.venv/
+venv/
+env/
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.pytest_cache/
+
+# Jupyter Notebook
+.ipynb_checkpoints/
+
+# Model weights & Hugging Face cache (hosted on HF, downloaded to ./models/)
+models/
+*.safetensors
+*.bin
+*.pt
+*.pth
+*.gguf
+
+# Large raw / intermediate data & temporary checkpoints
+data/raw/*.csv
+data/raw/*.xlsx
+*.tmp
+*.tmp.jsonl
+tmp_*
+
+# Packaging & archives
+submit_staging/
+*.zip
+
+# OS / Editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
