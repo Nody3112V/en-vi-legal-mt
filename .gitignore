@@ -27,6 +27,9 @@ models/
 # Large raw / intermediate data & temporary checkpoints
 data/raw/*.csv
 data/raw/*.xlsx
+data/splits/train_split.csv
+data/splits/train_aligned_base.csv
+data/augmented/aug_bidirectional.csv
 *.tmp
 *.tmp.jsonl
 tmp_*
