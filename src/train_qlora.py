@@ -527,15 +527,23 @@ def run_training(args: argparse.Namespace) -> dict[str, Any]:
 
     # 4. Thiết lập TrainingArguments an toàn cho Kaggle T4 / P100 (fp16=True, bf16=False)
     args.output_dir.mkdir(parents=True, exist_ok=True)
-    eval_kwargs: dict[str, Any] = {}
+    import inspect as _inspect
+
+    ta_params = _inspect.signature(TrainingArguments.__init__).parameters
+    extra_ta_kwargs: dict[str, Any] = {}
     if eval_dataset is not None:
         # Tương thích cả transformers 4.41+ (eval_strategy) và bản cũ (evaluation_strategy)
-        import inspect as _inspect
-
-        ta_params = _inspect.signature(TrainingArguments.__init__).parameters
         strat_key = "eval_strategy" if "eval_strategy" in ta_params else "evaluation_strategy"
-        eval_kwargs[strat_key] = "steps"
-        eval_kwargs["eval_steps"] = args.save_steps
+        extra_ta_kwargs[strat_key] = "steps"
+        extra_ta_kwargs["eval_steps"] = args.save_steps
+
+    # Transformers v5+ bỏ `warmup_ratio`, chỉ giữ `warmup_steps`
+    if "warmup_ratio" in ta_params:
+        extra_ta_kwargs["warmup_ratio"] = args.warmup_ratio
+    else:
+        eff_batch = max(1, args.per_device_batch_size * args.grad_accum)
+        est_steps = args.max_steps if args.max_steps > 0 else max(1, math.ceil(len(train_records) / eff_batch) * max(1, math.ceil(args.epochs)))
+        extra_ta_kwargs["warmup_steps"] = max(0, int(round(est_steps * args.warmup_ratio)))
 
     training_args = TrainingArguments(
         output_dir=str(args.output_dir),
@@ -545,7 +553,6 @@ def run_training(args: argparse.Namespace) -> dict[str, Any]:
         gradient_accumulation_steps=args.grad_accum,
         learning_rate=args.lr,
         lr_scheduler_type="cosine",
-        warmup_ratio=args.warmup_ratio,
         fp16=True,
         bf16=False,
         optim="paged_adamw_8bit",
@@ -559,7 +566,7 @@ def run_training(args: argparse.Namespace) -> dict[str, Any]:
         remove_unused_columns=False,
         dataloader_num_workers=0,
         seed=args.seed,
-        **eval_kwargs,
+        **extra_ta_kwargs,
     )
 
     trainer = Trainer(
